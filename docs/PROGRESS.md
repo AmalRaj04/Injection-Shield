@@ -27,7 +27,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
-- [ ] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
+- [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
 - [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
 - [ ] 0.7 Survival matrix in `docs/survival-matrix.md`
 - [ ] 0.8 Spike code removed or isolated; decisions recorded below
@@ -118,10 +118,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
 | 2026-12-05 | Phase 0 spikes use a temporary `spike-actions` webtrigger + `write:servicedesk-request` scope; intake points at `src/spike/intake.ts` | asApp checks without a UI; all removed in 0.8 |
 | 2026-12-05 | Survival REST/servicedesk channels created as the app via the webtrigger instead of a local token script | No API token needed in the repo or env |
+| 2026-12-05 | `noEmit` removed from `tsconfig.json` (kept in the `typecheck` script) | Forge bundler's ts-loader uses the same tsconfig and emits nothing otherwise |
+| 2026-12-05 | `pdfjs-dist` added as a dependency | `unpdf` statically resolves `pdfjs-dist/package.json`; the Forge bundler fails without it |
 | 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
+| 2026-12-05 | Dev version not eligible for Runs on Atlassian: only reason is the spike webtrigger. Re-run `forge eligibility` after 0.8 | 0 / 9 |
 | 2026-12-05 | V-9 PDF parse runs in the webtrigger; may hit the webtrigger timeout. If so, PDF parsing must run in the attachment queue consumer | 0 / 7 |
