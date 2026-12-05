@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_AFTER_FORGE_REGISTER
+  id: ari:cloud:ecosystem::app/6fd514a5-47f1-4e98-b281-4a39fe02d31d
   runtime:
     name: nodejs22.x
     memoryMB: 1024
@@ -7,60 +7,99 @@ app:
     entities:
       - name: scan-record
         attributes:
-          issueId:        { type: string }
-          issueKey:       { type: string }
-          projectKey:     { type: string }
-          sourceType:     { type: string }
-          sourceId:       { type: string }
-          verdict:        { type: string }
-          action:         { type: string }
-          maxSeverity:    { type: string }
-          tiers:          { type: any }
-          ruleIds:        { type: any }
-          findingCount:   { type: integer }
-          authorTrust:    { type: string }
-          trigger:        { type: string }
-          engineVersion:  { type: string }
-          rulesetVersion: { type: string }
-          durationMs:     { type: integer }
-          createdAt:      { type: string }   # ISO-8601 UTC; lexically sortable
+          issueId:
+            type: string
+          issueKey:
+            type: string
+          projectKey:
+            type: string
+          sourceType:
+            type: string
+          sourceId:
+            type: string
+          verdict:
+            type: string
+          action:
+            type: string
+          maxSeverity:
+            type: string
+          tiers:
+            type: any
+          ruleIds:
+            type: any
+          findingCount:
+            type: integer
+          authorTrust:
+            type: string
+          trigger:
+            type: string
+          engineVersion:
+            type: string
+          rulesetVersion:
+            type: string
+          durationMs:
+            type: integer
+          createdAt:
+            type: string
         indexes:
           - name: by-created
-            range: [createdAt]
+            range:
+              - createdAt
           - name: by-project-created
-            partition: [projectKey]
-            range: [createdAt]
+            partition:
+              - projectKey
+            range:
+              - createdAt
           - name: by-issue-created
-            partition: [issueId]
-            range: [createdAt]
+            partition:
+              - issueId
+            range:
+              - createdAt
           - name: by-verdict-created
-            partition: [verdict]
-            range: [createdAt]
+            partition:
+              - verdict
+            range:
+              - createdAt
       - name: audit-event
         attributes:
-          type:           { type: string }   # restore | confirm | settings-change | backfill-start | backfill-cancel | demo-run
-          actorAccountId: { type: string }
-          issueId:        { type: string }
-          details:        { type: any }
-          createdAt:      { type: string }
+          type:
+            type: string
+          actorAccountId:
+            type: string
+          issueId:
+            type: string
+          details:
+            type: any
+          createdAt:
+            type: string
         indexes:
           - name: by-created
-            range: [createdAt]
+            range:
+              - createdAt
           - name: by-issue-created
-            partition: [issueId]
-            range: [createdAt]
+            partition:
+              - issueId
+            range:
+              - createdAt
       - name: original-ref
         attributes:
-          issueId:    { type: string }
-          sourceKey:  { type: string }
-          kvsKey:     { type: string }
-          storedAt:   { type: string }
+          issueId:
+            type: string
+          sourceKey:
+            type: string
+          kvsKey:
+            type: string
+          storedAt:
+            type: string
         indexes:
           - name: by-stored
-            range: [storedAt]
+            range:
+              - storedAt
           - name: by-issue-stored
-            partition: [issueId]
-            range: [storedAt]
+            partition:
+              - issueId
+            range:
+              - storedAt
 
 modules:
   trigger:
@@ -138,12 +177,12 @@ modules:
   # PHASE-0 SPIKE: remove this module, its function and write:servicedesk-request in task 0.8
   webtrigger:
     - key: spike-actions
-      function: spike-actions
+      function: spike-actions-fn
       response:
         type: dynamic
 
   function:
-    - key: spike-actions
+    - key: spike-actions-fn
       handler: spike/actions.handler
     - key: intake
       handler: spike/intake.handler # PHASE-0 SPIKE: revert to handlers/intake.handler in task 0.8
