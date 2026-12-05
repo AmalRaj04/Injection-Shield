@@ -23,10 +23,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 0 — Scaffold + platform verification
 
-- [ ] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
+- [x] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
 - [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
-- [ ] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
+- [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [ ] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
 - [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
 - [ ] 0.7 Survival matrix in `docs/survival-matrix.md`
@@ -124,5 +124,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-05 | `forge lint` not yet run (CLI not installed; needs Node ≥ 22.23.4 or ≥ 24.22.1) — blocks ticking 0.4 | 0 |
 | 2026-12-05 | V-9 PDF parse runs in the webtrigger; may hit the webtrigger timeout. If so, PDF parsing must run in the attachment queue consumer | 0 / 7 |
