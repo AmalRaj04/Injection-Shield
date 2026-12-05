@@ -1,0 +1,174 @@
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_AFTER_FORGE_REGISTER
+  runtime:
+    name: nodejs22.x
+    memoryMB: 1024
+  storage:
+    entities:
+      - name: scan-record
+        attributes:
+          issueId:        { type: string }
+          issueKey:       { type: string }
+          projectKey:     { type: string }
+          sourceType:     { type: string }
+          sourceId:       { type: string }
+          verdict:        { type: string }
+          action:         { type: string }
+          maxSeverity:    { type: string }
+          tiers:          { type: any }
+          ruleIds:        { type: any }
+          findingCount:   { type: integer }
+          authorTrust:    { type: string }
+          trigger:        { type: string }
+          engineVersion:  { type: string }
+          rulesetVersion: { type: string }
+          durationMs:     { type: integer }
+          createdAt:      { type: string }   # ISO-8601 UTC; lexically sortable
+        indexes:
+          - name: by-created
+            range: [createdAt]
+          - name: by-project-created
+            partition: [projectKey]
+            range: [createdAt]
+          - name: by-issue-created
+            partition: [issueId]
+            range: [createdAt]
+          - name: by-verdict-created
+            partition: [verdict]
+            range: [createdAt]
+      - name: audit-event
+        attributes:
+          type:           { type: string }   # restore | confirm | settings-change | backfill-start | backfill-cancel | demo-run
+          actorAccountId: { type: string }
+          issueId:        { type: string }
+          details:        { type: any }
+          createdAt:      { type: string }
+        indexes:
+          - name: by-created
+            range: [createdAt]
+          - name: by-issue-created
+            partition: [issueId]
+            range: [createdAt]
+      - name: original-ref
+        attributes:
+          issueId:    { type: string }
+          sourceKey:  { type: string }
+          kvsKey:     { type: string }
+          storedAt:   { type: string }
+        indexes:
+          - name: by-stored
+            range: [storedAt]
+          - name: by-issue-stored
+            partition: [issueId]
+            range: [storedAt]
+
+modules:
+  trigger:
+    - key: intake-trigger
+      function: intake
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:commented:issue
+        - avi:jira:created:attachment
+        - avi:jira:deleted:issue
+      filter:
+        ignoreSelf: true
+
+  consumer:
+    - key: scan-consumer
+      queue: scan-queue
+      function: scan-worker
+    - key: attachment-consumer
+      queue: attachment-queue
+      function: attachment-worker
+    - key: backfill-consumer
+      queue: backfill-queue
+      function: backfill-worker
+
+  scheduledTrigger:
+    - key: retention-purge
+      function: retention
+      interval: day
+
+  jira:issueContext:
+    - key: shield-panel
+      title: Injection Shield
+      label: Injection Shield
+      resource: issue-panel-ui
+      render: native
+      resolver:
+        function: panel-resolver
+      dynamicProperties:
+        function: panel-status
+
+  jira:adminPage:
+    - key: shield-admin
+      title: Injection Shield
+      resource: admin-ui
+      render: native
+      resolver:
+        function: admin-resolver
+    - key: shield-get-started
+      title: Get started with Injection Shield
+      resource: get-started-ui
+      render: native
+      useAsGetStarted: true
+      resolver:
+        function: admin-resolver
+
+  jira:entityProperty:
+    - key: shield-property-index
+      entityType: issue
+      propertyKey: injection-shield
+      values:
+        - path: status
+          type: string
+          searchAlias: shieldStatus
+        - path: verdict
+          type: string
+          searchAlias: shieldVerdict
+        - path: findingCount
+          type: number
+          searchAlias: shieldFindings
+        - path: scannedAt
+          type: date
+          searchAlias: shieldScannedAt
+
+  function:
+    - key: intake
+      handler: handlers/intake.handler
+    - key: scan-worker
+      handler: handlers/scanWorker.handler
+      timeoutSeconds: 120
+    - key: attachment-worker
+      handler: handlers/attachmentWorker.handler
+      timeoutSeconds: 900
+    - key: backfill-worker
+      handler: handlers/backfillWorker.handler
+      timeoutSeconds: 300
+    - key: retention
+      handler: handlers/retention.handler
+      timeoutSeconds: 300
+    - key: panel-resolver
+      handler: handlers/panelResolver.handler
+    - key: panel-status
+      handler: handlers/panelStatus.handler
+    - key: admin-resolver
+      handler: handlers/adminResolver.handler
+
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/issuePanel.tsx
+  - key: admin-ui
+    path: src/frontend/admin.tsx
+  - key: get-started-ui
+    path: src/frontend/getStarted.tsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - storage:app
