@@ -109,6 +109,7 @@ modules:
         - avi:jira:created:issue
         - avi:jira:updated:issue
         - avi:jira:commented:issue
+        - avi:jira:updated:comment # PHASE-0 SPIKE (V-1 comment edits)
         - avi:jira:created:attachment
         - avi:jira:deleted:issue
       filter:

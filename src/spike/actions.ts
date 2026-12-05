@@ -104,11 +104,20 @@ const internalNote: Action = async (p) => {
   };
 };
 
+/** `reporter` = the issue's reporter, `lead` = the project lead, anything else = an account id. */
+async function resolveAccount(spec: string, issue: unknown): Promise<string> {
+  if (spec === 'reporter') return String(field(issue, 'fields', 'reporter', 'accountId'));
+  if (spec !== 'lead') return spec;
+  const key = String(field(issue, 'fields', 'project', 'key'));
+  const project = await getJson(route`/rest/api/3/project/${key}`);
+  return String(field(project.json, 'lead', 'accountId'));
+}
+
 /** V-5: can the app tell agents from customers? */
 const permCheck: Action = async (p) => {
   const issue = need(p, 'issue');
-  const account = need(p, 'account');
-  const issueRes = await getJson(route`/rest/api/3/issue/${issue}?fields=project`);
+  const issueRes = await getJson(route`/rest/api/3/issue/${issue}?fields=project,reporter`);
+  const account = await resolveAccount(need(p, 'account'), issueRes.json);
   const user = await getJson(route`/rest/api/3/user?accountId=${account}`);
   const check = await sendJson('POST', route`/rest/api/3/permissions/check`, {
     accountId: account,
@@ -126,7 +135,24 @@ const permCheck: Action = async (p) => {
     ],
   });
   const granted = field(check.json, 'projectPermissions');
+  const projectKey = String(field(issueRes.json, 'fields', 'project', 'key'));
+  const byProject = await sendJson('POST', route`/rest/api/3/permissions/check`, {
+    accountId: account,
+    projectPermissions: [
+      {
+        projects: [Number(field(issueRes.json, 'fields', 'project', 'id'))],
+        permissions: ['WORK_ON_ISSUES'],
+      },
+    ],
+  });
+  const search = await getJson(
+    route`/rest/api/3/user/permission/search?permissions=WORK_ON_ISSUES&projectKey=${projectKey}&accountId=${account}`,
+  );
   return {
+    checkByProjectStatus: byProject.status,
+    checkByProjectGranted: field(byProject.json, 'projectPermissions'),
+    permissionSearchStatus: search.status,
+    permissionSearchMatches: Array.isArray(search.json) ? search.json.length : null,
     userStatus: user.status,
     accountType: field(user.json, 'accountType'),
     checkStatus: check.status,

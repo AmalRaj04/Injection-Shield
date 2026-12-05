@@ -11,17 +11,17 @@ Spike tools (removed in task 0.8):
 
 | ID | Question | Result | Evidence | Decision |
 | --- | --- | --- | --- | --- |
-| V-1 | Triggers fire for portal, email, customer comments; latency | pending | | |
-| V-2 | App can edit a customer's public comment and keep it public | pending | | |
+| V-1 | Triggers fire for portal, email, customer comments; latency | partial | Portal SHLD-15/16: `created:issue` (actor type absent, `atlassianId` present), `commented:issue` ×2 (comments 10001, 10002, `actorType=customer`), `updated:issue` after attachment. Each logged within seconds of the action; `ms` not computable, as the payload has no numeric timestamp. **No event for the customer's comment edit** under `commented:issue`. `avi:jira:updated:comment` added (spike) to re-test. Email channel pending | |
+| V-2 | App can edit a customer's public comment and keep it public | partial | `edit-comment` SHLD-15 c10001 `notify=false` → PUT 200, `authorType=customer`, `jsdPublic` true→true, property `sd.allow.public.comment` kept. Portal view pending | |
 | V-3 | `notifyUsers=false` works for the app | partial | 2026-12-05 `edit-description` SHLD-1 `notify=false` → GET 200, PUT 204 (accepted as app). Inbox check on a customer comment pending | |
 | V-4 | App comment with `sd.public.comment {internal:true}` is internal | partial | 2026-12-05 `internal-note` SHLD-1 → 201, comment 10000, `jsdPublic:false`. Portal view as `cust1` pending | |
-| V-5 | App can tell agents from customers with Atlassian accounts | pending | | |
-| V-6 | `created:attachment` payload has attachment and issue IDs | pending | | |
-| V-7 | `asApp().requestJira` downloads attachment bytes | pending | | |
+| V-5 | App can tell agents from customers with Atlassian accounts | partial | `GET user` as app → 200: cust1 `customer`, project lead `atlassian`. `POST permissions/check` as app → **403** (both the `issues` and SPEC `projects` shapes). `GET user/permission/search?permissions=WORK_ON_ISSUES&projectKey=SHLD&accountId=…` → 200: lead 1 match, cust1 0. cust2 pending | Use `user/permission/search` instead of `permissions/check` for `isProjectAgent` (if cust2 → 0) |
+| V-6 | `created:attachment` payload has attachment and issue IDs | pass | `created:attachment` for 10000 and 10002: payload keys include `attachment.id`, `attachment.issueId`, `attachment.mimeType`, `attachment.size`. Top-level `issue` absent | Attachment job keys from `attachment.issueId` |
+| V-7 | `asApp().requestJira` downloads attachment bytes | partial | `attachment` 10000: meta 200, content 200, 5 bytes, `text/plain`, sha256 `054de311…8389e`. Local hash comparison pending | |
 | V-8 | App can create issues in a JSM project via REST v3 | pass | 2026-12-05 `survival-create` SHLD: issue type found, 9× REST v3 → 201 (SHLD-1,3,5,7,9,11–14), 5× servicedesk API → 201 (serviceDeskId 1, requestTypeId 1) | Demo kit (§12.3) creates tickets via REST v3 as planned |
-| V-9 | `unpdf` bundles and runs within limits (5 MB, 50 pages) | pending | | |
+| V-9 | `unpdf` bundles and runs within limits (5 MB, 50 pages) | pass | `pdf` 10002 (4.9 MB, 50 pages) in webtrigger: download 1.0 s, total 45.3 s, RSS 425 MB, 16.6 M chars, `invisibleRenderMode=1`, `whiteFillOps=1` | Bundles and detects both tricks. 45 s needs the attachment consumer's `timeoutSeconds` raised and a text cap (Open issue, Phase 7) |
 | V-10 | Automation JQL can use entity-property aliases | pending | | |
-| V-11 | `dynamicProperties` return shape for the status lozenge | pending | | |
+| V-11 | `dynamicProperties` return shape for the status lozenge | pass | User saw "Not scanned" lozenge on the panel | §11.2 shape works as written |
 | V-12 | File download from UI Kit via data-URL `Link` | pending | | |
 | V-13 | Survival matrix | partial | API channels: all 9 techniques `kept` in REST v3, all 5 text techniques `kept` via servicedesk API. Portal + email pending. See `survival-matrix.md` | |
 | V-14 | "Before" attack reproduced once | pending | | |
