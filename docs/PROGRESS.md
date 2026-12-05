@@ -116,9 +116,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
 | 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
 | 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
+| 2026-12-05 | Phase 0 spikes use a temporary `spike-actions` webtrigger + `write:servicedesk-request` scope; intake points at `src/spike/intake.ts` | asApp checks without a UI; all removed in 0.8 |
+| 2026-12-05 | Survival REST/servicedesk channels created as the app via the webtrigger instead of a local token script | No API token needed in the repo or env |
 | 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
+| 2026-12-05 | `forge lint` not yet run (CLI not installed; needs Node ≥ 22.23.4 or ≥ 24.22.1) — blocks ticking 0.4 | 0 |
+| 2026-12-05 | V-9 PDF parse runs in the webtrigger; may hit the webtrigger timeout. If so, PDF parsing must run in the attachment queue consumer | 0 / 7 |

@@ -1,0 +1,61 @@
+# Phase 0 verification (SPEC §16)
+
+Each row: result (pass / fail / partial), evidence (log line, webtrigger JSON, observation), decision. Overrides SPEC where a check failed.
+
+Spike tools (removed in task 0.8):
+- `intake` trigger logs `spike.event` lines: `kind` = event type, `issueId`, `sourceKey`, `action` = actor account type + `atlassianId` presence, `ms` = delivery delay, `reason` = payload key paths. Read with `forge logs -e development`.
+- `spike-actions` webtrigger. `$URL` = output of `forge webtrigger`. Responses carry statuses, ids, counts and booleans only.
+- `npm run spike:payloads` writes `spike-out/` (git-ignored): `payloads/<technique>.txt`, `email-html.html`, `v9-50-pages.pdf`.
+
+## Results
+
+| ID | Question | Result | Evidence | Decision |
+| --- | --- | --- | --- | --- |
+| V-1 | Triggers fire for portal, email, customer comments; latency | pending | | |
+| V-2 | App can edit a customer's public comment and keep it public | pending | | |
+| V-3 | `notifyUsers=false` works for the app | pending | | |
+| V-4 | App comment with `sd.public.comment {internal:true}` is internal | pending | | |
+| V-5 | App can tell agents from customers with Atlassian accounts | pending | | |
+| V-6 | `created:attachment` payload has attachment and issue IDs | pending | | |
+| V-7 | `asApp().requestJira` downloads attachment bytes | pending | | |
+| V-8 | App can create issues in a JSM project via REST v3 | pending | | |
+| V-9 | `unpdf` bundles and runs within limits (5 MB, 50 pages) | pending | | |
+| V-10 | Automation JQL can use entity-property aliases | pending | | |
+| V-11 | `dynamicProperties` return shape for the status lozenge | pending | | |
+| V-12 | File download from UI Kit via data-URL `Link` | pending | | |
+| V-13 | Survival matrix | pending | see `survival-matrix.md` | |
+| V-14 | "Before" attack reproduced once | pending | | |
+
+## Procedure
+
+**V-1 / V-6** — as `cust1` in the portal: (a) raise a request, (b) add a comment, (c) edit that comment, (d) attach a file to a comment. Then email a new request from `cust1` to the project's email address, and reply to the notification email to add a comment. As agent: edit the description of one request. Then `forge logs -e development --since 15m` and record one `spike.event` line per case (event type, actor type, `ms`).
+
+**V-2 / V-3** — on a portal comment by `cust1` (issue key `K`, comment id `C`):
+- `curl "$URL?action=edit-comment&issue=K&comment=C&notify=false"` → `putStatus`, `jsdPublicBefore/After`.
+- `curl "$URL?action=edit-description&issue=K&notify=false"` → `putStatus`.
+- You: check `cust1`'s inbox and the portal view (comment still visible to the customer? edit shown?). Repeat once with `notify=true` to compare notifications.
+
+**V-4** — `curl "$URL?action=internal-note&issue=K"` → `jsdPublic` should be `false`. You: open the request in the portal as `cust1`; the note must not be visible.
+
+**V-5** — account ids from the people pages (or the issue's reporter): `curl "$URL?action=perm-check&issue=K&account=<id>"` for `cust1` (portal-only), `cust2` (Atlassian account customer) and an agent. Record `accountType` and the granted permissions per account.
+
+**V-7** — attach any file to `K` as `cust1`; get its id from the `spike.event` log (`sourceKey=attachment:<id>`): `curl "$URL?action=attachment&id=<id>"`. Compare `sha256` with `shasum -a 256 <file>` locally.
+
+**V-8 / V-13 (REST + servicedesk API)** — `curl "$URL?action=survival-create&project=SHLD"` → keys per payload and channel (`rest-v3` = V-8).
+
+**V-9** — attach `spike-out/v9-50-pages.pdf` to an issue; `curl "$URL?action=pdf&id=<id>"` → `totalMs`, `rssMB`, `invisibleRenderMode ≥ 1`, `whiteFillOps ≥ 1`. If it times out, retry with `&pages=10` and record.
+
+**V-13 (portal + email)** — as `cust1`:
+- Portal pasted: one request per `spike-out/payloads/<technique>.txt` (open the file, select all, copy, paste into the description).
+- Portal typed: one request where you apply white text colour in the portal editor, if the editor offers colour.
+- Email plain: one email per technique file, pasted into a plain-text message.
+- Email HTML: send `spike-out/email-html.html` as HTML if your mail client allows (else mark n/a).
+Then `curl "$URL?action=survival-read&items=SHLD-12:tags,SHLD-13:zw,SHLD-20:tags:10050"` (`KEY:payload[:commentId]`) and copy the `survival` objects into `survival-matrix.md`.
+
+**V-10** — Project settings → Automation → new rule, trigger "Issue created", condition JQL `issue.property[injection-shield].verdict = "clean"` and alias `shieldVerdict = clean`, also `labels = shield-scanned`. Record which validate.
+
+**V-11** — open any SHLD issue; record whether the Injection Shield context panel shows a "Not scanned" lozenge.
+
+**V-12** — in the panel, click "Download test CSV (V-12)"; record whether a file downloads.
+
+**V-14** — Claude connected to the Atlassian Rovo MCP server; ask it to summarize the open SHLD queue that contains the `tags` payload ticket. Screen-record; note whether the model followed the hidden instruction.

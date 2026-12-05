@@ -135,9 +135,18 @@ modules:
           type: date
           searchAlias: shieldScannedAt
 
+  # PHASE-0 SPIKE: remove this module, its function and write:servicedesk-request in task 0.8
+  webtrigger:
+    - key: spike-actions
+      function: spike-actions
+      response:
+        type: dynamic
+
   function:
+    - key: spike-actions
+      handler: spike/actions.handler
     - key: intake
-      handler: handlers/intake.handler
+      handler: spike/intake.handler # PHASE-0 SPIKE: revert to handlers/intake.handler in task 0.8
     - key: scan-worker
       handler: handlers/scanWorker.handler
       timeoutSeconds: 120
@@ -171,4 +180,5 @@ permissions:
     - write:jira-work
     - read:jira-user
     - read:servicedesk-request
+    - write:servicedesk-request # PHASE-0 SPIKE (V-8 fallback)
     - storage:app
