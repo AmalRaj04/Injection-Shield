@@ -115,6 +115,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | Engine purity lint also bans `Date`, `fetch`, `Math.random` | Enforces CLAUDE.md "no clock, no network, no randomness" |
 | 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
 | 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
+| 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
 | 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
 
 ## Open issues
