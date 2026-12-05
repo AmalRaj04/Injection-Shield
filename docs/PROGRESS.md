@@ -24,7 +24,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 0 — Scaffold + platform verification
 
 - [ ] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
-- [ ] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
+- [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [ ] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [ ] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
@@ -111,6 +111,11 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Date | Decision | Reason |
 | --- | --- | --- |
 | 2026-12-05 | Docs PRD v1.0 and SPEC v1.0 adopted | Baseline |
+| 2026-12-05 | ESLint 10 flat config `eslint.config.js` instead of `.eslintrc.cjs` | ESLint ≥ 9 dropped eslintrc; same rules |
+| 2026-12-05 | Engine purity lint also bans `Date`, `fetch`, `Math.random` | Enforces CLAUDE.md "no clock, no network, no randomness" |
+| 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
+| 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
+| 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
 
 ## Open issues
 
