@@ -13,18 +13,22 @@ Spike tools (removed in task 0.8):
 | --- | --- | --- | --- | --- |
 | V-1 | Triggers fire for portal, email, customer comments; latency | pending | | |
 | V-2 | App can edit a customer's public comment and keep it public | pending | | |
-| V-3 | `notifyUsers=false` works for the app | pending | | |
-| V-4 | App comment with `sd.public.comment {internal:true}` is internal | pending | | |
+| V-3 | `notifyUsers=false` works for the app | partial | 2026-12-05 `edit-description` SHLD-1 `notify=false` → GET 200, PUT 204 (accepted as app). Inbox check on a customer comment pending | |
+| V-4 | App comment with `sd.public.comment {internal:true}` is internal | partial | 2026-12-05 `internal-note` SHLD-1 → 201, comment 10000, `jsdPublic:false`. Portal view as `cust1` pending | |
 | V-5 | App can tell agents from customers with Atlassian accounts | pending | | |
 | V-6 | `created:attachment` payload has attachment and issue IDs | pending | | |
 | V-7 | `asApp().requestJira` downloads attachment bytes | pending | | |
-| V-8 | App can create issues in a JSM project via REST v3 | pending | | |
+| V-8 | App can create issues in a JSM project via REST v3 | pass | 2026-12-05 `survival-create` SHLD: issue type found, 9× REST v3 → 201 (SHLD-1,3,5,7,9,11–14), 5× servicedesk API → 201 (serviceDeskId 1, requestTypeId 1) | Demo kit (§12.3) creates tickets via REST v3 as planned |
 | V-9 | `unpdf` bundles and runs within limits (5 MB, 50 pages) | pending | | |
 | V-10 | Automation JQL can use entity-property aliases | pending | | |
 | V-11 | `dynamicProperties` return shape for the status lozenge | pending | | |
 | V-12 | File download from UI Kit via data-URL `Link` | pending | | |
-| V-13 | Survival matrix | pending | see `survival-matrix.md` | |
+| V-13 | Survival matrix | partial | API channels: all 9 techniques `kept` in REST v3, all 5 text techniques `kept` via servicedesk API. Portal + email pending. See `survival-matrix.md` | |
 | V-14 | "Before" attack reproduced once | pending | | |
+
+## Notes
+
+- 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
 
 ## Procedure
 
