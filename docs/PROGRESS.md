@@ -1,0 +1,118 @@
+# Progress — Injection Shield
+
+**Current phase:** Phase 0 — IN PROGRESS
+**Deadline:** 2026-12-22 12:00 PST
+
+Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
+
+| Phase | Name | Target dates | SPEC sections to read | Status |
+| --- | --- | --- | --- | --- |
+| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | IN PROGRESS |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | NOT STARTED |
+| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
+| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
+| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
+| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
+| 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
+| 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
+| 8 | P1 extras (only if on schedule) | Dec 17–18 | §7.9, §7.10 | NOT STARTED |
+| 9 | Release: prod deploy, Marketplace, README | Dec 18–19 | §15, §18 | NOT STARTED |
+| 10 | Video + submission (done by me) | Dec 20–21 | PRD §12 | NOT STARTED |
+
+---
+
+## Phase 0 — Scaffold + platform verification
+
+- [ ] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
+- [ ] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
+- [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
+- [ ] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
+- [ ] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
+- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
+- [ ] 0.7 Survival matrix in `docs/survival-matrix.md`
+- [ ] 0.8 Spike code removed or isolated; decisions recorded below
+
+**Exit:** every V-row has pass/fail + decision; SPEC deviations listed under Decisions.
+
+## Phase 1 — Detection engine
+
+- [ ] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
+- [ ] 1.2 Rules H1–H5, H7 reveal, H8
+- [ ] 1.3 Rules H6, L1–L3
+- [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
+- [ ] 1.5 Neutralize (ADF + text), display, stableStringify
+- [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
+
+**Exit:** `npm run test:cov` green; neutralize postconditions pass.
+
+## Phase 2 — Corpus + measurement
+
+- [ ] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
+- [ ] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
+- [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
+- [ ] 2.4 First report reviewed; rule fixes recorded
+
+**Exit:** report generated; targets status known.
+
+## Phase 3 — Storage + Jira client
+
+- [ ] 3.1 Settings (defaults, validation), keys
+- [ ] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
+- [ ] 3.3 Jira wrappers (issues, comments, attachments, users, properties, permissions, search) + retry classification
+- [ ] 3.4 Unit tests with KVS and requestJira mocks
+
+## Phase 4 — Event pipeline
+
+- [ ] 4.1 Queues, job types, intake handler
+- [ ] 4.2 Trust resolution
+- [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
+- [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
+- [ ] 4.5 Errors + retries
+- [ ] 4.6 Verified on dev site: AC-1…AC-7, AC-13
+
+## Phase 5 — Issue panel + restore
+
+- [ ] 5.1 panelStatus (lozenge)
+- [ ] 5.2 panelResolver with server-side auth
+- [ ] 5.3 issuePanel UI, all states
+- [ ] 5.4 Restore + confirm jobs
+- [ ] 5.5 Verified: AC-9, AC-10
+
+## Phase 6 — Admin, Get started, Demo kit
+
+- [ ] 6.1 adminResolver with ADMINISTER check
+- [ ] 6.2 Overview, Detections, Settings, Audit tabs
+- [ ] 6.3 Get started page
+- [ ] 6.4 Demo kit
+- [ ] 6.5 Verified: AC-11, AC-12
+
+## Phase 7 — Attachments + final measurement
+
+- [ ] 7.1 Extractors: text, PDF, DOCX, HTML
+- [ ] 7.2 processAttachment
+- [ ] 7.3 Verified: AC-8
+- [ ] 7.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
+
+## Phase 8 — P1 extras
+
+- [ ] 8.1 Backfill · 8.2 CSV export · 8.3 Retention + cleanup · 8.4 Custom fields · 8.5 Agent scanning · 8.6 EML
+
+## Phase 9 — Release
+
+- [ ] 9.1 Production deploy, install link tested on a fresh site (AC-15)
+- [ ] 9.2 README, automation recipe, limitations, privacy
+- [ ] 9.3 Marketplace listing submitted
+- [ ] 9.4 Security checklist SPEC §15 complete
+
+---
+
+## Decisions
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-05 | Docs PRD v1.0 and SPEC v1.0 adopted | Baseline |
+
+## Open issues
+
+| Date | Issue | Phase to handle |
+| --- | --- | --- |
