@@ -28,7 +28,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
-- [x] 0.6 V-1…V-14 checked; results in `docs/verification.md`
+- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
 - [x] 0.7 Survival matrix in `docs/survival-matrix.md`
 - [x] 0.8 Spike code removed or isolated; decisions recorded below
 
@@ -126,7 +126,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | §9.3 automation recipe uses `issue.property[injection-shield].verdict` + `labels = shield-scanned` | V-10: both validate; alias `shieldVerdict` untested until real data exists |
 | 2026-12-06 | `write:servicedesk-request` not needed | V-8: REST v3 creates JSM issues; removed with the spike |
 | 2026-12-06 | `notifyUsers=false` on all app edits kept; internal notes via `sd.public.comment` kept | V-3, V-4 pass |
-| 2026-12-06 | Demo/video claim: hidden text reaches the AI (decoded verbatim), not "the AI gets hijacked" | V-14: Claude decoded the tag payload but refused to act |
 | 2026-12-06 | `unpdf`, `pdfjs-dist`, `pdf-lib` kept after spike removal | Needed by Phase 7 extractors / Phase 2 fixtures; V-9 proved bundling |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
@@ -140,3 +139,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | Task 0.3: CI not yet run on GitHub — branch not pushed | 0 |
+| 2026-12-06 | V-14 not reproduced yet: run 1 used an overt payload and Claude refused. Re-run with realistic payloads before the phase gate | 0 |
