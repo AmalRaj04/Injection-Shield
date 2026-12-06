@@ -37,6 +37,8 @@ export const DEFAULT_ALLOWED_DOMAINS: readonly string[] = [
   'jira.com',
   'atl-paas.net',
   'atlassian-dev.net',
+  // Outlook rewrites links in emailed tickets to this host (Phase 3 decision).
+  'safelinks.protection.outlook.com',
 ];
 
 export function defaultEngineSettings(): EngineSettings {
