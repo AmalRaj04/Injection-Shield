@@ -28,9 +28,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
-- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
-- [ ] 0.7 Survival matrix in `docs/survival-matrix.md`
-- [ ] 0.8 Spike code removed or isolated; decisions recorded below
+- [x] 0.6 V-1…V-14 checked; results in `docs/verification.md`
+- [x] 0.7 Survival matrix in `docs/survival-matrix.md`
+- [x] 0.8 Spike code removed or isolated; decisions recorded below
 
 **Exit:** every V-row has pass/fail + decision; SPEC deviations listed under Decisions.
 
@@ -121,11 +121,22 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | `noEmit` removed from `tsconfig.json` (kept in the `typecheck` script) | Forge bundler's ts-loader uses the same tsconfig and emits nothing otherwise |
 | 2026-12-05 | `pdfjs-dist` added as a dependency | `unpdf` statically resolves `pdfjs-dist/package.json`; the Forge bundler fails without it |
 | 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
+| 2026-12-06 | SPEC §7.3 `isProjectAgent`: `GET /rest/api/3/user/permission/search?permissions=WORK_ON_ISSUES&projectKey=…&accountId=…` (match > 0) replaces `POST permissions/check` | V-5: `permissions/check` returns 403 as app; permission search separates agents from customers |
+| 2026-12-06 | Export CSV (§11.3) shows the CSV in a `CodeBlock` to copy | V-12: data-URL `Link` downloads nothing in UI Kit |
+| 2026-12-06 | §9.3 automation recipe uses `issue.property[injection-shield].verdict` + `labels = shield-scanned` | V-10: both validate; alias `shieldVerdict` untested until real data exists |
+| 2026-12-06 | `write:servicedesk-request` not needed | V-8: REST v3 creates JSM issues; removed with the spike |
+| 2026-12-06 | `notifyUsers=false` on all app edits kept; internal notes via `sd.public.comment` kept | V-3, V-4 pass |
+| 2026-12-06 | Demo/video claim: hidden text reaches the AI (decoded verbatim), not "the AI gets hijacked" | V-14: Claude decoded the tag payload but refused to act |
+| 2026-12-06 | `unpdf`, `pdfjs-dist`, `pdf-lib` kept after spike removal | Needed by Phase 7 extractors / Phase 2 fixtures; V-9 proved bundling |
+| 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-05 | Dev version not eligible for Runs on Atlassian: only reason is the spike webtrigger. Re-run `forge eligibility` after 0.8 | 0 / 9 |
 | 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
 | 2026-12-06 | Customers cannot edit comments in the JSM portal; PRD AC-6 (customer edits a comment) has no portal path. Needs your call on re-scoping | 0 |
+| 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
+| 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
+| 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
+| 2026-12-06 | Task 0.3: CI not yet run on GitHub — branch not pushed | 0 |
