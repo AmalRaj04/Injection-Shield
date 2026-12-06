@@ -64,7 +64,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 4 — Event pipeline
 
 - [x] 4.1 Queues, job types, intake handler
-- [ ] 4.2 Trust resolution
+- [x] 4.2 Trust resolution
 - [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
 - [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
 - [ ] 4.5 Errors + retries
@@ -164,6 +164,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | Dev-only settings override: Forge variables `SHIELD_DEV_PROJECTS` / `SHIELD_DEV_MODE` apply only while stored settings name no project; removed in Phase 6 | No admin UI before Phase 6; FR-IN-3 default is "no project" |
 | 2026-12-10 | Intake queues attachment jobs now (worker stub until Phase 7); `deleted:issue` ignored until P1 cleanup | Stay inside the phase |
 | 2026-12-10 | AC-4 tested through HTML email (L1); a typed Markdown image is L3 (`[image markup removed: …]`) | The portal cannot insert outside images (Phase 0) |
+| 2026-12-10 | Trust cache stores agent status per project key (SPEC: project id) | Permission search takes the key (V-5); one less lookup |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues

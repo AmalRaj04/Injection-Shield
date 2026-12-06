@@ -1,0 +1,206 @@
+import type { APIResponse, RequestInit, Route } from '@forge/api';
+import type { JiraRequest } from '../../jira/client';
+
+// In-memory Jira for pipeline tests: serves the endpoints the pipeline calls. Test-only.
+
+export interface FakeComment {
+  id: string;
+  body: unknown;
+  authorAccountId: string;
+  authorName: string;
+  jsdPublic: boolean;
+}
+
+export interface FakeIssue {
+  id: string;
+  key: string;
+  projectId: string;
+  projectKey: string;
+  summary: string;
+  description: unknown;
+  labels: string[];
+  reporter?: string;
+  comments: Map<string, FakeComment>;
+  properties: Map<string, unknown>;
+}
+
+interface Failure {
+  method: string;
+  pathPrefix: string;
+  status: number;
+  times: number;
+}
+
+const json = (body: unknown, status = 200): APIResponse =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+const empty = (status = 204): APIResponse => new Response(null, { status });
+
+export class FakeJira {
+  readonly issues = new Map<string, FakeIssue>();
+  /** accountId → account type and the projects where the account is an agent. */
+  readonly users = new Map<string, { accountType: string; agentIn: string[] }>();
+  readonly calls: { method: string; path: string; body?: unknown }[] = [];
+  private failures: Failure[] = [];
+  private nextComment = 20000;
+  /** Runs after each successful GET of an issue or comment (to simulate concurrent edits). */
+  onRead: ((issue: FakeIssue) => void) | undefined;
+
+  addIssue(issue: Partial<FakeIssue> & { id: string; key: string }): FakeIssue {
+    const full: FakeIssue = {
+      projectId: '10000',
+      projectKey: 'SHLD',
+      summary: '',
+      description: null,
+      labels: [],
+      comments: new Map(),
+      properties: new Map(),
+      ...issue,
+    };
+    this.issues.set(full.id, full);
+    return full;
+  }
+
+  addComment(issueId: string, c: Omit<FakeComment, 'jsdPublic'> & { jsdPublic?: boolean }): void {
+    this.issues.get(issueId)?.comments.set(c.id, { jsdPublic: true, ...c });
+  }
+
+  /** The next `times` calls whose method and path prefix match fail with `status`. */
+  fail(method: string, pathPrefix: string, status: number, times = 1): void {
+    this.failures.push({ method, pathPrefix, status, times });
+  }
+
+  writes(): { method: string; path: string; body?: unknown }[] {
+    return this.calls.filter((c) => c.method !== 'GET');
+  }
+
+  readonly request: JiraRequest = async (route: Route, init?: RequestInit) => {
+    const method = init?.method ?? 'GET';
+    const url = new URL(`https://jira.test${route.value}`);
+    const body = typeof init?.body === 'string' ? (JSON.parse(init.body) as unknown) : undefined;
+    this.calls.push(
+      body === undefined ? { method, path: route.value } : { method, path: route.value, body },
+    );
+    const failure = this.failures.find(
+      (f) => f.method === method && route.value.startsWith(f.pathPrefix) && f.times > 0,
+    );
+    if (failure) {
+      failure.times--;
+      return empty(failure.status);
+    }
+    return this.route(method, url, body);
+  };
+
+  private route(method: string, url: URL, body: unknown): APIResponse {
+    const parts = url.pathname.split('/').filter(Boolean).slice(3);
+    const q = url.searchParams;
+    if (parts[0] === 'user' && parts[1] === 'permission') {
+      const user = this.users.get(q.get('accountId') ?? '');
+      return json(
+        user?.agentIn.includes(q.get('projectKey') ?? '')
+          ? [{ accountId: q.get('accountId') }]
+          : [],
+      );
+    }
+    if (parts[0] === 'user') {
+      const user = this.users.get(q.get('accountId') ?? '');
+      return user ? json({ accountType: user.accountType }) : empty(404);
+    }
+    if (parts[0] === 'project') {
+      const issue = [...this.issues.values()].find((i) => i.projectKey === parts[1]);
+      return issue
+        ? json({
+            id: issue.projectId,
+            key: issue.projectKey,
+            projectTypeKey: 'service_desk',
+            issueTypes: [{ id: '10001' }],
+          })
+        : empty(404);
+    }
+    if (parts[0] !== 'issue') return empty(404);
+    const issue = this.issues.get(parts[1] ?? '');
+    if (!issue) return empty(404);
+    const sub = parts[2];
+    if (sub === undefined) return this.issueRoute(method, issue, body);
+    if (sub === 'comment') return this.commentRoute(method, issue, parts[3], body);
+    if (sub === 'properties') {
+      const key = parts[3] ?? '';
+      if (method === 'PUT') {
+        issue.properties.set(key, body);
+        return empty(200);
+      }
+      return issue.properties.has(key)
+        ? json({ key, value: issue.properties.get(key) })
+        : empty(404);
+    }
+    return empty(404);
+  }
+
+  private issueRoute(method: string, issue: FakeIssue, body: unknown): APIResponse {
+    if (method === 'GET') {
+      const res = json({
+        id: issue.id,
+        key: issue.key,
+        fields: {
+          summary: issue.summary,
+          description: issue.description,
+          labels: issue.labels,
+          ...(issue.reporter ? { reporter: { accountId: issue.reporter } } : {}),
+          project: { id: issue.projectId, key: issue.projectKey },
+        },
+      });
+      this.onRead?.(issue);
+      return res;
+    }
+    const b = body as {
+      fields?: { summary?: string; description?: unknown };
+      update?: { labels?: { add?: string; remove?: string }[] };
+    };
+    if (b.fields?.summary !== undefined) issue.summary = b.fields.summary;
+    if (b.fields?.description !== undefined) issue.description = b.fields.description;
+    for (const op of b.update?.labels ?? []) {
+      if (op.add && !issue.labels.includes(op.add)) issue.labels.push(op.add);
+      if (op.remove) issue.labels = issue.labels.filter((l) => l !== op.remove);
+    }
+    return empty(204);
+  }
+
+  private commentRoute(
+    method: string,
+    issue: FakeIssue,
+    id: string | undefined,
+    body: unknown,
+  ): APIResponse {
+    if (method === 'POST') {
+      const b = body as {
+        body: unknown;
+        properties?: { key: string; value: { internal?: boolean } }[];
+      };
+      const internal = b.properties?.some(
+        (p) => p.key === 'sd.public.comment' && p.value.internal === true,
+      );
+      const created: FakeComment = {
+        id: String(this.nextComment++),
+        body: b.body,
+        authorAccountId: 'app',
+        authorName: 'Injection Shield',
+        jsdPublic: !internal,
+      };
+      issue.comments.set(created.id, created);
+      return json({ id: created.id, jsdPublic: created.jsdPublic }, 201);
+    }
+    const comment = issue.comments.get(id ?? '');
+    if (!comment) return empty(404);
+    if (method === 'PUT') {
+      comment.body = (body as { body: unknown }).body;
+      return json({ id: comment.id });
+    }
+    const res = json({
+      id: comment.id,
+      body: comment.body,
+      author: { accountId: comment.authorAccountId, displayName: comment.authorName },
+      jsdPublic: comment.jsdPublic,
+    });
+    this.onRead?.(issue);
+    return res;
+  }
+}
