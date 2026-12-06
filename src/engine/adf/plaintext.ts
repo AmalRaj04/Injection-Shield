@@ -15,7 +15,7 @@ export function toPlainVisible(doc: unknown): string {
           text: u.text,
           unitStart: 0,
           block: m?.block ?? 0,
-          tight: m?.nodeType === 'text',
+          tight: u.loc.kind === 'text' && m?.nodeType === 'text',
           inCode: m?.inCode ?? false,
         };
       }),

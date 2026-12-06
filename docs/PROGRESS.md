@@ -39,7 +39,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
 - [x] 1.2 Rules H1–H5, H7 reveal, H8
 - [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
-- [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
+- [x] 1.4 Rules I1–I4, severity escalation, verdictHint
 - [ ] 1.5 Neutralize (ADF + text), display, stableStringify
 - [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
 
@@ -137,6 +137,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Corpus joins adjacent ADF text nodes with no separator (SPEC §5.2 says a space between inline siblings); other inline nodes get a space | Adjacent text nodes render as one word; a space would let "ign"+bold"ore" dodge I rules |
 | 2026-12-06 | Normalization lower-cases before the confusable fold, and keeps line breaks ('\n') when collapsing whitespace | Upper-case look-alikes fold too; I2 line anchors and I3 sentence splits need line breaks |
 | 2026-12-06 | `ScanResult.truncated: boolean` instead of an `info` finding for walker caps | `RuleId` has no generic id; a flag is clearer than a fake rule |
+| 2026-12-06 | Sentences end at a line break or at . ! ? followed by whitespace/end (SPEC: split on `[.!?\n]`) | Splitting on every dot broke URLs inside I3 sentences (wrong host → wrong severity) |
+| 2026-12-06 | L3 matches found inside decoded (H7) text are reported but not neutralizable | The H run that carries them is removed anyway; a second edit would overlap it |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
