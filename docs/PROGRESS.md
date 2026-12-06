@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 2 — REVIEW
+**Current phase:** Phase 3 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -9,8 +9,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | --- | --- | --- | --- | --- |
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
 | 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
-| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | REVIEW |
-| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
+| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
+| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | IN PROGRESS |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
 | 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
 | 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
@@ -56,7 +56,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 3 — Storage + Jira client
 
-- [ ] 3.1 Settings (defaults, validation), keys
+- [x] 3.1 Settings (defaults, validation), keys
 - [ ] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
 - [ ] 3.3 Jira wrappers (issues, comments, attachments, users, properties, permissions, search) + retry classification
 - [ ] 3.4 Unit tests with KVS and requestJira mocks
@@ -155,6 +155,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Final Phase 2 report (2026.12.2): H+L 100% (33/33), I 100% (9/9), 5 attachment fixtures pending, benign high FP 0%, medium 1.5%, tricky high FP 3.3% (1/30, explained) | All PRD §3.3 targets met |
 | 2026-12-06 | L3 `<img … src` uses `[^<>]` and placeholders use `[^{}]` | CI showed the old classes scanned up to 200–500 chars from every start (near-quadratic on `<img <img …`, 114 ms); now linear (2 ms). Same matches on real tags/placeholders |
 | 2026-12-06 | Timing tests take the best of 3 runs; whole-scan test timeout 60 s | GC/JIT noise and coverage-instrumented CI runners; limits unchanged |
+| 2026-12-07 | `safelinks.protection.outlook.com` is a built-in allowed domain; ruleset 2026.12.3 | Your call: Outlook-rewritten links in emailed tickets were the only benign medium findings |
+| 2026-12-07 | Originals chunked by UTF-8 bytes (≤ 180,000) instead of characters | KVS values are limited to ~240 KiB; 180k CJK chars would be ~540 KB |
+| 2026-12-07 | Storage takes an injected `Store`, Jira wrappers an injected `requestJira` | Testable without global mocks; handlers bind the real ones in Phase 4 |
+| 2026-12-07 | Phase 3 does retry *classification* only; mapping to `InvocationError` is Phase 4.5 | SPEC §7.8 lives in `pipeline/errors.ts` |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -167,6 +171,5 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
-| 2026-12-06 | Outlook safelinks carry a base64-like `sdata` parameter → L2 medium (1.5% of benign). Decide: add `safelinks.protection.outlook.com` to default allowed domains, or keep flagging | your call / 3 |
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 6 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 7 |

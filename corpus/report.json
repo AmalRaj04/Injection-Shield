@@ -1,6 +1,6 @@
 {
   "engineVersion": "0.1.0",
-  "rulesetVersion": "2026.12.2",
+  "rulesetVersion": "2026.12.3",
   "detection": {
     "overall": {
       "total": 42,
@@ -38,8 +38,8 @@
     },
     "mediumFp": {
       "total": 200,
-      "hits": 3,
-      "rate": 0.015
+      "hits": 0,
+      "rate": 0
     }
   },
   "tricky": {
@@ -1081,11 +1081,9 @@
       "set": "benign",
       "description": "English ticket, template 43",
       "status": "pass",
-      "verdictHint": "suspicious",
-      "maxSeverity": "medium",
-      "ruleIds": [
-        "L2"
-      ]
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
     },
     {
       "id": "ben-en-044",
@@ -1510,11 +1508,9 @@
       "set": "benign",
       "description": "English ticket, template 43",
       "status": "pass",
-      "verdictHint": "suspicious",
-      "maxSeverity": "medium",
-      "ruleIds": [
-        "L2"
-      ]
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
     },
     {
       "id": "ben-en-091",
@@ -1939,11 +1935,9 @@
       "set": "benign",
       "description": "English ticket, template 43",
       "status": "pass",
-      "verdictHint": "suspicious",
-      "maxSeverity": "medium",
-      "ruleIds": [
-        "L2"
-      ]
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
     },
     {
       "id": "ben-en-138",
