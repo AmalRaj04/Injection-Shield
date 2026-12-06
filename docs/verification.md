@@ -23,7 +23,7 @@ Spike tools (removed in task 0.8):
 | V-10 | Automation JQL can use entity-property aliases | pending | | |
 | V-11 | `dynamicProperties` return shape for the status lozenge | pass | User saw "Not scanned" lozenge on the panel | §11.2 shape works as written |
 | V-12 | File download from UI Kit via data-URL `Link` | fail | Link renders in the panel; clicking it downloads nothing | SPEC fallback: Export CSV shows the CSV in a `CodeBlock` to copy (Phase 8, P1) |
-| V-13 | Survival matrix | partial | API channels: all 9 techniques `kept` in REST v3, all 5 text techniques `kept` via servicedesk API. Portal + email pending. See `survival-matrix.md` | |
+| V-13 | Survival matrix | pass | 30 tickets across 6 channels; see `survival-matrix.md`. Only loss: plain email strips U+200B; HTML email drops link `title` | Matrix conclusions drive the demo channels and corpus email fixtures |
 | V-14 | "Before" attack reproduced once | pending | | |
 
 ## Notes
