@@ -37,7 +37,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 1 — Detection engine
 
 - [x] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
-- [ ] 1.2 Rules H1–H5, H7 reveal, H8
+- [x] 1.2 Rules H1–H5, H7 reveal, H8
 - [ ] 1.3 Rules H6, L1–L3
 - [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
 - [ ] 1.5 Neutralize (ADF + text), display, stableStringify
