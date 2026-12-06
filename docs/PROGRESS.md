@@ -129,4 +129,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | Dev version not eligible for Runs on Atlassian: only reason is the spike webtrigger. Re-run `forge eligibility` after 0.8 | 0 / 9 |
 | 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
 | 2026-12-05 | V-1: customer comment edit fired no `commented:issue` event (PRD FR-IN-1 assumes it does); testing `avi:jira:updated:comment` | 0 / 4 |
-| 2026-12-05 | V-5: `permissions/check` returns 403 as app; `user/permission/search` works, pending cust2 | 0 / 4 |
+| 2026-12-06 | Customers cannot edit comments in the JSM portal; PRD AC-6 (customer edits a comment) has no portal path. Needs your call on re-scoping | 0 |

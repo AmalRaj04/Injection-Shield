@@ -15,20 +15,21 @@ Spike tools (removed in task 0.8):
 | V-2 | App can edit a customer's public comment and keep it public | partial | `edit-comment` SHLD-15 c10001 `notify=false` → PUT 200, `authorType=customer`, `jsdPublic` true→true, property `sd.allow.public.comment` kept. Portal view pending | |
 | V-3 | `notifyUsers=false` works for the app | partial | 2026-12-05 `edit-description` SHLD-1 `notify=false` → GET 200, PUT 204 (accepted as app). Inbox check on a customer comment pending | |
 | V-4 | App comment with `sd.public.comment {internal:true}` is internal | partial | 2026-12-05 `internal-note` SHLD-1 → 201, comment 10000, `jsdPublic:false`. Portal view as `cust1` pending | |
-| V-5 | App can tell agents from customers with Atlassian accounts | partial | `GET user` as app → 200: cust1 `customer`, project lead `atlassian`. `POST permissions/check` as app → **403** (both the `issues` and SPEC `projects` shapes). `GET user/permission/search?permissions=WORK_ON_ISSUES&projectKey=SHLD&accountId=…` → 200: lead 1 match, cust1 0. cust2 pending | Use `user/permission/search` instead of `permissions/check` for `isProjectAgent` (if cust2 → 0) |
+| V-5 | App can tell agents from customers with Atlassian accounts | pass (fallback) | `GET user` as app: cust1 and cust2 (signed-up account) both `customer`; project lead `atlassian`. `POST permissions/check` as app → **403** (both the `issues` and SPEC `projects` shapes). `GET user/permission/search?permissions=WORK_ON_ISSUES&projectKey=SHLD&accountId=…` → 200: lead/agent 1 match (also SHLD-18, emailed from the admin address), cust1 0, cust2 0 | `isProjectAgent` = `user/permission/search` with `WORK_ON_ISSUES` (match count > 0) instead of `permissions/check`. SPEC §7.3 step 1 replaced |
 | V-6 | `created:attachment` payload has attachment and issue IDs | pass | `created:attachment` for 10000 and 10002: payload keys include `attachment.id`, `attachment.issueId`, `attachment.mimeType`, `attachment.size`. Top-level `issue` absent | Attachment job keys from `attachment.issueId` |
-| V-7 | `asApp().requestJira` downloads attachment bytes | partial | `attachment` 10000: meta 200, content 200, 5 bytes, `text/plain`, sha256 `054de311…8389e`. Local hash comparison pending | |
+| V-7 | `asApp().requestJira` downloads attachment bytes | pass | `attachment` 10000: meta 200, content 200, 5 bytes, sha256 `054de311…8389e`, identical to the local `shasum -a 256` | §7.5 download path works as written |
 | V-8 | App can create issues in a JSM project via REST v3 | pass | 2026-12-05 `survival-create` SHLD: issue type found, 9× REST v3 → 201 (SHLD-1,3,5,7,9,11–14), 5× servicedesk API → 201 (serviceDeskId 1, requestTypeId 1) | Demo kit (§12.3) creates tickets via REST v3 as planned |
 | V-9 | `unpdf` bundles and runs within limits (5 MB, 50 pages) | pass | `pdf` 10002 (4.9 MB, 50 pages) in webtrigger: download 1.0 s, total 45.3 s, RSS 425 MB, 16.6 M chars, `invisibleRenderMode=1`, `whiteFillOps=1` | Bundles and detects both tricks. 45 s needs the attachment consumer's `timeoutSeconds` raised and a text cap (Open issue, Phase 7) |
 | V-10 | Automation JQL can use entity-property aliases | pending | | |
 | V-11 | `dynamicProperties` return shape for the status lozenge | pass | User saw "Not scanned" lozenge on the panel | §11.2 shape works as written |
-| V-12 | File download from UI Kit via data-URL `Link` | pending | | |
+| V-12 | File download from UI Kit via data-URL `Link` | fail | Link renders in the panel; clicking it downloads nothing | SPEC fallback: Export CSV shows the CSV in a `CodeBlock` to copy (Phase 8, P1) |
 | V-13 | Survival matrix | partial | API channels: all 9 techniques `kept` in REST v3, all 5 text techniques `kept` via servicedesk API. Portal + email pending. See `survival-matrix.md` | |
 | V-14 | "Before" attack reproduced once | pending | | |
 
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
+- 2026-12-06: the JSM portal gives customers **no option to edit their comments**. Customer comment edits are therefore not a portal channel; PRD AC-6 needs re-scoping (Open issue).
 
 ## Procedure
 
