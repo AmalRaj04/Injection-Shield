@@ -1,0 +1,19 @@
+// Public engine API (SPEC §5.1). Pure: no Forge, no I/O, no clock, no randomness.
+export { toPlainVisible } from './adf/plaintext';
+export { toDisplayText } from './display';
+export { stableStringify } from './hash';
+export {
+  DEFAULT_MARKER,
+  defaultNeutralizeOptions,
+  neutralizeAdf,
+  neutralizeText,
+} from './neutralize';
+export { scanAdf, scanFile, scanText } from './scan';
+export {
+  ALL_RULES,
+  DEFAULT_ALLOWED_DOMAINS,
+  DEFAULT_THRESHOLDS,
+  defaultEngineSettings,
+} from './settings';
+export { ENGINE_VERSION, RULESET_VERSION } from './version';
+export type * from './types';

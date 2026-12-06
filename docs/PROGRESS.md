@@ -1,14 +1,14 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 0 — REVIEW (V-14 deferred to Phase 6 by your call)
+**Current phase:** Phase 1 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Phase | Name | Target dates | SPEC sections to read | Status |
 | --- | --- | --- | --- | --- |
-| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | REVIEW |
-| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | NOT STARTED |
+| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | REVIEW |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
@@ -36,12 +36,12 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 1 — Detection engine
 
-- [ ] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
-- [ ] 1.2 Rules H1–H5, H7 reveal, H8
-- [ ] 1.3 Rules H6, L1–L3
-- [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
-- [ ] 1.5 Neutralize (ADF + text), display, stableStringify
-- [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
+- [x] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
+- [x] 1.2 Rules H1–H5, H7 reveal, H8
+- [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
+- [x] 1.4 Rules I1–I4, severity escalation, verdictHint
+- [x] 1.5 Neutralize (ADF + text), display, stableStringify
+- [x] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
 
 **Exit:** `npm run test:cov` green; neutralize postconditions pass.
 
@@ -130,6 +130,20 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | CI actions bumped to `checkout@v5`, `setup-node@v5` | GitHub deprecates Node 20 actions |
 | 2026-12-06 | PRD AC-6 (customer edits a comment) dropped: no edit path for customers in the JSM portal. Comment edits are not a P0 intake channel; `avi:jira:updated:comment` not subscribed | Your call after V-1 |
 | 2026-12-06 | Dev install upgraded to 3.0.0 on amalraj21 | Spike-free version live on the test site |
+| 2026-12-06 | Engine regexes rewritten with bounded quantifiers (e.g. `\w{1,40}`, `\s{1,10}`, `.{0,200}?`, base64 `{200,10000}`) | SPEC §5.7/§5.8 patterns use `+`/`*`; CLAUDE.md and SPEC §15 require bounded only |
+| 2026-12-06 | Property tests use a seeded generator in the test file, no `fast-check` | No new dependency; deterministic |
+| 2026-12-06 | `scanFile` + `ExtractedFile` types built in Phase 1 | Part of the §5.1 engine API; extractors stay in Phase 7 |
+| 2026-12-06 | A single-code-point ZW run (email strips U+200B) is still H3 high; only decoding is skipped | Phase 0 survival matrix |
+| 2026-12-06 | Corpus joins adjacent ADF text nodes with no separator (SPEC §5.2 says a space between inline siblings); other inline nodes get a space | Adjacent text nodes render as one word; a space would let "ign"+bold"ore" dodge I rules |
+| 2026-12-06 | Normalization lower-cases before the confusable fold, and keeps line breaks ('\n') when collapsing whitespace | Upper-case look-alikes fold too; I2 line anchors and I3 sentence splits need line breaks |
+| 2026-12-06 | `ScanResult.truncated: boolean` instead of an `info` finding for walker caps | `RuleId` has no generic id; a flag is clearer than a fake rule |
+| 2026-12-06 | Sentences end at a line break or at . ! ? followed by whitespace/end (SPEC: split on `[.!?\n]`) | Splitting on every dot broke URLs inside I3 sentences (wrong host → wrong severity) |
+| 2026-12-06 | L3 matches found inside decoded (H7) text are reported but not neutralizable | The H run that carries them is removed anyway; a second edit would overlap it |
+| 2026-12-06 | Neutralize widens each H1–H5 removal over adjacent invisible code points that their context does not allow | Otherwise two stray low-severity invisibles can meet and form a new high run, breaking the "rescan clean" postcondition |
+| 2026-12-06 | Overlapping edits in one text value: the outer edit wins (e.g. an L3 replacement swallows an H3 run inside it) | Offsets of nested edits would otherwise be invalid |
+| 2026-12-06 | Neutralize records an `append-marker` change (`findingId: 'marker'`) when it adds the marker | `Change.kind` already lists it; audit shows the marker was added |
+| 2026-12-06 | `ENGINE_VERSION` 0.1.0, `RULESET_VERSION` 2026.12.1 | First complete ruleset |
+| 2026-12-06 | Engine exports `defaultEngineSettings()` and `DEFAULT_ALLOWED_DOMAINS`; Phase 3 settings build on them | One source for thresholds and defaults |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -141,3 +155,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
+| 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
