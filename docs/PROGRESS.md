@@ -152,7 +152,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Ruleset 2026.12.2: I1 "you are now" needs an AI/role word; I1 "new task:" only with real/actual/secret/hidden/true; I3 target "internal" needs a data noun (notes, docs, …) | Benign help-desk phrasings (trk-017/018/029, ben-en templates 45–47) were flagged |
 | 2026-12-06 | Ruleset 2026.12.2: L2 long query alone is `low` (recorded, not flagged); encoded parameters are checked first and stay medium | Teams/SharePoint links have long queries; a real encoded payload must not hide behind a long query |
 | 2026-12-06 | Ruleset 2026.12.2: joining-letter context uses `Script_Extensions` | Arabic tatweel (U+0640) is script Common; ZWJ next to it was wrongly low |
-| 2026-12-06 | Final Phase 2 report (2026.12.2): H+L 100% (36/36), I 100% (9/9), benign high FP 0%, medium 1.5%, tricky high FP 3.3% (1/30, explained) | All PRD §3.3 targets met |
+| 2026-12-06 | Final Phase 2 report (2026.12.2): H+L 100% (33/33), I 100% (9/9), 5 attachment fixtures pending, benign high FP 0%, medium 1.5%, tricky high FP 3.3% (1/30, explained) | All PRD §3.3 targets met |
 | 2026-12-06 | L3 `<img … src` uses `[^<>]` and placeholders use `[^{}]` | CI showed the old classes scanned up to 200–500 chars from every start (near-quadratic on `<img <img …`, 114 ms); now linear (2 ms). Same matches on real tags/placeholders |
 | 2026-12-06 | Timing tests take the best of 3 runs; whole-scan test timeout 60 s | GC/JIT noise and coverage-instrumented CI runners; limits unchanged |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
