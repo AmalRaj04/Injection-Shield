@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 1 — IN PROGRESS
+**Current phase:** Phase 1 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -8,7 +8,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Phase | Name | Target dates | SPEC sections to read | Status |
 | --- | --- | --- | --- | --- |
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
-| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | IN PROGRESS |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | REVIEW |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
@@ -41,7 +41,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
 - [x] 1.4 Rules I1–I4, severity escalation, verdictHint
 - [x] 1.5 Neutralize (ADF + text), display, stableStringify
-- [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
+- [x] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
 
 **Exit:** `npm run test:cov` green; neutralize postconditions pass.
 
@@ -142,6 +142,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Neutralize widens each H1–H5 removal over adjacent invisible code points that their context does not allow | Otherwise two stray low-severity invisibles can meet and form a new high run, breaking the "rescan clean" postcondition |
 | 2026-12-06 | Overlapping edits in one text value: the outer edit wins (e.g. an L3 replacement swallows an H3 run inside it) | Offsets of nested edits would otherwise be invalid |
 | 2026-12-06 | Neutralize records an `append-marker` change (`findingId: 'marker'`) when it adds the marker | `Change.kind` already lists it; audit shows the marker was added |
+| 2026-12-06 | `ENGINE_VERSION` 0.1.0, `RULESET_VERSION` 2026.12.1 | First complete ruleset |
+| 2026-12-06 | Engine exports `defaultEngineSettings()` and `DEFAULT_ALLOWED_DOMAINS`; Phase 3 settings build on them | One source for thresholds and defaults |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -153,3 +155,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
+| 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |

@@ -4,7 +4,7 @@ import { makeFinding } from './registry';
 
 type Rgb = [number, number, number];
 
-const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+export const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export function parseHex(color: unknown): Rgb | null {
   if (typeof color !== 'string') return null;

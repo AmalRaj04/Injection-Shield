@@ -7,8 +7,8 @@ export interface Normalized {
   map: number[];
 }
 
-const SPACE = /\s/u;
-const LINE_BREAK = /[\n\r\v\f\u0085\u2028\u2029]/u;
+export const SPACE = /\s/u;
+export const LINE_BREAK = /[\n\r\v\f\u0085\u2028\u2029]/u;
 
 /**
  * Matching normalization (SPEC §5.8): drop invisible code points, NFKC per code point, lower-case,

@@ -31,7 +31,7 @@ export function isAllowedHost(host: string, allowedDomains: readonly string[]): 
   });
 }
 
-const PLACEHOLDERS: readonly RegExp[] = [
+export const PLACEHOLDERS: readonly RegExp[] = [
   /\{\{[^}]{0,200}\}\}/,
   /\$\{[^}]{0,200}\}/,
   /<[A-Z_]{3,50}>/,

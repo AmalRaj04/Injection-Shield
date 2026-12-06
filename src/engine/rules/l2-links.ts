@@ -4,9 +4,9 @@ import { makeFinding } from './registry';
 import { hasPlaceholder, hostOf, isAllowedHost, isScriptOrData, parseUrl } from './url';
 
 const CARD_TYPES = new Set(['inlineCard', 'blockCard', 'embedCard']);
-const BARE_URL = /https?:\/\/[^\s<>"'`]{1,2048}/gi;
-const TRAILING_PUNCT = /[).,;:!?\]]{1,10}$/;
-const BASE64_VALUE = /^[A-Za-z0-9+/_-]{1,8192}={0,2}$/;
+export const BARE_URL = /https?:\/\/[^\s<>"'`]{1,2048}/gi;
+export const TRAILING_PUNCT = /[).,;:!?\]]{1,10}$/;
+export const BASE64_VALUE = /^[A-Za-z0-9+/_-]{1,8192}={0,2}$/;
 
 interface Assessment {
   severity: Severity;

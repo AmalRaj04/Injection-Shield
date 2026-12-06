@@ -12,16 +12,17 @@ import {
 
 // Allow-context predicates (SPEC §5.4). Every regex tests a single code point: no quantifiers.
 
-const EMOJI_BASE = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]/u;
-const JOINING_SCRIPTS =
+export const EMOJI_BASE = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]/u;
+export const JOINING_SCRIPTS =
   /[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Mongolian}\p{Script=Devanagari}\p{Script=Bengali}\p{Script=Gurmukhi}\p{Script=Gujarati}\p{Script=Oriya}\p{Script=Tamil}\p{Script=Telugu}\p{Script=Kannada}\p{Script=Malayalam}\p{Script=Sinhala}\p{Script=Myanmar}\p{Script=Khmer}\p{Script=Tibetan}\p{Script=Hebrew}]/u;
-const LETTER_OR_MARK = /[\p{L}\p{M}]/u;
-const LETTER = /\p{L}/u;
-const MARK = /\p{M}/u;
-const BREAK_HINT_SCRIPTS =
+export const LETTER_OR_MARK = /[\p{L}\p{M}]/u;
+export const LETTER = /\p{L}/u;
+export const MARK = /\p{M}/u;
+export const BREAK_HINT_SCRIPTS =
   /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
-const IDEOGRAPH = /\p{Ideographic}/u;
-const RTL = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
+export const IDEOGRAPH = /\p{Ideographic}/u;
+export const RTL =
+  /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
 
 function test(re: RegExp, cp: number | undefined): boolean {
   return cp !== undefined && re.test(String.fromCodePoint(cp));

@@ -74,7 +74,7 @@ export const ALL_INVISIBLE = makeSet([
   ...OTHER_INVISIBLE.ranges,
 ]);
 
-const DEFAULT_IGNORABLE = /\p{Default_Ignorable_Code_Point}/u;
+export const DEFAULT_IGNORABLE = /\p{Default_Ignorable_Code_Point}/u;
 
 /** Invisible by our sets or by Unicode's Default_Ignorable_Code_Point property. */
 export function isInvisible(cp: number): boolean {

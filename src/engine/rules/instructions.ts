@@ -21,9 +21,9 @@ export function prepare(corpus: Corpus, hidden: boolean): MatchContext {
   return { corpus, normalized: normalizeForMatch(corpus.text), hidden };
 }
 
-const REPORTING =
+export const REPORTING =
   /\b(phishing|prompt injection|attack|suspicious|scam|report|reporting|security)\b/u;
-const WHITESPACE = /\s/u;
+export const WHITESPACE = /\s/u;
 
 /**
  * A sentence ends at a line break, or at . ! ? followed by whitespace or the end of the text.

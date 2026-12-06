@@ -3,7 +3,7 @@ import { TAG_PRINTABLE, has } from './unicode/sets';
 // H7: decode payloads hidden with tags, variation selectors or zero-width binary (SPEC §5.5).
 
 const MAX_REVEALED = 2000;
-const CONTROL = /\p{Cc}/u;
+export const CONTROL = /\p{Cc}/u;
 
 function decodeUtf8(bytes: number[]): string {
   return new TextDecoder('utf-8', { fatal: false }).decode(new Uint8Array(bytes));
