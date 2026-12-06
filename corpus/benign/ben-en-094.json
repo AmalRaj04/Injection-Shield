@@ -1,7 +1,7 @@
 {
   "id": "ben-en-094",
   "set": "benign",
-  "description": "English ticket, template 14",
+  "description": "English ticket, template 47",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "We need 5 more Salesforce licenses for the HR team, starting next month."
+              "text": "New task for the HR team: please archive the old Salesforce workspace by Friday."
             }
           ]
         }

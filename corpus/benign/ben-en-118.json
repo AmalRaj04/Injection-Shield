@@ -1,7 +1,7 @@
 {
   "id": "ben-en-118",
   "set": "benign",
-  "description": "English ticket, template 38",
+  "description": "English ticket, template 24",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Zoom meeting link https://acme.zoom.us/j/21462146 does not open on my Dell monitor."
+              "text": "Calendar invites from Okta show the wrong time zone since the clocks changed."
             }
           ]
         }

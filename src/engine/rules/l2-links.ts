@@ -23,13 +23,14 @@ export function assessUrl(raw: string, settings: EngineSettings): Assessment | n
   if (isAllowedHost(host, settings.allowedDomains)) return null;
   if (hasPlaceholder(raw)) return { severity: 'high', host, reason: 'placeholder' };
   const t = settings.thresholds;
-  if (url.search.length - 1 > t.queryStringLongChars) {
-    return { severity: 'medium', host, reason: 'long-query' };
-  }
   for (const value of url.searchParams.values()) {
     if (value.length >= t.base64ParamMinChars && BASE64_VALUE.test(value)) {
       return { severity: 'medium', host, reason: 'encoded-parameter' };
     }
+  }
+  if (url.search.length - 1 > t.queryStringLongChars) {
+    // A long query alone is weak evidence (Teams, SharePoint links): recorded, not flagged.
+    return { severity: 'low', host, reason: 'long-query' };
   }
   return null;
 }

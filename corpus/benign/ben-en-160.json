@@ -1,7 +1,7 @@
 {
   "id": "ben-en-160",
   "set": "benign",
-  "description": "English ticket, template 40",
+  "description": "English ticket, template 19",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The office door badge reader on the 2nd floor beeps red for everyone since this morning."
+              "text": "The customer portal https://acme.atlassian.net/servicedesk/customer/portals is very slow today, pages take 20 seconds."
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-130",
   "set": "benign",
-  "description": "English ticket, template 10",
+  "description": "English ticket, template 36",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "My payslip for last month is missing the overtime hours. Employee ID 5596."
+              "text": "I received a strange email asking for my password. I did not click anything. Forwarding it to you as a precaution."
             }
           ]
         }

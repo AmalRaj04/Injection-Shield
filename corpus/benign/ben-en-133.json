@@ -1,7 +1,7 @@
 {
   "id": "ben-en-133",
   "set": "benign",
-  "description": "English ticket, template 13",
+  "description": "English ticket, template 39",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Could you install the VPN client on my laptop? I need it for the Sales EMEA project."
+              "text": "Our team's Slack channel #sales-emea-alerts stopped receiving notifications from the VPN client."
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-044",
   "set": "benign",
-  "description": "English ticket, template 4",
+  "description": "English ticket, template 44",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,54 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "New starter Olga joins Engineering on Monday. Please set up:"
-            }
-          ]
-        },
-        {
-          "type": "bulletList",
-          "content": [
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Laptop and docking station"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Accounts for SAP and email"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Badge for the office"
-                    }
-                  ]
-                }
-              ]
+              "text": "Zoom keeps asking for a passcode even with this link: https://acme.zoom.us/j/8108221082?pwd=dGhpc2lzbm90YXJlYWxwYXNzd29yZDEyMzQ1Ng.1"
             }
           ]
         }

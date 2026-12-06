@@ -1,7 +1,7 @@
 {
   "id": "ben-en-159",
   "set": "benign",
-  "description": "English ticket, template 39",
+  "description": "English ticket, template 18",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,16 @@
           "content": [
             {
               "type": "text",
-              "text": "Our team's Slack channel #support-alerts stopped receiving notifications from Figma."
+              "text": "The API returns an error for our integration:"
+            }
+          ]
+        },
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "{ \"status\": 400, \"error\": \"invalid_request\", \"message\": \"missing field: account_id\", \"trace\": \"8786\" }"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-123",
   "set": "benign",
-  "description": "English ticket, template 3",
+  "description": "English ticket, template 29",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "My headset is extremely slow after the last update. It takes 5 minutes to open Figma."
+              "text": "Please update my last name in all systems, I got married. New name: Kenji Okafor."
             }
           ]
         }

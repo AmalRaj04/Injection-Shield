@@ -1,7 +1,7 @@
 {
   "id": "ben-en-070",
   "set": "benign",
-  "description": "English ticket, template 30",
+  "description": "English ticket, template 23",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,23 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Bug: the button on "
-            },
-            {
-              "type": "text",
-              "text": "this page",
-              "marks": [
-                {
-                  "type": "link",
-                  "attrs": {
-                    "href": "https://github.com/acme/web/issues/2183"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "text": " does nothing in Safari 17. Works in Chrome."
+              "text": "Guest wifi password for visitors tomorrow, please? We have 6 people from a partner coming."
             }
           ]
         }

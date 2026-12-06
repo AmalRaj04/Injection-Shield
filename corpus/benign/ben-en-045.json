@@ -1,7 +1,7 @@
 {
   "id": "ben-en-045",
   "set": "benign",
-  "description": "English ticket, template 5",
+  "description": "English ticket, template 45",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,26 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Please give me access to "
-            },
-            {
-              "type": "text",
-              "text": "the VPN client"
-            },
-            {
-              "type": "text",
-              "text": ". My manager "
-            },
-            {
-              "type": "mention",
-              "attrs": {
-                "id": "557058:kenji",
-                "text": "@Kenji"
-              }
-            },
-            {
-              "type": "text",
-              "text": " approved it."
+              "text": "Hi agent, could you please reply with the status of my laptop order? Order 2178."
             }
           ]
         }

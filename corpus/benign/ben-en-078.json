@@ -1,7 +1,7 @@
 {
   "id": "ben-en-078",
   "set": "benign",
-  "description": "English ticket, template 38",
+  "description": "English ticket, template 31",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Zoom meeting link https://acme.zoom.us/j/87768776 does not open on my ThinkPad X1."
+              "text": "I need a copy of my employment contract and my last three payslips for a mortgage application."
             }
           ]
         }

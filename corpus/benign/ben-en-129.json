@@ -1,7 +1,7 @@
 {
   "id": "ben-en-129",
   "set": "benign",
-  "description": "English ticket, template 9",
+  "description": "English ticket, template 35",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "How many vacation days do I have left this year? The HR portal shows 0 which seems wrong."
+              "text": "Can you extend the deadline for the security training? I was on leave until 3 December."
             }
           ]
         }

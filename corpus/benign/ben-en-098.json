@@ -1,7 +1,7 @@
 {
   "id": "ben-en-098",
   "set": "benign",
-  "description": "English ticket, template 18",
+  "description": "English ticket, template 4",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,16 +14,54 @@
           "content": [
             {
               "type": "text",
-              "text": "The API returns an error for our integration:"
+              "text": "New starter Olga joins Marketing on Monday. Please set up:"
             }
           ]
         },
         {
-          "type": "codeBlock",
+          "type": "bulletList",
           "content": [
             {
-              "type": "text",
-              "text": "{ \"status\": 400, \"error\": \"invalid_request\", \"message\": \"missing field: account_id\", \"trace\": \"2967\" }"
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Laptop and docking station"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Accounts for Confluence and email"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Badge for the office"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

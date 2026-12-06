@@ -1,7 +1,7 @@
 {
   "id": "ben-en-042",
   "set": "benign",
-  "description": "English ticket, template 2",
+  "description": "English ticket, template 42",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "My VPN disconnects every 10 minutes since yesterday. Error: 401 Unauthorized. Working from home today."
+              "text": "The budget sheet on SharePoint says \"access denied\": https://acme.sharepoint.com/:x:/r/sites/Marketing/_layouts/15/Doc.aspx?sourcedoc=%7B4F2A9C1E-8B3D-4E6F-9A0B-6397C2D3E4F5%7D&file=Budget.xlsx&action=default&mobileredirect=true"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-144",
   "set": "benign",
-  "description": "English ticket, template 24",
+  "description": "English ticket, template 3",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Calendar invites from Confluence show the wrong time zone since the clocks changed."
+              "text": "My Pixel 8 is extremely slow after the last update. It takes 5 minutes to open Confluence."
             }
           ]
         }

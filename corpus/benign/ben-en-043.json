@@ -1,7 +1,7 @@
 {
   "id": "ben-en-043",
   "set": "benign",
-  "description": "English ticket, template 3",
+  "description": "English ticket, template 43",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "My docking station is extremely slow after the last update. It takes 5 minutes to open GitHub."
+              "text": "The link in the IT newsletter does not work for me: https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Facme.atlassian.net%2Fwiki%2Fspaces%2FIT&data=05%7C02%7C%7Cc0ffee1671%7C72f988bf86f141af91ab2d7cd011db47%7C0%7C0%7C6381671%7CUnknown&sdata=Q2hhbmdlTWVQbGVhc2VUaGlzSXNOb3RBUmVhbFNpZw1671%3D&reserved=0"
             }
           ]
         }

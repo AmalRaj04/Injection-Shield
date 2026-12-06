@@ -1,7 +1,7 @@
 {
   "id": "ben-en-136",
   "set": "benign",
-  "description": "English ticket, template 16",
+  "description": "English ticket, template 42",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The projector in meeting room 3rd North has no signal from HDMI. Meeting at 2pm!"
+              "text": "The budget sheet on SharePoint says \"access denied\": https://acme.sharepoint.com/:x:/r/sites/Support/_layouts/15/Doc.aspx?sourcedoc=%7B4F2A9C1E-8B3D-4E6F-9A0B-2889C2D3E4F5%7D&file=Budget.xlsx&action=default&mobileredirect=true"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-113",
   "set": "benign",
-  "description": "English ticket, template 33",
+  "description": "English ticket, template 19",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Headset microphone is not detected in Slack. I tried two USB ports. 👍"
+              "text": "The customer portal https://acme.atlassian.net/servicedesk/customer/portals is very slow today, pages take 20 seconds."
             }
           ]
         }

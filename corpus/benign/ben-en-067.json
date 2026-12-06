@@ -1,7 +1,7 @@
 {
   "id": "ben-en-067",
   "set": "benign",
-  "description": "English ticket, template 27",
+  "description": "English ticket, template 20",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Thanks Lukas, that fixed it! You can close the ticket. 🚀"
+              "text": "My account is locked after too many attempts. Username: lukas.8890"
             }
           ]
         }

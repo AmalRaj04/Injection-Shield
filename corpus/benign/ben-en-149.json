@@ -1,7 +1,7 @@
 {
   "id": "ben-en-149",
   "set": "benign",
-  "description": "English ticket, template 29",
+  "description": "English ticket, template 8",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Please update my last name in all systems, I got married. New name: Kenji Okafor."
+              "text": "I submitted expense report ER-2506 three weeks ago and it is still pending approval."
             }
           ]
         }

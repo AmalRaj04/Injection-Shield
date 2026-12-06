@@ -1,7 +1,7 @@
 {
   "id": "ben-en-154",
   "set": "benign",
-  "description": "English ticket, template 34",
+  "description": "English ticket, template 13",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Our team site in Confluence shows \"page not found\" for the onboarding guide: https://acme.atlassian.net/wiki/spaces/HR/pages/1078"
+              "text": "Could you install Outlook on my laptop? I need it for the Marketing project."
             }
           ]
         }

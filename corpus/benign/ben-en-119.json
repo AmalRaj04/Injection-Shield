@@ -1,7 +1,7 @@
 {
   "id": "ben-en-119",
   "set": "benign",
-  "description": "English ticket, template 39",
+  "description": "English ticket, template 25",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,16 @@
           "content": [
             {
               "type": "text",
-              "text": "Our team's Slack channel #engineering-alerts stopped receiving notifications from Confluence."
+              "text": "SSO login fails with this SAML error:"
+            }
+          ]
+        },
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "SAMLResponse status: urn:oasis:names:tc:SAML:2.0:status:Responder\nInResponseTo=_1945abc"
             }
           ]
         }

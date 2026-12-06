@@ -1,7 +1,7 @@
 {
   "id": "ben-en-058",
   "set": "benign",
-  "description": "English ticket, template 18",
+  "description": "English ticket, template 11",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,16 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The API returns an error for our integration:"
-            }
-          ]
-        },
-        {
-          "type": "codeBlock",
-          "content": [
-            {
-              "type": "text",
-              "text": "{ \"status\": 400, \"error\": \"invalid_request\", \"message\": \"missing field: account_id\", \"trace\": \"4943\" }"
+              "text": "Email stopped syncing on my Pixel 8. Calendar still works. 👍"
             }
           ]
         }

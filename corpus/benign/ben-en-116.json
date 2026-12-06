@@ -1,7 +1,7 @@
 {
   "id": "ben-en-116",
   "set": "benign",
-  "description": "English ticket, template 36",
+  "description": "English ticket, template 22",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "I received a strange email asking for my password. I did not click anything. Forwarding it to you as a precaution."
+              "text": "My Dell monitor screen has a crack. Serial number SN5992X. Is it covered by warranty?"
             }
           ]
         }

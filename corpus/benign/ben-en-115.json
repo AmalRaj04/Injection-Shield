@@ -1,7 +1,7 @@
 {
   "id": "ben-en-115",
   "set": "benign",
-  "description": "English ticket, template 35",
+  "description": "English ticket, template 21",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,54 @@
           "content": [
             {
               "type": "text",
-              "text": "Can you extend the deadline for the security training? I was on leave until 13 December."
+              "text": "Aisha leaves the company on Friday. Offboarding:"
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Disable accounts at 6pm"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Collect laptop and badge"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Transfer the VPN client files to the manager"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

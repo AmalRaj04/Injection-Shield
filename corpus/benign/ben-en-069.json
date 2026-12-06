@@ -1,7 +1,7 @@
 {
   "id": "ben-en-069",
   "set": "benign",
-  "description": "English ticket, template 29",
+  "description": "English ticket, template 22",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Please update my last name in all systems, I got married. New name: Tom Okafor."
+              "text": "My MacBook Pro screen has a crack. Serial number SN2741X. Is it covered by warranty?"
             }
           ]
         }

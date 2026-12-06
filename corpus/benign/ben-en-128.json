@@ -1,7 +1,7 @@
 {
   "id": "ben-en-128",
   "set": "benign",
-  "description": "English ticket, template 8",
+  "description": "English ticket, template 34",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "I submitted expense report ER-9403 three weeks ago and it is still pending approval."
+              "text": "Our team site in Confluence shows \"page not found\" for the onboarding guide: https://acme.atlassian.net/wiki/spaces/HR/pages/9403"
             }
           ]
         }

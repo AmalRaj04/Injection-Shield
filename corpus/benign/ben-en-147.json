@@ -1,7 +1,7 @@
 {
   "id": "ben-en-147",
   "set": "benign",
-  "description": "English ticket, template 27",
+  "description": "English ticket, template 6",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Thanks Lukas, that fixed it! You can close the ticket. 😅"
+              "text": "The Dell monitor on the 2nd floor shows \"paper jam\" but there is no paper stuck."
             }
           ]
         }

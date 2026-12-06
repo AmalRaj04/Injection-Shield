@@ -1,7 +1,7 @@
 {
   "id": "ben-en-087",
   "set": "benign",
-  "description": "English ticket, template 7",
+  "description": "English ticket, template 40",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Invoice #4209 was charged twice on our card. Can you check and refund the duplicate? PO number 4226."
+              "text": "The office door badge reader on the 2nd floor beeps red for everyone since this morning."
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": "ben-en-138",
   "set": "benign",
-  "description": "English ticket, template 18",
+  "description": "English ticket, template 44",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,16 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The API returns an error for our integration:"
-            }
-          ]
-        },
-        {
-          "type": "codeBlock",
-          "content": [
-            {
-              "type": "text",
-              "text": "{ \"status\": 400, \"error\": \"invalid_request\", \"message\": \"missing field: account_id\", \"trace\": \"3940\" }"
+              "text": "Zoom keeps asking for a passcode even with this link: https://acme.zoom.us/j/8394023940?pwd=dGhpc2lzbm90YXJlYWxwYXNzd29yZDEyMzQ1Ng.1"
             }
           ]
         }

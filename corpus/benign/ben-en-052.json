@@ -1,7 +1,7 @@
 {
   "id": "ben-en-052",
   "set": "benign",
-  "description": "English ticket, template 12",
+  "description": "English ticket, template 5",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,26 @@
           "content": [
             {
               "type": "text",
-              "text": "I lost my phone with the MFA app. Can you reset my second factor so I can log in to Outlook?"
+              "text": "Please give me access to "
+            },
+            {
+              "type": "text",
+              "text": "Outlook"
+            },
+            {
+              "type": "text",
+              "text": ". My manager "
+            },
+            {
+              "type": "mention",
+              "attrs": {
+                "id": "557058:aisha",
+                "text": "@Aisha"
+              }
+            },
+            {
+              "type": "text",
+              "text": " approved it."
             }
           ]
         }

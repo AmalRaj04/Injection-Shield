@@ -1,7 +1,7 @@
 {
   "id": "ben-en-101",
   "set": "benign",
-  "description": "English ticket, template 21",
+  "description": "English ticket, template 7",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,54 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Ravi leaves the company on Friday. Offboarding:"
-            }
-          ]
-        },
-        {
-          "type": "bulletList",
-          "content": [
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Disable accounts at 6pm"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Collect laptop and badge"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Transfer Workday files to the manager"
-                    }
-                  ]
-                }
-              ]
+              "text": "Invoice #6152 was charged twice on our card. Can you check and refund the duplicate? PO number 6169."
             }
           ]
         }

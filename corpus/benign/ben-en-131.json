@@ -1,7 +1,7 @@
 {
   "id": "ben-en-131",
   "set": "benign",
-  "description": "English ticket, template 11",
+  "description": "English ticket, template 37",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Email stopped syncing on my Dell monitor. Calendar still works. 🚀"
+              "text": "Please reply to my previous message, I still need the quote for 20 Dell monitors."
             }
           ]
         }

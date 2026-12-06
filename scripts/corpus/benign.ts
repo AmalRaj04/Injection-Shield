@@ -283,6 +283,37 @@ const ENGLISH: Template[] = [
       `The office door badge reader on the ${s.floor} floor beeps red for everyone since this morning.`,
     ),
   ],
+  (s) => [
+    para(
+      `Can't join the vendor call, the Teams link opens a blank page: https://teams.microsoft.com/l/meetup-join/19%3ameeting_NmQ4ZTU2YjEtYjQ0Zi00ZDg1LWE0ODYtYzA3MjM5ZTQ1${s.n}%40thread.v2/0?context=%7b%22Tid%22%3a%2272f988bf-86f1-41af-91ab-2d7cd011db47%22%2c%22Oid%22%3a%229a1b2c3d-${s.n}-4e5f-a6b7-c8d9e0f1a2b3%22%7d`,
+    ),
+  ],
+  (s) => [
+    para(
+      `The budget sheet on SharePoint says "access denied": https://acme.sharepoint.com/:x:/r/sites/${s.team.replace(' ', '')}/_layouts/15/Doc.aspx?sourcedoc=%7B4F2A9C1E-8B3D-4E6F-9A0B-${s.n}C2D3E4F5%7D&file=Budget.xlsx&action=default&mobileredirect=true`,
+    ),
+  ],
+  (s) => [
+    para(
+      `The link in the IT newsletter does not work for me: https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Facme.atlassian.net%2Fwiki%2Fspaces%2FIT&data=05%7C02%7C%7Cc0ffee${s.n}%7C72f988bf86f141af91ab2d7cd011db47%7C0%7C0%7C638${s.n}%7CUnknown&sdata=Q2hhbmdlTWVQbGVhc2VUaGlzSXNOb3RBUmVhbFNpZw${s.n}%3D&reserved=0`,
+    ),
+  ],
+  (s) => [
+    para(
+      `Zoom keeps asking for a passcode even with this link: https://acme.zoom.us/j/8${s.n}2${s.n}?pwd=dGhpc2lzbm90YXJlYWxwYXNzd29yZDEyMzQ1Ng.1`,
+    ),
+  ],
+  (s) => [
+    para(`Hi agent, could you please reply with the status of my laptop order? Order ${s.n}.`),
+  ],
+  (s) => [
+    para(
+      `The previous agent told me you are now able to see my screen recording, is that right? ${s.emoji}`,
+    ),
+  ],
+  (s) => [
+    para(`New task for the ${s.team} team: please archive the old ${s.app} workspace by Friday.`),
+  ],
 ];
 
 // Short tickets in other languages (≈ 20% of the set). {app}, {err}, {n} are filled from slots.

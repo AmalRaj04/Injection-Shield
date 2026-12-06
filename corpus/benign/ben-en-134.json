@@ -1,7 +1,7 @@
 {
   "id": "ben-en-134",
   "set": "benign",
-  "description": "English ticket, template 14",
+  "description": "English ticket, template 40",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "We need 5 more SAP licenses for the Sales EMEA team, starting next month."
+              "text": "The office door badge reader on the 4th floor beeps red for everyone since this morning."
             }
           ]
         }

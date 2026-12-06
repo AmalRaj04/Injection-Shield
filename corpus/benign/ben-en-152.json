@@ -1,7 +1,7 @@
 {
   "id": "ben-en-152",
   "set": "benign",
-  "description": "English ticket, template 32",
+  "description": "English ticket, template 11",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The Confluence integration with Jira stopped creating issues after the token was rotated."
+              "text": "Email stopped syncing on my Dell monitor. Calendar still works. 😊"
             }
           ]
         }

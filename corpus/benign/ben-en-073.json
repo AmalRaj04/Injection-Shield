@@ -1,7 +1,7 @@
 {
   "id": "ben-en-073",
   "set": "benign",
-  "description": "English ticket, template 33",
+  "description": "English ticket, template 26",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Headset microphone is not detected in Outlook. I tried two USB ports. 🚀"
+              "text": "Any update on this? It has been 3 days. 🚀"
             }
           ]
         }

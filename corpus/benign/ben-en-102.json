@@ -1,7 +1,7 @@
 {
   "id": "ben-en-102",
   "set": "benign",
-  "description": "English ticket, template 22",
+  "description": "English ticket, template 8",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "My headset screen has a crack. Serial number SN6492X. Is it covered by warranty?"
+              "text": "I submitted expense report ER-6492 three weeks ago and it is still pending approval."
             }
           ]
         }

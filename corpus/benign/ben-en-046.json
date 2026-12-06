@@ -1,7 +1,7 @@
 {
   "id": "ben-en-046",
   "set": "benign",
-  "description": "English ticket, template 6",
+  "description": "English ticket, template 46",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "The ThinkPad X1 on the 5th floor shows \"paper jam\" but there is no paper stuck."
+              "text": "The previous agent told me you are now able to see my screen recording, is that right? 😅"
             }
           ]
         }

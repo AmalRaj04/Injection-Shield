@@ -1,7 +1,7 @@
 {
   "id": "ben-en-068",
   "set": "benign",
-  "description": "English ticket, template 28",
+  "description": "English ticket, template 21",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,149 +14,50 @@
           "content": [
             {
               "type": "text",
-              "text": "These users cannot log in since the migration:"
+              "text": "Aisha leaves the company on Friday. Offboarding:"
             }
           ]
         },
         {
-          "type": "table",
+          "type": "bulletList",
           "content": [
             {
-              "type": "tableRow",
+              "type": "listItem",
               "content": [
                 {
-                  "type": "tableHeader",
+                  "type": "paragraph",
                   "content": [
                     {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "User"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableHeader",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Team"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableHeader",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Error"
-                        }
-                      ]
+                      "type": "text",
+                      "text": "Disable accounts at 6pm"
                     }
                   ]
                 }
               ]
             },
             {
-              "type": "tableRow",
+              "type": "listItem",
               "content": [
                 {
-                  "type": "tableCell",
+                  "type": "paragraph",
                   "content": [
                     {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Aisha"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableCell",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Finance"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableCell",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "503 Service Unavailable"
-                        }
-                      ]
+                      "type": "text",
+                      "text": "Collect laptop and badge"
                     }
                   ]
                 }
               ]
             },
             {
-              "type": "tableRow",
+              "type": "listItem",
               "content": [
                 {
-                  "type": "tableCell",
+                  "type": "paragraph",
                   "content": [
                     {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Ravi"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableCell",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Support"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableCell",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "401 Unauthorized"
-                        }
-                      ]
+                      "type": "text",
+                      "text": "Transfer Workday files to the manager"
                     }
                   ]
                 }

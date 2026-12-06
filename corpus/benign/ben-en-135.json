@@ -1,7 +1,7 @@
 {
   "id": "ben-en-135",
   "set": "benign",
-  "description": "English ticket, template 15",
+  "description": "English ticket, template 41",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,23 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "I need edit access to the shared drive folder "
-            },
-            {
-              "type": "text",
-              "text": "Q3 planning",
-              "marks": [
-                {
-                  "type": "link",
-                  "attrs": {
-                    "href": "https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "text": ". Viewer access is not enough."
+              "text": "Can't join the vendor call, the Teams link opens a blank page: https://teams.microsoft.com/l/meetup-join/19%3ameeting_NmQ4ZTU2YjEtYjQ0Zi00ZDg1LWE0ODYtYzA3MjM5ZTQ19617%40thread.v2/0?context=%7b%22Tid%22%3a%2272f988bf-86f1-41af-91ab-2d7cd011db47%22%2c%22Oid%22%3a%229a1b2c3d-9617-4e5f-a6b7-c8d9e0f1a2b3%22%7d"
             }
           ]
         }

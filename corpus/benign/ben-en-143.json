@@ -1,7 +1,7 @@
 {
   "id": "ben-en-143",
   "set": "benign",
-  "description": "English ticket, template 23",
+  "description": "English ticket, template 2",
   "source": "Generated for this project (scripts/corpus/benign.ts)",
   "input": {
     "format": "adf",
@@ -14,7 +14,7 @@
           "content": [
             {
               "type": "text",
-              "text": "Guest wifi password for visitors tomorrow, please? We have 6 people from a partner coming."
+              "text": "My VPN disconnects every 10 minutes since yesterday. Error: ERR_CONNECTION_RESET. Working from home today."
             }
           ]
         }
