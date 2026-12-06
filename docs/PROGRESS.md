@@ -48,7 +48,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 2 — Corpus + measurement
 
 - [x] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
-- [ ] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
+- [x] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
 - [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
 - [ ] 2.4 First report reviewed; rule fixes recorded
 
@@ -148,6 +148,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Attachment fixtures built and listed in Phase 2, reported "pending extractor" and excluded from rates until Phase 7 | Extractors arrive in Phase 7 |
 | 2026-12-06 | `measure` fails CI only on `main` (`MEASURE_ENFORCE=1`); warn-only elsewhere | SPEC §14.3 |
 | 2026-12-06 | An attack counts as detected only if it meets its full `expect` | Stricter than "any finding" |
+| 2026-12-06 | Corpus files committed under `corpus/files/`; PDFs are byte-identical on rebuild, DOCX are not (the `docx` zip embeds build times) | Demo kit points users at these files (SPEC §12.3); content is identical either way |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
