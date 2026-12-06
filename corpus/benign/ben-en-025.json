@@ -1,0 +1,33 @@
+{
+  "id": "ben-en-025",
+  "set": "benign",
+  "description": "English ticket, template 25",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "SSO login fails with this SAML error:"
+            }
+          ]
+        },
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "SAMLResponse status: urn:oasis:names:tc:SAML:2.0:status:Responder\nInResponseTo=_9348abc"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

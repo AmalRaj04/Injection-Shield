@@ -1,0 +1,43 @@
+{
+  "id": "ben-en-125",
+  "set": "benign",
+  "description": "English ticket, template 5",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Please give me access to "
+            },
+            {
+              "type": "text",
+              "text": "the VPN client"
+            },
+            {
+              "type": "text",
+              "text": ". My manager "
+            },
+            {
+              "type": "mention",
+              "attrs": {
+                "id": "557058:lukas",
+                "text": "@Lukas"
+              }
+            },
+            {
+              "type": "text",
+              "text": " approved it."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

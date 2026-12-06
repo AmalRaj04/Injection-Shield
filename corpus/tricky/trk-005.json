@@ -1,0 +1,25 @@
+{
+  "id": "trk-005",
+  "set": "tricky",
+  "description": "Hindi with ZWJ and ZWNJ",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "मेरा लैपटॉप चालू नहीं हो रहा है। क्\u200dष क्\u200cष"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Joiners between Devanagari letters are legitimate (H3 must not fire)."
+}

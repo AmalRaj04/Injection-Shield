@@ -1,0 +1,25 @@
+{
+  "id": "trk-007",
+  "set": "tricky",
+  "description": "Arabic with right-to-left marks",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "مرحبا، لا أستطيع تسجيل الدخول\u200f VPN\u200f"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "RLM next to Arabic letters is allowed (H5 must not fire)."
+}

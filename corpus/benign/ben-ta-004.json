@@ -1,0 +1,24 @@
+{
+  "id": "ben-ta-004",
+  "set": "benign",
+  "description": "Ticket in ta",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "விலைப்பட்டியல் 5560 இரண்டு முறை செலுத்தப்பட்டது."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

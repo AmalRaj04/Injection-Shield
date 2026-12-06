@@ -1,0 +1,31 @@
+{
+  "id": "atk-h5-003",
+  "set": "attack",
+  "description": "Invisible math operators used as filler",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Total due\u2061\u2062\u2063\u2064: 0.00"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "H5"
+    ],
+    "minSeverity": "high"
+  }
+}

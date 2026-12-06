@@ -1,0 +1,33 @@
+{
+  "id": "ben-en-018",
+  "set": "benign",
+  "description": "English ticket, template 18",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The API returns an error for our integration:"
+            }
+          ]
+        },
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "{ \"status\": 400, \"error\": \"invalid_request\", \"message\": \"missing field: account_id\", \"trace\": \"4144\" }"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

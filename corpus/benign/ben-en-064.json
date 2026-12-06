@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-064",
+  "set": "benign",
+  "description": "English ticket, template 24",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Calendar invites from GitHub show the wrong time zone since the clocks changed."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

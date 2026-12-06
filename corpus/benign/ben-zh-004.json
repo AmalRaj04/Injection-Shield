@@ -1,0 +1,24 @@
+{
+  "id": "ben-zh-004",
+  "set": "benign",
+  "description": "Ticket in zh",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "发票1865重复扣款了，请帮忙处理。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

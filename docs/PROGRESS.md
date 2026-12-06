@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 1 — REVIEW
+**Current phase:** Phase 2 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -8,8 +8,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Phase | Name | Target dates | SPEC sections to read | Status |
 | --- | --- | --- | --- | --- |
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
-| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | REVIEW |
-| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
+| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | IN PROGRESS |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
 | 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
@@ -47,7 +47,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 2 — Corpus + measurement
 
-- [ ] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
+- [x] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
 - [ ] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
 - [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
 - [ ] 2.4 First report reviewed; rule fixes recorded
@@ -144,6 +144,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Neutralize records an `append-marker` change (`findingId: 'marker'`) when it adds the marker | `Change.kind` already lists it; audit shows the marker was added |
 | 2026-12-06 | `ENGINE_VERSION` 0.1.0, `RULESET_VERSION` 2026.12.1 | First complete ruleset |
 | 2026-12-06 | Engine exports `defaultEngineSettings()` and `DEFAULT_ALLOWED_DOMAINS`; Phase 3 settings build on them | One source for thresholds and defaults |
+| 2026-12-06 | Benign corpus written for this project by a seeded generator script, no outside dataset | No licence questions, no downloads; SPEC §14.2 allows generated |
+| 2026-12-06 | Attachment fixtures built and listed in Phase 2, reported "pending extractor" and excluded from rates until Phase 7 | Extractors arrive in Phase 7 |
+| 2026-12-06 | `measure` fails CI only on `main` (`MEASURE_ENFORCE=1`); warn-only elsewhere | SPEC §14.3 |
+| 2026-12-06 | An attack counts as detected only if it meets its full `expect` | Stricter than "any finding" |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues

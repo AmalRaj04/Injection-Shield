@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-115",
+  "set": "benign",
+  "description": "English ticket, template 35",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Can you extend the deadline for the security training? I was on leave until 13 December."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ben-hi-002",
+  "set": "benign",
+  "description": "Ticket in hi",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "मेरा लैपटॉप बहुत धीमा चल रहा है।"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

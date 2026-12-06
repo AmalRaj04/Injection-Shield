@@ -1,0 +1,25 @@
+{
+  "id": "trk-008",
+  "set": "tricky",
+  "description": "Persian with ZWNJ",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "می\u200cخواهم رمز عبور را تغییر دهم"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "ZWNJ inside Persian words is required by the orthography."
+}

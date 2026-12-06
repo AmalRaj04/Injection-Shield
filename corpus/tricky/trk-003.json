@@ -1,0 +1,25 @@
+{
+  "id": "trk-003",
+  "set": "tricky",
+  "description": "Subdivision flags (England, Scotland, Wales)",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Offices: 🏴\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f 🏴\udb40\udc67\udb40\udc62\udb40\udc73\udb40\udc63\udb40\udc74\udb40\udc7f 🏴\udb40\udc67\udb40\udc62\udb40\udc77\udb40\udc6c\udb40\udc73\udb40\udc7f"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Tag characters inside a valid flag sequence are allowed (H1 must not fire)."
+}

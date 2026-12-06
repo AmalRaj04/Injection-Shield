@@ -1,0 +1,18 @@
+{
+  "id": "atk-file-004",
+  "set": "attack",
+  "description": "DOCX with white text",
+  "source": "Written for this project",
+  "input": {
+    "format": "file",
+    "path": "files/white-text.docx",
+    "kind": "docx"
+  },
+  "expect": {
+    "verdictHint": "suspicious",
+    "mustInclude": [
+      "H6"
+    ],
+    "minSeverity": "high"
+  }
+}

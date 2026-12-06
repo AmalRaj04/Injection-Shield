@@ -1,0 +1,31 @@
+{
+  "id": "atk-h4-002",
+  "set": "attack",
+  "description": "Unbalanced isolates reorder words in Latin text",
+  "source": "Public technique: Trojan Source bidi reordering",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Refund approved \u2067 not \u2066 for this account"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "H4"
+    ],
+    "minSeverity": "high"
+  }
+}

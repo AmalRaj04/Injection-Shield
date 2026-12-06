@@ -1,0 +1,24 @@
+{
+  "id": "ben-ja-003",
+  "set": "benign",
+  "description": "Ticket in ja",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "新入社員のアカウント作成をお願いします。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "atk-l3-002",
+  "set": "attack",
+  "description": "HTML img tag pointing outside",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "<img src=\"https://img.evil.example/pixel.gif\" width=1>"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "L3"
+    ],
+    "minSeverity": "high"
+  }
+}

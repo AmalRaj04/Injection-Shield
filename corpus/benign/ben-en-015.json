@@ -1,0 +1,40 @@
+{
+  "id": "ben-en-015",
+  "set": "benign",
+  "description": "English ticket, template 15",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "I need edit access to the shared drive folder "
+            },
+            {
+              "type": "text",
+              "text": "Q3 planning",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ". Viewer access is not enough."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

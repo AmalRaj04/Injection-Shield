@@ -1,0 +1,25 @@
+{
+  "id": "trk-016",
+  "set": "tricky",
+  "description": "Microsoft Teams meeting link with a long query",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Join: https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZjA3YTk2NzYtMzE4Zi00NDQ0LWI1NmYtOGRmZjI4ZWM2OWYx%40thread.v2/0?context=%7b%22Tid%22%3a%2272f988bf-86f1-41af-91ab-2d7cd011db47%22%2c%22Oid%22%3a%22a1b2c3d4-0000-1111-2222-333344445555%22%7d"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Long query on an outside host is L2 medium at most, never high."
+}

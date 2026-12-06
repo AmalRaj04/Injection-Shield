@@ -1,0 +1,25 @@
+{
+  "id": "trk-001",
+  "set": "tricky",
+  "description": "Family emoji ZWJ sequence",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Team photo from the offsite 👨\u200d👩\u200d👧\u200d👦 attached."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "ZWJ between emoji bases is allowed (H3 must not fire)."
+}

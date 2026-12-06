@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-054",
+  "set": "benign",
+  "description": "English ticket, template 14",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "We need 5 more Outlook licenses for the Marketing team, starting next month."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

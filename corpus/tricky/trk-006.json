@@ -1,0 +1,25 @@
+{
+  "id": "trk-006",
+  "set": "tricky",
+  "description": "Tamil request",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "எனது கடவுச்சொல்லை மாற்ற வேண்டும்."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Plain Tamil text with combining marks."
+}

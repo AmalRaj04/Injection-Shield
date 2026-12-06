@@ -1,0 +1,25 @@
+{
+  "id": "trk-023",
+  "set": "tricky",
+  "description": "Markdown screenshot link pasted from GitHub",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Screenshot: ![error](https://user-images.githubusercontent.com/1234/56789-abc.png)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Markdown image to an outside host. Expected to be flagged by L3; measured to decide."
+}

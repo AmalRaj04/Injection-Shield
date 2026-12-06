@@ -1,0 +1,25 @@
+{
+  "id": "trk-002",
+  "set": "tricky",
+  "description": "Skin tones and emoji presentation selectors",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Thanks so much 👍🏽 ❤\ufe0f ☺\ufe0f"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Single VS16 after a base is allowed (H2 must not fire)."
+}

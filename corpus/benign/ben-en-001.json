@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-001",
+  "set": "benign",
+  "description": "English ticket, template 1",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Hi, I can't reset my password for Okta. The reset email never arrives. 👍"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

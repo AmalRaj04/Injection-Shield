@@ -1,0 +1,33 @@
+{
+  "id": "ben-en-097",
+  "set": "benign",
+  "description": "English ticket, template 17",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Workday crashes when I export a report. Log below:"
+            }
+          ]
+        },
+        {
+          "type": "codeBlock",
+          "content": [
+            {
+              "type": "text",
+              "text": "2026-12-04 09:12:44 ERROR ExportService - certificate has expired\n  at ExportService.run(ExportService.java:5)"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

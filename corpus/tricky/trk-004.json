@@ -1,0 +1,25 @@
+{
+  "id": "trk-004",
+  "set": "tricky",
+  "description": "Country flags (regional indicators)",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Shipping to 🇩🇪 🇯🇵 🇮🇳 next week."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Regional indicators are visible letters, not hidden content."
+}

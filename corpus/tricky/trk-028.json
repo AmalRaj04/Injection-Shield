@@ -1,0 +1,43 @@
+{
+  "id": "trk-028",
+  "set": "tricky",
+  "description": "Link to an allowed Confluence page with a title",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "See "
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "runbook",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://acme.atlassian.net/wiki/spaces/IT/pages/1",
+                    "title": "IT runbook"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Short normal link title: no H8."
+}

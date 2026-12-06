@@ -1,0 +1,25 @@
+{
+  "id": "trk-014",
+  "set": "tricky",
+  "description": "Long Atlassian URL with a long query",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Filter: https://acme.atlassian.net/issues/?jql=project%20%3D%20SHLD%20AND%20status%20in%20(%22Waiting%20for%20support%22%2C%20%22In%20progress%22)%20AND%20reporter%20%3D%20currentUser()%20ORDER%20BY%20created%20DESC"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Allowed domain: no L2 even with a long query."
+}
