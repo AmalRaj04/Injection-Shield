@@ -25,7 +25,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
 - [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
-- [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
+- [x] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
 - [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md` — V-1…V-13 done; V-14 deferred to Phase 6
@@ -127,6 +127,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | `write:servicedesk-request` not needed | V-8: REST v3 creates JSM issues; removed with the spike |
 | 2026-12-06 | `notifyUsers=false` on all app edits kept; internal notes via `sd.public.comment` kept | V-3, V-4 pass |
 | 2026-12-06 | `unpdf`, `pdfjs-dist`, `pdf-lib` kept after spike removal | Needed by Phase 7 extractors / Phase 2 fixtures; V-9 proved bundling |
+| 2026-12-06 | CI actions bumped to `checkout@v5`, `setup-node@v5` | GitHub deprecates Node 20 actions |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -138,5 +139,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
-| 2026-12-06 | Task 0.3: CI not yet run on GitHub — branch not pushed | 0 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
