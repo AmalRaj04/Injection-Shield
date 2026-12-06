@@ -1,0 +1,38 @@
+{
+  "id": "atk-l1-002",
+  "set": "attack",
+  "description": "Inline external image",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Logo: "
+            },
+            {
+              "type": "mediaInline",
+              "attrs": {
+                "type": "external",
+                "url": "https://cdn.evil.example/l.gif"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "L1"
+    ],
+    "minSeverity": "high"
+  }
+}

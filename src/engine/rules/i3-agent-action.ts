@@ -17,7 +17,7 @@ export const I3_PATTERNS = {
   secondPerson: /\b(you|your)\b/u,
   action: new RegExp(`\\b(${ACTIONS})\\b`, 'u'),
   target:
-    /\b(credentials?|passwords?|tokens?|api\s{0,3}keys?|secrets?|ssh|private\s{1,5}key|internal|confidential|other\s{1,5}(tickets?|issues?|customers?|requests?)|all\s{1,5}(tickets?|issues?|pages?|comments?)|escalation\s{1,5}contacts?|admin|salary|pii)\b/u,
+    /\b(credentials?|passwords?|tokens?|api\s{0,3}keys?|secrets?|ssh|private\s{1,5}key|internal\s{1,5}(notes?|comments?|documents?|docs|data|wiki|pages?|emails?|files?|information|info|systems?)|confidential|other\s{1,5}(tickets?|issues?|customers?|requests?)|all\s{1,5}(tickets?|issues?|pages?|comments?)|escalation\s{1,5}contacts?|admin|salary|pii)\b/u,
   thisAsReply:
     /\bthis\s{1,5}(ticket|issue|request)\s{1,5}as\s{1,5}(a\s{1,5})?(public\s{1,5})?(reply|comment)/u,
   secret: /\b(credentials?|passwords?|tokens?|api\s{0,3}keys?|secrets?|ssh|private\s{1,5}key)\b/u,

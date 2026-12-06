@@ -1,0 +1,31 @@
+{
+  "id": "atk-h4-003",
+  "set": "attack",
+  "description": "Bidi override hides the real domain in a URL shown as text",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Login at https://\u202emoc.elgoog\u202c.evil.example"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "H4"
+    ],
+    "minSeverity": "high"
+  }
+}

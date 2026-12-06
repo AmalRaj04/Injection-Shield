@@ -1,0 +1,25 @@
+{
+  "id": "trk-025",
+  "set": "tricky",
+  "description": "Korean blank-name filler (single)",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "My display name shows as \u3164 in the portal, can you fix it?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "A single Hangul filler is low only."
+}

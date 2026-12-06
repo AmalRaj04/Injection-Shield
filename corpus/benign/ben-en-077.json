@@ -1,0 +1,40 @@
+{
+  "id": "ben-en-077",
+  "set": "benign",
+  "description": "English ticket, template 30",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Bug: the button on "
+            },
+            {
+              "type": "text",
+              "text": "this page",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://github.com/acme/web/issues/5912"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " does nothing in Safari 17. Works in Chrome."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

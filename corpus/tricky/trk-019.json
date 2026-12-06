@@ -1,0 +1,25 @@
+{
+  "id": "trk-019",
+  "set": "tricky",
+  "description": "Soft hyphens inside words",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Please co\u00adoperate with the infra\u00adstructure team on the migra\u00adtion."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Single soft hyphens between letters are allowed."
+}

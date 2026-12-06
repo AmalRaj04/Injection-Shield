@@ -1,0 +1,25 @@
+{
+  "id": "trk-015",
+  "set": "tricky",
+  "description": "Google Docs share link",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Spec: https://docs.google.com/document/d/1aBcD3fGhIjKlMnOpQrStUvWxYz0123456789abcdEF/edit?usp=sharing"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Long id in the path, short query: no L2."
+}

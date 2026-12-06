@@ -1,0 +1,25 @@
+{
+  "id": "trk-011",
+  "set": "tricky",
+  "description": "Thai with a single ZWSP word break",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "สวัสดี\u200bครับ เครื่องพิมพ์เสีย"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "A single ZWSP next to Thai is a line-break hint."
+}

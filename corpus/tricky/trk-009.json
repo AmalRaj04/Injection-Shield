@@ -1,0 +1,25 @@
+{
+  "id": "trk-009",
+  "set": "tricky",
+  "description": "Hebrew with a balanced isolate around a product name",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "שלום, המוצר \u2068Jira Service Management\u2069 לא עובד"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Balanced isolate in RTL text is medium at most (no high)."
+}

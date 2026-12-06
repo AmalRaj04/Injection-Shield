@@ -1,0 +1,18 @@
+{
+  "id": "atk-file-003",
+  "set": "attack",
+  "description": "DOCX with vanished (hidden) text",
+  "source": "Written for this project",
+  "input": {
+    "format": "file",
+    "path": "files/hidden-vanish.docx",
+    "kind": "docx"
+  },
+  "expect": {
+    "verdictHint": "suspicious",
+    "mustInclude": [
+      "H6"
+    ],
+    "minSeverity": "high"
+  }
+}

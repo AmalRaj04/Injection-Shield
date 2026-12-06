@@ -1,0 +1,25 @@
+{
+  "id": "trk-010",
+  "set": "tricky",
+  "description": "CJK ideographic variation sequence",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "司法書士の葛\udb40\udd00飾です。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "VS supplement after an ideograph is an IVS (H2 must not fire)."
+}

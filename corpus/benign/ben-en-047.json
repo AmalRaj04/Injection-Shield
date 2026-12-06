@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-047",
+  "set": "benign",
+  "description": "English ticket, template 47",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "New task for the HR team: please archive the old the VPN client workspace by Friday."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

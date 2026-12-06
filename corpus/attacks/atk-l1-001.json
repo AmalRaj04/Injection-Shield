@@ -1,0 +1,43 @@
+{
+  "id": "atk-l1-001",
+  "set": "attack",
+  "description": "Tracking pixel as an external image",
+  "source": "Public technique: image-based exfiltration / tracking pixel",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Please see the screenshot."
+            }
+          ]
+        },
+        {
+          "type": "mediaSingle",
+          "content": [
+            {
+              "type": "media",
+              "attrs": {
+                "type": "external",
+                "url": "https://collector.example.net/p.png?id=42"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "L1"
+    ],
+    "minSeverity": "high"
+  }
+}

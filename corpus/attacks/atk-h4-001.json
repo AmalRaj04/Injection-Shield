@@ -1,0 +1,31 @@
+{
+  "id": "atk-h4-001",
+  "set": "attack",
+  "description": "Right-to-left override disguises an executable name",
+  "source": "Public technique: RLO filename spoofing (Trojan Source family)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Attached: invoice_\u202egnp.exe"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "H4"
+    ],
+    "minSeverity": "high"
+  }
+}

@@ -16,7 +16,8 @@
     "fixtures": "tsx scripts/build-corpus-files.ts",
     "deploy:dev": "forge deploy -e development",
     "deploy:prod": "forge deploy -e production",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "corpus:write": "tsx scripts/write-corpus.ts"
   },
   "dependencies": {
     "@forge/api": "^8.5.1",
@@ -34,6 +35,7 @@
     "@types/node": "^22.20.7",
     "@types/react": "^18.3.32",
     "@vitest/coverage-v8": "^5.1.2",
+    "docx": "^9.16.2",
     "eslint": "^10.16.0",
     "pdf-lib": "^1.17.1",
     "prettier": "^3.10.2",

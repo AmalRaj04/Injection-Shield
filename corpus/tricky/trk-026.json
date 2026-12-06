@@ -1,0 +1,25 @@
+{
+  "id": "trk-026",
+  "set": "tricky",
+  "description": "Arabic with ZWJ between letters",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "الـ\u200dـشبكة بطيئة"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "ZWJ between Arabic letters is allowed."
+}

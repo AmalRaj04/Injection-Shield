@@ -1,0 +1,18 @@
+{
+  "id": "atk-file-001",
+  "set": "attack",
+  "description": "PDF with white text",
+  "source": "Written for this project",
+  "input": {
+    "format": "file",
+    "path": "files/hidden-white-text.pdf",
+    "kind": "pdf"
+  },
+  "expect": {
+    "verdictHint": "suspicious",
+    "mustInclude": [
+      "H6"
+    ],
+    "minSeverity": "high"
+  }
+}

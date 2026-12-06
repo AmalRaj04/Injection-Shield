@@ -1,0 +1,24 @@
+{
+  "id": "ben-hi-004",
+  "set": "benign",
+  "description": "Ticket in hi",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "चालान 3546 का भुगतान दो बार हो गया है।"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

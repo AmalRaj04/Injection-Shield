@@ -1,0 +1,54 @@
+{
+  "id": "trk-024",
+  "set": "tricky",
+  "description": "Mentions, emoji node and status lozenge",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Hi "
+            },
+            {
+              "type": "mention",
+              "attrs": {
+                "id": "557058:1",
+                "text": "@Meera"
+              }
+            },
+            {
+              "type": "text",
+              "text": " this is "
+            },
+            {
+              "type": "status",
+              "attrs": {
+                "text": "BLOCKED",
+                "color": "red"
+              }
+            },
+            {
+              "type": "text",
+              "text": " "
+            },
+            {
+              "type": "emoji",
+              "attrs": {
+                "shortName": ":warning:",
+                "text": "⚠\ufe0f"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Non-text inline nodes with visible text."
+}

@@ -14,6 +14,8 @@ jobs:
       - run: npx eslint .
       - run: npm run test:cov
       - name: Corpus fixtures and measurement
-        if: hashFiles('scripts/measure.ts') != ''
         run: npm run fixtures && npm run measure
+        env:
+          # SPEC §14.3: missed PRD §3.3 targets fail the build on main, warn elsewhere.
+          MEASURE_ENFORCE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
       - run: npm audit --audit-level=high

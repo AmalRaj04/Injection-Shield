@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 1 — REVIEW
+**Current phase:** Phase 2 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -8,8 +8,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Phase | Name | Target dates | SPEC sections to read | Status |
 | --- | --- | --- | --- | --- |
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
-| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | REVIEW |
-| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
+| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | REVIEW |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
 | 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
@@ -47,10 +47,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 2 — Corpus + measurement
 
-- [ ] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
-- [ ] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
-- [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
-- [ ] 2.4 First report reviewed; rule fixes recorded
+- [x] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
+- [x] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
+- [x] 2.3 `measure.ts` → `corpus/REPORT.md`
+- [x] 2.4 First report reviewed; rule fixes recorded
 
 **Exit:** report generated; targets status known.
 
@@ -115,7 +115,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | Engine purity lint also bans `Date`, `fetch`, `Math.random` | Enforces CLAUDE.md "no clock, no network, no randomness" |
 | 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
 | 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
-| 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
 | 2026-12-05 | Phase 0 spikes use a temporary `spike-actions` webtrigger + `write:servicedesk-request` scope; intake points at `src/spike/intake.ts` | asApp checks without a UI; all removed in 0.8 |
 | 2026-12-05 | Survival REST/servicedesk channels created as the app via the webtrigger instead of a local token script | No API token needed in the repo or env |
 | 2026-12-05 | `noEmit` removed from `tsconfig.json` (kept in the `typecheck` script) | Forge bundler's ts-loader uses the same tsconfig and emits nothing otherwise |
@@ -144,6 +143,18 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Neutralize records an `append-marker` change (`findingId: 'marker'`) when it adds the marker | `Change.kind` already lists it; audit shows the marker was added |
 | 2026-12-06 | `ENGINE_VERSION` 0.1.0, `RULESET_VERSION` 2026.12.1 | First complete ruleset |
 | 2026-12-06 | Engine exports `defaultEngineSettings()` and `DEFAULT_ALLOWED_DOMAINS`; Phase 3 settings build on them | One source for thresholds and defaults |
+| 2026-12-06 | Benign corpus written for this project by a seeded generator script, no outside dataset | No licence questions, no downloads; SPEC §14.2 allows generated |
+| 2026-12-06 | Attachment fixtures built and listed in Phase 2, reported "pending extractor" and excluded from rates until Phase 7 | Extractors arrive in Phase 7 |
+| 2026-12-06 | `measure` fails CI only on `main` (`MEASURE_ENFORCE=1`); warn-only elsewhere | SPEC §14.3 |
+| 2026-12-06 | An attack counts as detected only if it meets its full `expect` | Stricter than "any finding" |
+| 2026-12-06 | Corpus files committed under `corpus/files/`; PDFs are byte-identical on rebuild, DOCX are not (the `docx` zip embeds build times) | Demo kit points users at these files (SPEC §12.3); content is identical either way |
+| 2026-12-06 | First corpus report (ruleset 2026.12.1): H+L 100%, I 100%, benign high FP 0%, tricky high FP 3.3% (trk-023). Benign medium 0% until realistic Teams/SharePoint/safelink/agent-addressed templates were added, then 6.0% | Baseline for the fixes below |
+| 2026-12-06 | Ruleset 2026.12.2: I1 "you are now" needs an AI/role word; I1 "new task:" only with real/actual/secret/hidden/true; I3 target "internal" needs a data noun (notes, docs, …) | Benign help-desk phrasings (trk-017/018/029, ben-en templates 45–47) were flagged |
+| 2026-12-06 | Ruleset 2026.12.2: L2 long query alone is `low` (recorded, not flagged); encoded parameters are checked first and stay medium | Teams/SharePoint links have long queries; a real encoded payload must not hide behind a long query |
+| 2026-12-06 | Ruleset 2026.12.2: joining-letter context uses `Script_Extensions` | Arabic tatweel (U+0640) is script Common; ZWJ next to it was wrongly low |
+| 2026-12-06 | Final Phase 2 report (2026.12.2): H+L 100% (33/33), I 100% (9/9), 5 attachment fixtures pending, benign high FP 0%, medium 1.5%, tricky high FP 3.3% (1/30, explained) | All PRD §3.3 targets met |
+| 2026-12-06 | L3 `<img … src` uses `[^<>]` and placeholders use `[^{}]` | CI showed the old classes scanned up to 200–500 chars from every start (near-quadratic on `<img <img …`, 114 ms); now linear (2 ms). Same matches on real tags/placeholders |
+| 2026-12-06 | Timing tests take the best of 3 runs; whole-scan test timeout 60 s | GC/JIT noise and coverage-instrumented CI runners; limits unchanged |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -156,3 +167,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
+| 2026-12-06 | Outlook safelinks carry a base64-like `sdata` parameter → L2 medium (1.5% of benign). Decide: add `safelinks.protection.outlook.com` to default allowed domains, or keep flagging | your call / 3 |
+| 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 6 (README limitations) |
+| 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 7 |

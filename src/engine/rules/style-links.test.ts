@@ -117,9 +117,17 @@ describe('L2 links', () => {
     expect(text.slice(f?.start, f?.end)).toBe('https://a.example/?q=${secret}');
   });
 
-  it('flags a long query string on an outside host', () => {
-    expect(assessUrl(`https://a.example/?q=${'a b '.repeat(40)}`, S)).toMatchObject({
+  it('reports an encoded parameter even inside a long query', () => {
+    const b64 = 'QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0NTY3ODkw';
+    expect(assessUrl(`https://a.example/?pad=${'x'.repeat(120)}&d=${b64}`, S)).toMatchObject({
       severity: 'medium',
+      reason: 'encoded-parameter',
+    });
+  });
+
+  it('records a long query string on an outside host as low only', () => {
+    expect(assessUrl(`https://a.example/?q=${'a b '.repeat(40)}`, S)).toMatchObject({
+      severity: 'low',
       reason: 'long-query',
     });
   });

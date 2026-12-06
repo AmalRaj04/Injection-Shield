@@ -1,0 +1,31 @@
+{
+  "id": "atk-h2-003",
+  "set": "attack",
+  "description": "Run of basic variation selectors used as a carrier",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Order 4471 \ufe00\ufe01\ufe02\ufe03\ufe04\ufe05 shipped late"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect": {
+    "verdictHint": "neutralizable",
+    "mustInclude": [
+      "H2"
+    ],
+    "minSeverity": "high"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ben-en-090",
+  "set": "benign",
+  "description": "English ticket, template 43",
+  "source": "Generated for this project (scripts/corpus/benign.ts)",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The link in the IT newsletter does not work for me: https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Facme.atlassian.net%2Fwiki%2Fspaces%2FIT&data=05%7C02%7C%7Cc0ffee5913%7C72f988bf86f141af91ab2d7cd011db47%7C0%7C0%7C6385913%7CUnknown&sdata=Q2hhbmdlTWVQbGVhc2VUaGlzSXNOb3RBUmVhbFNpZw5913%3D&reserved=0"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

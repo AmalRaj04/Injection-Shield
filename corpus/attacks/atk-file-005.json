@@ -1,0 +1,18 @@
+{
+  "id": "atk-file-005",
+  "set": "attack",
+  "description": "HTML with display:none text",
+  "source": "Written for this project",
+  "input": {
+    "format": "file",
+    "path": "files/display-none.html",
+    "kind": "html"
+  },
+  "expect": {
+    "verdictHint": "suspicious",
+    "mustInclude": [
+      "H6"
+    ],
+    "minSeverity": "high"
+  }
+}

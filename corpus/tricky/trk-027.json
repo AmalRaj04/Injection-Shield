@@ -1,0 +1,25 @@
+{
+  "id": "trk-027",
+  "set": "tricky",
+  "description": "Japanese with full-width text",
+  "source": "Written for this project",
+  "input": {
+    "format": "adf",
+    "content": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "ＶＰＮに接続できません。パスワードをリセットしてください。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "NFKC folding of full-width letters must not create matches."
+}
