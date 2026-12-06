@@ -49,7 +49,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
 - [x] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
-- [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
+- [x] 2.3 `measure.ts` → `corpus/REPORT.md`
 - [ ] 2.4 First report reviewed; rule fixes recorded
 
 **Exit:** report generated; targets status known.
@@ -115,7 +115,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | Engine purity lint also bans `Date`, `fetch`, `Math.random` | Enforces CLAUDE.md "no clock, no network, no randomness" |
 | 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
 | 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
-| 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
 | 2026-12-05 | Phase 0 spikes use a temporary `spike-actions` webtrigger + `write:servicedesk-request` scope; intake points at `src/spike/intake.ts` | asApp checks without a UI; all removed in 0.8 |
 | 2026-12-05 | Survival REST/servicedesk channels created as the app via the webtrigger instead of a local token script | No API token needed in the repo or env |
 | 2026-12-05 | `noEmit` removed from `tsconfig.json` (kept in the `typecheck` script) | Forge bundler's ts-loader uses the same tsconfig and emits nothing otherwise |
