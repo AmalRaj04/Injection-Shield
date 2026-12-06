@@ -16,8 +16,7 @@
     "fixtures": "tsx scripts/build-corpus-files.ts",
     "deploy:dev": "forge deploy -e development",
     "deploy:prod": "forge deploy -e production",
-    "format": "prettier --write .",
-    "spike:payloads": "tsx scripts/spike/write-payloads.ts"
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@forge/api": "^8.5.1",
