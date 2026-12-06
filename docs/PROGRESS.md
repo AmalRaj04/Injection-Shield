@@ -40,7 +40,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 1.2 Rules H1–H5, H7 reveal, H8
 - [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
 - [x] 1.4 Rules I1–I4, severity escalation, verdictHint
-- [ ] 1.5 Neutralize (ADF + text), display, stableStringify
+- [x] 1.5 Neutralize (ADF + text), display, stableStringify
 - [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
 
 **Exit:** `npm run test:cov` green; neutralize postconditions pass.
@@ -139,6 +139,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | `ScanResult.truncated: boolean` instead of an `info` finding for walker caps | `RuleId` has no generic id; a flag is clearer than a fake rule |
 | 2026-12-06 | Sentences end at a line break or at . ! ? followed by whitespace/end (SPEC: split on `[.!?\n]`) | Splitting on every dot broke URLs inside I3 sentences (wrong host → wrong severity) |
 | 2026-12-06 | L3 matches found inside decoded (H7) text are reported but not neutralizable | The H run that carries them is removed anyway; a second edit would overlap it |
+| 2026-12-06 | Neutralize widens each H1–H5 removal over adjacent invisible code points that their context does not allow | Otherwise two stray low-severity invisibles can meet and form a new high run, breaking the "rescan clean" postcondition |
+| 2026-12-06 | Overlapping edits in one text value: the outer edit wins (e.g. an L3 replacement swallows an H3 run inside it) | Offsets of nested edits would otherwise be invalid |
+| 2026-12-06 | Neutralize records an `append-marker` change (`findingId: 'marker'`) when it adds the marker | `Change.kind` already lists it; audit shows the marker was added |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
