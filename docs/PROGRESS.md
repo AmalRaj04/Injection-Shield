@@ -67,7 +67,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 4.2 Trust resolution
 - [x] 4.3 processText (scan, neutralize, store original, hash re-check, write)
 - [x] 4.4 applyOutcome (state, property, labels, internal note, record)
-- [ ] 4.5 Errors + retries
+- [x] 4.5 Errors + retries
 - [ ] 4.6 Verified on dev site: AC-1…AC-7, AC-13
 
 ## Phase 5 — Issue panel + restore
@@ -169,6 +169,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | `shield-flagged` is set when any source is cleaned/flagged (not only when the issue verdict is) | An error on one source must not hide another source's flag |
 | 2026-12-10 | processText also skips when the current hash equals the source's `cleanedHash` | SPEC §7.4 checks only `contentHash`; a re-delivered event after cleaning would otherwise rescan our own output and overwrite the `cleaned` verdict |
 | 2026-12-10 | Author of summary/description = event actor, else the reporter; of a comment = its author | Events carry the editor; the reporter covers backfill/demo jobs |
+| 2026-12-10 | Retry reason `FUNCTION_UPSTREAM_RATE_LIMITED` when Jira sent Retry-After, else `FUNCTION_RETRY_REQUEST`; give up when `retryCount ≥ 5` | SPEC §7.8 |
+| 2026-12-10 | Coverage threshold 80% lines for `src/pipeline` | Thin Forge bindings (`runtime.ts`, queue push, handlers) are verified on the dev site |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
