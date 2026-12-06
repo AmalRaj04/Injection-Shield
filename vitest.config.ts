@@ -10,6 +10,9 @@ export default defineConfig({
       exclude: ['src/**/*.test.ts', 'src/**/testing/**'],
       thresholds: {
         'src/engine/**/*.ts': { lines: 90 },
+        'src/storage/**/*.ts': { lines: 80 },
+        'src/jira/**/*.ts': { lines: 80 },
+        'src/lib/**/*.ts': { lines: 80 },
       },
     },
   },
