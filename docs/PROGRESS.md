@@ -57,7 +57,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 3 — Storage + Jira client
 
 - [x] 3.1 Settings (defaults, validation), keys
-- [ ] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
+- [x] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
 - [ ] 3.3 Jira wrappers (issues, comments, attachments, users, properties, permissions, search) + retry classification
 - [ ] 3.4 Unit tests with KVS and requestJira mocks
 
