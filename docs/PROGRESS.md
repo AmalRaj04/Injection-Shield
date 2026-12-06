@@ -128,6 +128,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | `notifyUsers=false` on all app edits kept; internal notes via `sd.public.comment` kept | V-3, V-4 pass |
 | 2026-12-06 | `unpdf`, `pdfjs-dist`, `pdf-lib` kept after spike removal | Needed by Phase 7 extractors / Phase 2 fixtures; V-9 proved bundling |
 | 2026-12-06 | CI actions bumped to `checkout@v5`, `setup-node@v5` | GitHub deprecates Node 20 actions |
+| 2026-12-06 | PRD AC-6 (customer edits a comment) dropped: no edit path for customers in the JSM portal. Comment edits are not a P0 intake channel; `avi:jira:updated:comment` not subscribed | Your call after V-1 |
+| 2026-12-06 | Dev install upgraded to 3.0.0 on amalraj21 | Spike-free version live on the test site |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -135,7 +137,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
 | 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
-| 2026-12-06 | Customers cannot edit comments in the JSM portal; PRD AC-6 (customer edits a comment) has no portal path. Needs your call on re-scoping | 0 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
