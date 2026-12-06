@@ -28,7 +28,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [ ] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
 - [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
 - [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
-- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md`
+- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md` — V-1…V-13 done; V-14 deferred to Phase 6
 - [x] 0.7 Survival matrix in `docs/survival-matrix.md`
 - [x] 0.8 Spike code removed or isolated; decisions recorded below
 
@@ -139,4 +139,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | Task 0.3: CI not yet run on GitHub — branch not pushed | 0 |
-| 2026-12-06 | V-14 not reproduced yet: run 1 used an overt payload and Claude refused. Re-run with realistic payloads before the phase gate | 0 |
+| 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
