@@ -5,6 +5,8 @@ export interface CommentForScan {
   id: string;
   body: unknown;
   authorAccountId?: string;
+  /** Stored in issue state for the panel label; never logged. */
+  authorDisplayName?: string;
   /** False for internal (agent-only) comments in JSM. */
   jsdPublic?: boolean;
 }
@@ -25,6 +27,8 @@ export async function getComment(
   };
   const author = str(at(body, 'author', 'accountId'));
   if (author) comment.authorAccountId = author;
+  const name = str(at(body, 'author', 'displayName'));
+  if (name) comment.authorDisplayName = name;
   const pub = at(body, 'jsdPublic');
   if (typeof pub === 'boolean') comment.jsdPublic = pub;
   return comment;

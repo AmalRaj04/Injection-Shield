@@ -66,7 +66,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 4.1 Queues, job types, intake handler
 - [x] 4.2 Trust resolution
 - [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
-- [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
+- [x] 4.4 applyOutcome (state, property, labels, internal note, record)
 - [ ] 4.5 Errors + retries
 - [ ] 4.6 Verified on dev site: AC-1…AC-7, AC-13
 
@@ -165,6 +165,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | Intake queues attachment jobs now (worker stub until Phase 7); `deleted:issue` ignored until P1 cleanup | Stay inside the phase |
 | 2026-12-10 | AC-4 tested through HTML email (L1); a typed Markdown image is L3 (`[image markup removed: …]`) | The portal cannot insert outside images (Phase 0) |
 | 2026-12-10 | Trust cache stores agent status per project key (SPEC: project id) | Permission search takes the key (V-5); one less lookup |
+| 2026-12-10 | Gate writes (property, labels, note) are skipped when a hash of the desired gate equals the last one written (`state.gateHash`) and labels already match | Re-delivered events and retries must not re-edit the note or add a second one (AC-7) |
+| 2026-12-10 | `shield-flagged` is set when any source is cleaned/flagged (not only when the issue verdict is) | An error on one source must not hide another source's flag |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues

@@ -209,7 +209,12 @@ describe('issues', () => {
 describe('comments', () => {
   it('reads, updates silently, and creates internal notes', async () => {
     const { request, calls } = fakeJira(
-      ok({ id: '10001', body: { type: 'doc' }, author: { accountId: 'c1' }, jsdPublic: true }),
+      ok({
+        id: '10001',
+        body: { type: 'doc' },
+        author: { accountId: 'c1', displayName: 'Ann' },
+        jsdPublic: true,
+      }),
       new Response(null, { status: 200 }),
       ok({ id: '10004', jsdPublic: false }, 201),
     );
@@ -217,6 +222,7 @@ describe('comments', () => {
       id: '10001',
       body: { type: 'doc' },
       authorAccountId: 'c1',
+      authorDisplayName: 'Ann',
       jsdPublic: true,
     });
     await updateComment(request, '1', '10001', { type: 'doc' });

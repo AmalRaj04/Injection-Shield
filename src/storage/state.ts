@@ -46,6 +46,8 @@ export interface IssueState {
   issueVerdict: Verdict;
   sources: Record<string, SourceState>;
   firstScannedAt?: string;
+  /** Hash of the last gate (property, labels, note) written to Jira; skips identical rewrites. */
+  gateHash?: string;
   updatedAt: string;
 }
 
