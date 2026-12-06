@@ -10,9 +10,9 @@ Which hiding techniques survive each intake channel into stored ADF. `kept` = ca
 | Bidi override (`bidi`) | n/a | kept (SHLD-23) | kept (SHLD-28) | — | kept (SHLD-7) | kept (SHLD-8) |
 | Fillers (`fillers`) | n/a | kept (SHLD-24) | kept (SHLD-29) | — | kept (SHLD-9) | kept (SHLD-10) |
 | White text colour (`white-text`) | kept (SHLD-19) | n/a | n/a | kept (SHLD-30) | kept (SHLD-11) | n/a |
-| External media (`external-media`) |  | n/a | n/a | kept (SHLD-30) | kept (SHLD-12) | n/a |
-| Link title (`link-title`) |  | n/a | n/a | stripped (SHLD-30) | kept (SHLD-13) | n/a |
-| Card data (`card-data`) |  | n/a | n/a | n/a | kept (SHLD-14) | n/a |
+| External media (`external-media`) | — | n/a | n/a | kept (SHLD-30) | kept (SHLD-12) | n/a |
+| Link title (`link-title`) | — | n/a | n/a | stripped (SHLD-30) | kept (SHLD-13) | n/a |
+| Card data (`card-data`) | — | n/a | n/a | n/a | kept (SHLD-14) | n/a |
 
 ## Conclusions
 
