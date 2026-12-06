@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 3 — REVIEW
+**Current phase:** Phase 4 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -10,8 +10,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
 | 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
-| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | REVIEW |
-| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
+| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | DONE |
+| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | IN PROGRESS |
 | 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
 | 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
 | 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
@@ -63,7 +63,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 4 — Event pipeline
 
-- [ ] 4.1 Queues, job types, intake handler
+- [x] 4.1 Queues, job types, intake handler
 - [ ] 4.2 Trust resolution
 - [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
 - [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
@@ -161,6 +161,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | Phase 3 does retry *classification* only; mapping to `InvocationError` is Phase 4.5 | SPEC §7.8 lives in `pipeline/errors.ts` |
 | 2026-12-07 | Coverage thresholds: 80% lines for `src/storage`, `src/jira`, `src/lib` | Engine keeps 90%; storage/Jira are at 100% now |
 | 2026-12-07 | Retry-After honoured only as whole seconds; HTTP-date values fall back to the schedule | Jira sends seconds; avoids clock parsing |
+| 2026-12-10 | Dev-only settings override: Forge variables `SHIELD_DEV_PROJECTS` / `SHIELD_DEV_MODE` apply only while stored settings name no project; removed in Phase 6 | No admin UI before Phase 6; FR-IN-3 default is "no project" |
+| 2026-12-10 | Intake queues attachment jobs now (worker stub until Phase 7); `deleted:issue` ignored until P1 cleanup | Stay inside the phase |
+| 2026-12-10 | AC-4 tested through HTML email (L1); a typed Markdown image is L3 (`[image markup removed: …]`) | The portal cannot insert outside images (Phase 0) |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
