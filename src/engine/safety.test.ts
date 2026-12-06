@@ -114,7 +114,8 @@ describe('regex safety (100 KB adversarial inputs, < 100 ms each)', () => {
 });
 
 describe('whole-scan performance', () => {
-  it('scans each 100 KB adversarial input in well under a second', () => {
+  // Generous timeout: 16 inputs × 3 runs under coverage on slow CI runners.
+  it('scans each 100 KB adversarial input in well under a second', { timeout: 60_000 }, () => {
     for (const [kind, input] of Object.entries(ADVERSARIAL)) {
       const ms = fastestMs(() => scanText(input, { ...ctx, format: 'text' }));
       expect(ms, `${kind} took ${ms.toFixed(0)} ms`).toBeLessThan(1500);

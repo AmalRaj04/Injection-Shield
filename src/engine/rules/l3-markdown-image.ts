@@ -3,9 +3,10 @@ import type { EngineSettings, Finding } from '../types';
 import { makeFinding } from './registry';
 import { hasPlaceholder, hostOf, isAllowedHost, parseUrl } from './url';
 
+// `[^<>]` (not `[^>]`) stops each attempt at the next tag, keeping the scan linear.
 export const L3_PATTERNS: readonly RegExp[] = [
   /!\[[^\]\n]{0,200}\]\(\s{0,10}<?((?:https?:|data:)[^)\s>]{1,2000})>?(?:\s{1,10}"[^"]{0,200}")?\s{0,10}\)/giu,
-  /<img\b[^>]{0,500}?\bsrc\s{0,5}=\s{0,5}["']?((?:https?:|data:)[^\s"'>]{0,2000})/giu,
+  /<img\b[^<>]{0,500}?\bsrc\s{0,5}=\s{0,5}["']?((?:https?:|data:)[^\s"'>]{0,2000})/giu,
 ];
 
 /** L3: Markdown or HTML image markup that would make an AI renderer fetch a URL. */
