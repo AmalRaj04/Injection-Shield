@@ -1,0 +1,143 @@
+# Progress — Injection Shield
+
+**Current phase:** Phase 0 — REVIEW (V-14 deferred to Phase 6 by your call)
+**Deadline:** 2026-12-22 12:00 PST
+
+Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
+
+| Phase | Name | Target dates | SPEC sections to read | Status |
+| --- | --- | --- | --- | --- |
+| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | REVIEW |
+| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | NOT STARTED |
+| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
+| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
+| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
+| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
+| 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
+| 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
+| 8 | P1 extras (only if on schedule) | Dec 17–18 | §7.9, §7.10 | NOT STARTED |
+| 9 | Release: prod deploy, Marketplace, README | Dec 18–19 | §15, §18 | NOT STARTED |
+| 10 | Video + submission (done by me) | Dec 20–21 | PRD §12 | NOT STARTED |
+
+---
+
+## Phase 0 — Scaffold + platform verification
+
+- [x] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
+- [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
+- [x] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
+- [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
+- [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
+- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md` — V-1…V-13 done; V-14 deferred to Phase 6
+- [x] 0.7 Survival matrix in `docs/survival-matrix.md`
+- [x] 0.8 Spike code removed or isolated; decisions recorded below
+
+**Exit:** every V-row has pass/fail + decision; SPEC deviations listed under Decisions.
+
+## Phase 1 — Detection engine
+
+- [ ] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
+- [ ] 1.2 Rules H1–H5, H7 reveal, H8
+- [ ] 1.3 Rules H6, L1–L3
+- [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
+- [ ] 1.5 Neutralize (ADF + text), display, stableStringify
+- [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
+
+**Exit:** `npm run test:cov` green; neutralize postconditions pass.
+
+## Phase 2 — Corpus + measurement
+
+- [ ] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
+- [ ] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
+- [ ] 2.3 `measure.ts` → `corpus/REPORT.md`
+- [ ] 2.4 First report reviewed; rule fixes recorded
+
+**Exit:** report generated; targets status known.
+
+## Phase 3 — Storage + Jira client
+
+- [ ] 3.1 Settings (defaults, validation), keys
+- [ ] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
+- [ ] 3.3 Jira wrappers (issues, comments, attachments, users, properties, permissions, search) + retry classification
+- [ ] 3.4 Unit tests with KVS and requestJira mocks
+
+## Phase 4 — Event pipeline
+
+- [ ] 4.1 Queues, job types, intake handler
+- [ ] 4.2 Trust resolution
+- [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
+- [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
+- [ ] 4.5 Errors + retries
+- [ ] 4.6 Verified on dev site: AC-1…AC-7, AC-13
+
+## Phase 5 — Issue panel + restore
+
+- [ ] 5.1 panelStatus (lozenge)
+- [ ] 5.2 panelResolver with server-side auth
+- [ ] 5.3 issuePanel UI, all states
+- [ ] 5.4 Restore + confirm jobs
+- [ ] 5.5 Verified: AC-9, AC-10
+
+## Phase 6 — Admin, Get started, Demo kit
+
+- [ ] 6.1 adminResolver with ADMINISTER check
+- [ ] 6.2 Overview, Detections, Settings, Audit tabs
+- [ ] 6.3 Get started page
+- [ ] 6.4 Demo kit
+- [ ] 6.5 Verified: AC-11, AC-12
+
+## Phase 7 — Attachments + final measurement
+
+- [ ] 7.1 Extractors: text, PDF, DOCX, HTML
+- [ ] 7.2 processAttachment
+- [ ] 7.3 Verified: AC-8
+- [ ] 7.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
+
+## Phase 8 — P1 extras
+
+- [ ] 8.1 Backfill · 8.2 CSV export · 8.3 Retention + cleanup · 8.4 Custom fields · 8.5 Agent scanning · 8.6 EML
+
+## Phase 9 — Release
+
+- [ ] 9.1 Production deploy, install link tested on a fresh site (AC-15)
+- [ ] 9.2 README, automation recipe, limitations, privacy
+- [ ] 9.3 Marketplace listing submitted
+- [ ] 9.4 Security checklist SPEC §15 complete
+
+---
+
+## Decisions
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-05 | Docs PRD v1.0 and SPEC v1.0 adopted | Baseline |
+| 2026-12-05 | ESLint 10 flat config `eslint.config.js` instead of `.eslintrc.cjs` | ESLint ≥ 9 dropped eslintrc; same rules |
+| 2026-12-05 | Engine purity lint also bans `Date`, `fetch`, `Math.random` | Enforces CLAUDE.md "no clock, no network, no randomness" |
+| 2026-12-05 | TypeScript pinned `~6.0` (not 7) | `typescript-eslint` 8.x peer range is `<6.1` |
+| 2026-12-05 | npm override `prosemirror-view ^1.42.3` | High-severity advisory via `@forge/react` deps; keeps `npm audit --audit-level=high` green |
+| 2026-12-05 | CI skips fixtures/measure until `scripts/measure.ts` exists | Those scripts arrive in Phase 2 |
+| 2026-12-05 | Phase 0 spikes use a temporary `spike-actions` webtrigger + `write:servicedesk-request` scope; intake points at `src/spike/intake.ts` | asApp checks without a UI; all removed in 0.8 |
+| 2026-12-05 | Survival REST/servicedesk channels created as the app via the webtrigger instead of a local token script | No API token needed in the repo or env |
+| 2026-12-05 | `noEmit` removed from `tsconfig.json` (kept in the `typecheck` script) | Forge bundler's ts-loader uses the same tsconfig and emits nothing otherwise |
+| 2026-12-05 | `pdfjs-dist` added as a dependency | `unpdf` statically resolves `pdfjs-dist/package.json`; the Forge bundler fails without it |
+| 2026-12-05 | Scaffold by hand + `forge register` instead of `forge create` | Repo already has content; same result |
+| 2026-12-06 | SPEC §7.3 `isProjectAgent`: `GET /rest/api/3/user/permission/search?permissions=WORK_ON_ISSUES&projectKey=…&accountId=…` (match > 0) replaces `POST permissions/check` | V-5: `permissions/check` returns 403 as app; permission search separates agents from customers |
+| 2026-12-06 | Export CSV (§11.3) shows the CSV in a `CodeBlock` to copy | V-12: data-URL `Link` downloads nothing in UI Kit |
+| 2026-12-06 | §9.3 automation recipe uses `issue.property[injection-shield].verdict` + `labels = shield-scanned` | V-10: both validate; alias `shieldVerdict` untested until real data exists |
+| 2026-12-06 | `write:servicedesk-request` not needed | V-8: REST v3 creates JSM issues; removed with the spike |
+| 2026-12-06 | `notifyUsers=false` on all app edits kept; internal notes via `sd.public.comment` kept | V-3, V-4 pass |
+| 2026-12-06 | `unpdf`, `pdfjs-dist`, `pdf-lib` kept after spike removal | Needed by Phase 7 extractors / Phase 2 fixtures; V-9 proved bundling |
+| 2026-12-06 | CI actions bumped to `checkout@v5`, `setup-node@v5` | GitHub deprecates Node 20 actions |
+| 2026-12-06 | PRD AC-6 (customer edits a comment) dropped: no edit path for customers in the JSM portal. Comment edits are not a P0 intake channel; `avi:jira:updated:comment` not subscribed | Your call after V-1 |
+| 2026-12-06 | Dev install upgraded to 3.0.0 on amalraj21 | Spike-free version live on the test site |
+| 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
+
+## Open issues
+
+| Date | Issue | Phase to handle |
+| --- | --- | --- |
+| 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
+| 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
+| 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
+| 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
+| 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |

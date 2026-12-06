@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx eslint .
+      - run: npm run test:cov
+      - name: Corpus fixtures and measurement
+        if: hashFiles('scripts/measure.ts') != ''
+        run: npm run fixtures && npm run measure
+      - run: npm audit --audit-level=high
