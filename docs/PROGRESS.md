@@ -1,13 +1,13 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 0 — IN PROGRESS
+**Current phase:** Phase 0 — REVIEW (V-14 deferred to Phase 6 by your call)
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Phase | Name | Target dates | SPEC sections to read | Status |
 | --- | --- | --- | --- | --- |
-| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | IN PROGRESS |
+| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | REVIEW |
 | 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | NOT STARTED |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | NOT STARTED |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | NOT STARTED |
