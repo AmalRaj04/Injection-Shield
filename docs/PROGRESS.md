@@ -38,7 +38,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
 - [x] 1.2 Rules H1–H5, H7 reveal, H8
-- [ ] 1.3 Rules H6, L1–L3
+- [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
 - [ ] 1.4 Rules I1–I4, severity escalation, verdictHint
 - [ ] 1.5 Neutralize (ADF + text), display, stableStringify
 - [ ] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
