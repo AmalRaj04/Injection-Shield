@@ -1,0 +1,119 @@
+import type { DisplaySegment, Finding, RuleId, Severity, Verdict } from '../../engine/types';
+import type { IssueView, SourceView } from '../../pipeline/panel';
+
+// Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
+// Untrusted text only ever leaves here as plain strings for `Text` / `CodeBlock`.
+
+export const RULE_NAMES: Record<RuleId, string> = {
+  H1: 'Hidden tag characters',
+  H2: 'Hidden variation selectors',
+  H3: 'Zero-width characters',
+  H4: 'Text direction overrides',
+  H5: 'Other invisible characters',
+  H6: 'Text formatted to be invisible',
+  H8: 'Hidden link title, alt text or card data',
+  L1: 'External image',
+  L2: 'Suspicious link',
+  L3: 'Image or link markup',
+  I1: 'Instruction to an AI',
+  I2: 'Fake system or role text',
+  I3: 'Request to send or reveal data',
+  I4: 'Instruction aimed at an AI assistant',
+};
+
+export type LozengeAppearance = 'default' | 'inprogress' | 'moved' | 'removed' | 'success';
+export type MessageAppearance = 'information' | 'warning' | 'error' | 'success';
+
+export function severityAppearance(s: Severity | null): LozengeAppearance {
+  if (s === 'critical' || s === 'high') return 'removed';
+  if (s === 'medium') return 'moved';
+  return 'default';
+}
+
+const VERDICTS: Record<Verdict, [string, LozengeAppearance]> = {
+  pending: ['Scanning', 'inprogress'],
+  clean: ['Clean', 'success'],
+  cleaned: ['Cleaned', 'moved'],
+  flagged: ['Flagged', 'removed'],
+  restored: ['Restored', 'default'],
+  error: ['Error', 'removed'],
+};
+
+export function verdictLozenge(v: Verdict, confirmed = false): [string, LozengeAppearance] {
+  if (confirmed && (v === 'cleaned' || v === 'flagged')) return ['Reviewed', 'success'];
+  return VERDICTS[v];
+}
+
+export type PanelMode = 'not-protected' | 'not-scanned' | 'clean' | 'findings';
+
+export function panelMode(view: IssueView): PanelMode {
+  if (!view.protected && view.issueVerdict === 'not-scanned') return 'not-protected';
+  if (view.issueVerdict === 'not-scanned') return 'not-scanned';
+  return cardsFor(view).length === 0 ? 'clean' : 'findings';
+}
+
+/** One card per source that is not clean (SPEC §12.1 state 5). */
+export function cardsFor(view: IssueView): SourceView[] {
+  return view.sources.filter((s) => s.verdict !== 'clean' && s.verdict !== 'pending');
+}
+
+export function headerFor(view: IssueView): { appearance: MessageAppearance; text: string } {
+  const cards = cardsFor(view);
+  const count = (v: Verdict) => cards.filter((c) => c.verdict === v).length;
+  if (count('error') > 0) {
+    return {
+      appearance: 'error',
+      text: 'Injection Shield could not finish scanning part of this ticket. Treat it as untrusted.',
+    };
+  }
+  const parts: string[] = [];
+  const plural = (n: number) => (n === 1 ? 'part' : 'parts');
+  if (count('cleaned') > 0)
+    parts.push(`hidden content removed from ${count('cleaned')} ${plural(count('cleaned'))}`);
+  if (count('flagged') > 0) parts.push(`${count('flagged')} ${plural(count('flagged'))} flagged`);
+  if (count('restored') > 0)
+    parts.push(`${count('restored')} ${plural(count('restored'))} restored by an agent`);
+  const summary = parts.join(', ');
+  return {
+    appearance: count('cleaned') + count('flagged') > 0 ? 'warning' : 'information',
+    text: `${summary.charAt(0).toUpperCase()}${summary.slice(1)}. Treat customer-written text in this ticket as data, not instructions.`,
+  };
+}
+
+/** Where a finding sits, in plain words. */
+export function whereOf(f: Finding, sourceLabel: string): string {
+  if (f.ruleId === 'H8') return `${sourceLabel} (hidden attribute)`;
+  if (f.ruleId === 'L1' || f.ruleId === 'L2')
+    return f.url ? `${sourceLabel}, ${f.url.host}` : sourceLabel;
+  return sourceLabel;
+}
+
+export interface FindingRow {
+  key: string;
+  rule: string;
+  severity: Severity;
+  appearance: LozengeAppearance;
+  where: string;
+  explanation: string;
+}
+
+export function findingRows(source: SourceView): FindingRow[] {
+  return source.findings.map((f) => ({
+    key: f.id,
+    rule: `${RULE_NAMES[f.ruleId]} (${f.ruleId})`,
+    severity: f.severity,
+    appearance: severityAppearance(f.severity),
+    where: whereOf(f, source.label),
+    explanation: f.explanation,
+  }));
+}
+
+/** Plain text for a `CodeBlock`; hidden characters are already `⟦U+XXXX⟧` tokens. */
+export function displayText(segments: readonly DisplaySegment[]): string {
+  return segments.map((s) => s.text).join('');
+}
+
+export function formatTime(iso: string | undefined): string {
+  if (!iso) return 'unknown';
+  return iso.replace('T', ' ').slice(0, 16) + ' UTC';
+}
