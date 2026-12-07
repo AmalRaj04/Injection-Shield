@@ -14,6 +14,7 @@ const ALLOWED_KEYS = [
   'kind',
   'bytes',
   'pages',
+  'count',
 ] as const;
 
 export type LogKey = (typeof ALLOWED_KEYS)[number];

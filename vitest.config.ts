@@ -13,6 +13,7 @@ export default defineConfig({
         'src/storage/**/*.ts': { lines: 80 },
         'src/jira/**/*.ts': { lines: 80 },
         'src/lib/**/*.ts': { lines: 80 },
+        'src/pipeline/**/*.ts': { lines: 80 },
       },
     },
   },

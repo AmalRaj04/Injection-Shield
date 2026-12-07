@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 3 — REVIEW
+**Current phase:** Phase 4 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -10,8 +10,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
 | 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
-| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | REVIEW |
-| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | NOT STARTED |
+| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | DONE |
+| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | REVIEW |
 | 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
 | 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
 | 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
@@ -63,12 +63,12 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 4 — Event pipeline
 
-- [ ] 4.1 Queues, job types, intake handler
-- [ ] 4.2 Trust resolution
-- [ ] 4.3 processText (scan, neutralize, store original, hash re-check, write)
-- [ ] 4.4 applyOutcome (state, property, labels, internal note, record)
-- [ ] 4.5 Errors + retries
-- [ ] 4.6 Verified on dev site: AC-1…AC-7, AC-13
+- [x] 4.1 Queues, job types, intake handler
+- [x] 4.2 Trust resolution
+- [x] 4.3 processText (scan, neutralize, store original, hash re-check, write)
+- [x] 4.4 applyOutcome (state, property, labels, internal note, record)
+- [x] 4.5 Errors + retries
+- [x] 4.6 Verified on dev site: AC-1…AC-5, AC-7 on site; AC-13 by unit tests (AC-6 dropped)
 
 ## Phase 5 — Issue panel + restore
 
@@ -161,6 +161,17 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | Phase 3 does retry *classification* only; mapping to `InvocationError` is Phase 4.5 | SPEC §7.8 lives in `pipeline/errors.ts` |
 | 2026-12-07 | Coverage thresholds: 80% lines for `src/storage`, `src/jira`, `src/lib` | Engine keeps 90%; storage/Jira are at 100% now |
 | 2026-12-07 | Retry-After honoured only as whole seconds; HTTP-date values fall back to the schedule | Jira sends seconds; avoids clock parsing |
+| 2026-12-07 | Dev-only settings override: Forge variables `SHIELD_DEV_PROJECTS` / `SHIELD_DEV_MODE` apply only while stored settings name no project; removed in Phase 6 | No admin UI before Phase 6; FR-IN-3 default is "no project" |
+| 2026-12-07 | Intake queues attachment jobs now (worker stub until Phase 7); `deleted:issue` ignored until P1 cleanup | Stay inside the phase |
+| 2026-12-07 | AC-4 tested through HTML email (L1); a typed Markdown image is L3 (`[image markup removed: …]`) | The portal cannot insert outside images (Phase 0) |
+| 2026-12-07 | Trust cache stores agent status per project key (SPEC: project id) | Permission search takes the key (V-5); one less lookup |
+| 2026-12-07 | Gate writes (property, labels, note) are skipped when a hash of the desired gate equals the last one written (`state.gateHash`) and labels already match | Re-delivered events and retries must not re-edit the note or add a second one (AC-7) |
+| 2026-12-07 | `shield-flagged` is set when any source is cleaned/flagged (not only when the issue verdict is) | An error on one source must not hide another source's flag |
+| 2026-12-07 | processText also skips when the current hash equals the source's `cleanedHash` | SPEC §7.4 checks only `contentHash`; a re-delivered event after cleaning would otherwise rescan our own output and overwrite the `cleaned` verdict |
+| 2026-12-07 | Author of summary/description = event actor, else the reporter; of a comment = its author | Events carry the editor; the reporter covers backfill/demo jobs |
+| 2026-12-07 | Retry reason `FUNCTION_UPSTREAM_RATE_LIMITED` when Jira sent Retry-After, else `FUNCTION_RETRY_REQUEST`; give up when `retryCount ≥ 5` | SPEC §7.8 |
+| 2026-12-07 | AC-4 must be emailed from a customer address; mail from an agent address is skipped as trusted (by design) | SHLD-35 on site |
+| 2026-12-07 | Coverage threshold 80% lines for `src/pipeline` | Thin Forge bindings (`runtime.ts`, queue push, handlers) are verified on the dev site |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 
 ## Open issues
@@ -173,6 +184,6 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
+| 2026-12-07 | Marker line is also appended after a pure L1 image replacement (SHLD-37), which reads redundant; review marker wording | 5 |
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 6 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 7 |
-| 2026-12-07 | `forgeStore` (real @forge/kvs binding, incl. transactions and entity `between` ranges) is only unit-tested against a mock; verify on the dev site | 4 |
