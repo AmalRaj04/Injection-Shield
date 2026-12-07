@@ -123,3 +123,50 @@ export async function ensureGate(deps: PipelineDeps, issue: IssueRef): Promise<I
     emptyState({ issueId: issue.id, issueKey: issue.key, projectKey: issue.projectKey }, now);
   return applyGate(deps, state, issue.labels);
 }
+
+export interface SourcePatch {
+  issue: IssueRef;
+  sourceKey: string;
+  sourceType: SourceType;
+  sourceId: string;
+  action: Action;
+  trigger: ScanTextJob['trigger'];
+  patch: Partial<SourceState>;
+}
+
+/**
+ * Restore and confirm (SPEC §7.7): change an existing source's state without a new scan, record
+ * the action, then refresh the gate. Undefined when the source has no state.
+ */
+export async function applySourcePatch(
+  deps: PipelineDeps,
+  p: SourcePatch,
+): Promise<IssueState | undefined> {
+  const now = deps.clock();
+  const state = await loadState(deps.store, p.issue.id);
+  const prev = state?.sources[p.sourceKey];
+  if (!state || !prev) return undefined;
+  const source: SourceState = { ...prev, ...p.patch, action: p.action };
+  const next = withSource(state, p.sourceKey, source, now);
+  await saveState(deps.store, next);
+  await writeScanRecord(deps.store, {
+    issueId: p.issue.id,
+    issueKey: p.issue.key,
+    projectKey: p.issue.projectKey,
+    sourceType: p.sourceType,
+    sourceId: p.sourceId,
+    verdict: source.verdict,
+    action: p.action,
+    maxSeverity: source.maxSeverity ?? 'none',
+    tiers: source.tiers,
+    ruleIds: source.ruleIds,
+    findingCount: source.findingCount,
+    authorTrust: source.author?.trust ?? 'untrusted',
+    trigger: p.trigger,
+    engineVersion: ENGINE_VERSION,
+    rulesetVersion: RULESET_VERSION,
+    durationMs: 0,
+    createdAt: now,
+  });
+  return applyGate(deps, next, p.issue.labels);
+}

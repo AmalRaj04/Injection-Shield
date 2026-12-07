@@ -5,7 +5,7 @@ import { log } from '../lib/log';
 import { loadState } from '../storage/state';
 import { applyOutcome } from './applyOutcome';
 import type { PipelineDeps } from './deps';
-import type { ScanTextJob } from './jobs';
+import type { ConfirmJob, RestoreJob, ScanTextJob } from './jobs';
 
 // Errors and retries (SPEC §7.8, NFR-4, FR-GATE-5).
 
@@ -65,15 +65,20 @@ export async function markSourceError(
   });
 }
 
-/** Turn a failed job into a Forge retry, a silent drop, or an `error` outcome. */
+export type WorkerJob = ScanTextJob | RestoreJob | ConfirmJob;
+
+/**
+ * Turn a failed job into a Forge retry, a silent drop, or an `error` outcome. Failed restore and
+ * confirm jobs only log: the source's content and verdict are still valid.
+ */
 export async function handleFailure(
   deps: PipelineDeps,
-  job: ScanTextJob,
+  job: WorkerJob,
   err: unknown,
   retryCount: number,
 ): Promise<InvocationError | undefined> {
   const action = decideFailure(err, retryCount);
-  const sourceKey = `${job.sourceType}:${job.sourceId}`;
+  const sourceKey = job.kind === 'scan-text' ? `${job.sourceType}:${job.sourceId}` : job.sourceKey;
   if (action.kind === 'retry') {
     log.warn('scan.retry', {
       issueId: job.issueId,
@@ -98,7 +103,9 @@ export async function handleFailure(
     sourceKey,
     reason: action.reason,
     attempt: retryCount,
+    kind: job.kind,
   });
+  if (job.kind !== 'scan-text') return undefined;
   try {
     await markSourceError(deps, job, action.reason);
   } catch {

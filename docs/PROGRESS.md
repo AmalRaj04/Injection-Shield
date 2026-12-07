@@ -178,6 +178,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | Panel `revealedPreview` takes the first finding with a decoded payload (any H rule), not only "H7" | The engine attaches decoded text (H7 behaviour) to the H1/H3 finding itself; there is no separate H7 rule id |
 | 2026-12-07 | Panel source keys are checked by parsing (`<type>:<id>`, ≤ 100 chars) and must exist in the issue state; no regex | Same safety as the SPEC regex, nothing to backtrack |
 | 2026-12-07 | `getIssueView` also returns each source's findings digest and `canRestore` | The findings table shows without a second call; the UI never guesses restore eligibility |
+| 2026-12-07 | Mark reviewed keeps the verdict and the property; `shield-flagged` is removed once every cleaned/flagged source is reviewed | SPEC §7.6 step 4; automations on `shieldVerdict` still hold the ticket |
+| 2026-12-07 | Restore and confirm live in one file `pipeline/processReview.ts` and run on `scan-queue` with the issue concurrency key; state changes go through `applySourcePatch` (state, scan record, gate) | Same per-issue serialization as scans; no new queue or manifest change |
+| 2026-12-07 | A failed restore/confirm job is retried on transient errors and otherwise only logged; it never marks the source `error` | The content and its verdict are still valid; the agent can click again |
+| 2026-12-07 | A restore conflict sets `restoreConflict` and leaves verdict and content unchanged; the next rescan or successful restore clears it | SPEC §7.7 step 2 |
 
 ## Open issues
 
