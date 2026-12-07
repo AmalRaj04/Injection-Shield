@@ -175,6 +175,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
 | 2026-12-07 | Marker appended only when tier-H content was removed; L replacements show their own text | SHLD-37 showed a redundant marker under the image placeholder; FR-NEU-1 ties the marker to hidden text |
 | 2026-12-07 | JQL alias `shieldVerdict` validates in Automation (your check) | Phase 6 automation recipe can use the alias |
+| 2026-12-07 | Panel `revealedPreview` takes the first finding with a decoded payload (any H rule), not only "H7" | The engine attaches decoded text (H7 behaviour) to the H1/H3 finding itself; there is no separate H7 rule id |
+| 2026-12-07 | Panel source keys are checked by parsing (`<type>:<id>`, ≤ 100 chars) and must exist in the issue state; no regex | Same safety as the SPEC regex, nothing to backtrack |
+| 2026-12-07 | `getIssueView` also returns each source's findings digest and `canRestore` | The findings table shows without a second call; the UI never guesses restore eligibility |
 
 ## Open issues
 
