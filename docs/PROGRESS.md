@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 4 — REVIEW
+**Current phase:** Phase 5 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -11,8 +11,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | DONE |
-| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | REVIEW |
-| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | NOT STARTED |
+| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | DONE |
+| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | IN PROGRESS |
 | 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
 | 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
 | 8 | P1 extras (only if on schedule) | Dec 17–18 | §7.9, §7.10 | NOT STARTED |
@@ -173,6 +173,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | AC-4 must be emailed from a customer address; mail from an agent address is skipped as trusted (by design) | SHLD-35 on site |
 | 2026-12-07 | Coverage threshold 80% lines for `src/pipeline` | Thin Forge bindings (`runtime.ts`, queue push, handlers) are verified on the dev site |
 | 2026-12-06 | Spike removal deployed as major version 3.0.0 (scope removed) | Forge treats scope removal as a major upgrade; dev install needs `forge install --upgrade` |
+| 2026-12-07 | Marker appended only when tier-H content was removed; L replacements show their own text | SHLD-37 showed a redundant marker under the image placeholder; FR-NEU-1 ties the marker to hidden text |
+| 2026-12-07 | JQL alias `shieldVerdict` validates in Automation (your check) | Phase 6 automation recipe can use the alias |
 
 ## Open issues
 
@@ -181,9 +183,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
-| 2026-12-06 | Try `shieldVerdict` alias in automation JQL once properties are written | 4 |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
-| 2026-12-07 | Marker line is also appended after a pure L1 image replacement (SHLD-37), which reads redundant; review marker wording | 5 |
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 6 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 7 |

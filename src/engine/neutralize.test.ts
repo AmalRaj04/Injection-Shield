@@ -159,6 +159,8 @@ describe('neutralizeAdf: structural changes', () => {
       type: 'paragraph',
       content: [{ type: 'text', text: '[external image removed: collector.example.net]' }],
     });
+    expect(output.content).toHaveLength(2);
+    expect(JSON.stringify(output)).not.toContain(DEFAULT_MARKER);
     expectPostconditions(d, output);
   });
 
