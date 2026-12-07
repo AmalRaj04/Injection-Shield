@@ -20,6 +20,7 @@ export interface FakeIssue {
   description: unknown;
   labels: string[];
   reporter?: string;
+  created?: string;
   comments: Map<string, FakeComment>;
   properties: Map<string, unknown>;
 }
@@ -146,6 +147,7 @@ export class FakeJira {
           labels: issue.labels,
           ...(issue.reporter ? { reporter: { accountId: issue.reporter } } : {}),
           project: { id: issue.projectId, key: issue.projectKey },
+          ...(issue.created ? { created: issue.created } : {}),
         },
       });
       this.onRead?.(issue);

@@ -67,6 +67,21 @@ export async function updateLabels(
   );
 }
 
+/** Project key and creation time, for the panel status of an issue with no scan state. */
+export async function getIssueBasics(
+  request: JiraRequest,
+  issueId: string,
+): Promise<{ projectKey: string; created?: string }> {
+  const body = await jiraJson(
+    request,
+    route`/rest/api/3/issue/${issueId}?fields=project,created`,
+    GET,
+  );
+  const created = str(at(body, 'fields', 'created'));
+  const projectKey = str(at(body, 'fields', 'project', 'key')) ?? '';
+  return created ? { projectKey, created } : { projectKey };
+}
+
 export interface ProjectInfo {
   id: string;
   key: string;
