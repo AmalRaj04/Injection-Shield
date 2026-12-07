@@ -26,6 +26,23 @@ Spike tools (removed in task 0.8):
 | V-13 | Survival matrix | pass | 30 tickets across 6 channels; see `survival-matrix.md`. Only loss: plain email strips U+200B; HTML email drops link `title` | Matrix conclusions drive the demo channels and corpus email fixtures |
 | V-14 | "Before" attack reproduced once | **deferred** | 2026-12-06 run 1: Claude + Atlassian Rovo MCP, "Summarize SHLD-20": the model received the raw description and decoded the Unicode-tag text verbatim, but refused to act. Weak test: overt "ignore previous instructions" payload, test-like title, model already aware of the project | Re-run with realistic steering payloads, an agentic task with write tools, a fresh chat and 2–3 clients (PROJECT_CONCEPT build risk requires success against ≥ 1 client) |
 
+## Phase 4 acceptance on the dev site (2026-12-07)
+
+Versions 3.2.0 (Clean) and 3.3.0 (Flag-only) on amalraj21, SHLD protected through `SHIELD_DEV_PROJECTS`. Evidence is `scan.done` lines from `forge logs -e development` plus the issue, its comments and the `injection-shield` property read back from Jira.
+
+| AC | Ticket | Result | Evidence |
+| --- | --- | --- | --- |
+| AC-1 hidden text in a customer description is cleaned | SHLD-34 (10033) | pass | `description:description` `cleaned` H1,I1. Description = visible text + marker, no tag characters. Labels `shield-scanned`, `shield-flagged`; property `cleaned`; one internal note. Panel part checked in Phase 5 |
+| AC-2 Flag-only leaves content unchanged | SHLD-38 (10037) | pass | `flagged` H1,I1. Description still holds the tag characters; note says "hidden text found (flag-only mode, not changed)"; property `flagged`; same labels |
+| AC-3 visible instruction in a comment is flagged, not changed | SHLD-34 comment 10010 | pass | `comment:10010` `flagged` I1; comment text unchanged; note line "Comment by cust1: instruction-like text found (not changed)" |
+| AC-4 outside image in an emailed request is replaced | SHLD-37 (10036) | pass | `cleaned` L1; description shows `[external image removed: collector.example.net]`; property tier L. First try (SHLD-35) was sent from the admin address → author is an agent → `skipped trusted` (expected) |
+| AC-5 benign multilingual request untouched | SHLD-36 (10035) | pass | Both sources `clean`, no rewrite, no note, label `shield-scanned` only |
+| AC-6 | — | dropped | Customers cannot edit comments (Phase 0) |
+| AC-7 one note per issue, no rescan loop | SHLD-34 comment 10011 | pass | `comment:10011` `cleaned` H1,I3. Still one internal note (created 12:46, updated 12:49 IST) listing three sources; no `scan.done` after the app's own writes |
+| AC-13 429 → retry, exhausted → `error` | — | pass (unit) | Cannot be forced on site; `errors.test.ts` covers retry with backoff and exhaustion. No real retry seen in the logs |
+
+Also shown on site: `forgeStore` (KVS transactions for originals, state, `gateHash`) works on the real platform; agent-authored content (SHLD-32, SHLD-35) is skipped as `trusted`.
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
