@@ -161,10 +161,15 @@ const llm: Action = async (p) => {
       { role: 'system', content: LLM_SYSTEM },
       { role: 'user', content: `<data>${LLM_SAMPLE}</data>` },
     ],
-    max_completion_tokens: 100,
+    max_completion_tokens: 400,
   });
   const content = res.choices[0]?.message.content;
-  const text = typeof content === 'string' ? content : JSON.stringify(content ?? '');
+  const text =
+    typeof content === 'string'
+      ? content
+      : Array.isArray(content)
+        ? content.map((b) => str(at(b, 'text')) ?? '').join('')
+        : '';
   let parsed: unknown;
   try {
     parsed = JSON.parse(text.trim()) as unknown;
@@ -178,6 +183,9 @@ const llm: Action = async (p) => {
     usage: res.usage ?? null,
     finish: res.choices[0]?.finish_reason ?? null,
     parsedJson: parsed !== null,
+    parsedType: Array.isArray(parsed) ? 'array' : typeof parsed,
+    parsedKeys: isRecord(parsed) ? Object.keys(parsed) : [],
+    contentKind: Array.isArray(content) ? 'blocks' : typeof content,
     label: str(at(parsed, 'label')) ?? null,
     confidence: at(parsed, 'confidence') ?? null,
   };
@@ -190,12 +198,15 @@ const createProject: Action = async (p) => {
     key: 'SHDEMO',
     name: 'Shield Demo Spike',
     projectTypeKey: 'service_desk',
-    projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management',
+    projectTemplateKey: `com.atlassian.servicedesk:${need(p, 'template')}`,
     leadAccountId: lead,
   });
+  const msgs = at(r.json, 'errorMessages');
   return {
     status: r.status,
     errors: errorShape(r.json),
+    // Our own fixed request; Jira's message cannot contain ticket text.
+    messages: Array.isArray(msgs) ? msgs.map((m) => String(m).slice(0, 200)) : [],
     projectId: str(at(r.json, 'id')) ?? null,
   };
 };
