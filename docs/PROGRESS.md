@@ -52,7 +52,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 6.1 `static/` Vite workspace, shared component package, tokens, theming, ESLint `react/no-danger`, bundle budget check
 - [x] 6.2 Engine `toXray` + tests (all segment kinds, adversarial input)
-- [ ] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
+- [x] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
 - [ ] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
 - [ ] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
 - [ ] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
@@ -201,6 +201,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Custom UI styling uses inline `token()` styles and `@atlaskit/*` components; no `@atlaskit/css` | `cssMap` needs the Compiled build plugin; tokens alone meet U-2 |
 | 2026-12-09 | Admin and Get started stay UI Kit until Phase 7 | Phase 6 scope is the issue panel only |
 | 2026-12-09 | `toXray` returns `{ segments, truncated }`; `hidden-attr` only for attributes with a finding; unflagged invisible characters (emoji joiners) pass through without a chip | Keeps the AI view readable; flagged content is always shown |
+| 2026-12-09 | `SourceState.receivedAt` = first job's `enqueuedAt` (kept across rescans); timeline steps without a time are omitted | U-3 timeline "Received"; older records have no `receivedAt` |
+| 2026-12-09 | `SourceDetail` also returns `confirmed`; X-ray text for copy uses `⟦…⟧` tokens (`xrayText`) | Panel shows "Reviewed" without a second call; copy stays plain text |
 
 ## Open issues
 

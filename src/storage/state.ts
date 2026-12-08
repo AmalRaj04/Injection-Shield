@@ -36,6 +36,8 @@ export interface SourceState {
     skipped?: string;
   };
   findingsDigest?: Finding[];
+  /** When the first job for this source was queued (panel timeline, U-3). */
+  receivedAt?: string;
   lastScanAt: string;
 }
 

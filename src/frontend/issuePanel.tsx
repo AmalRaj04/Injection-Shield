@@ -25,12 +25,12 @@ import { invoke } from '@forge/bridge';
 import type { IssueView, PanelResult, SourceDetail, SourceView } from '../pipeline/panel';
 import {
   cardsFor,
-  displayText,
   findingRows,
   formatTime,
   headerFor,
   panelMode,
   verdictLozenge,
+  xrayText,
 } from '../../static/shared/src/view';
 
 // Issue context panel (SPEC §12.1). Untrusted text is rendered only as plain text in Text and
@@ -80,11 +80,11 @@ function Compare({ sourceKey }: { sourceKey: string }): React.JSX.Element {
     <Inline space="space.200" shouldWrap>
       <Stack space="space.050">
         <Text weight="bold">Original</Text>
-        <CodeBlock text={displayText(detail.originalDisplay)} language="text" shouldWrapLongLines />
+        <CodeBlock text={xrayText(detail.aiView)} language="text" shouldWrapLongLines />
       </Stack>
       <Stack space="space.050">
         <Text weight="bold">Current</Text>
-        <CodeBlock text={displayText(detail.cleanedDisplay)} language="text" shouldWrapLongLines />
+        <CodeBlock text={xrayText(detail.aiViewAfter)} language="text" shouldWrapLongLines />
       </Stack>
     </Inline>
   );

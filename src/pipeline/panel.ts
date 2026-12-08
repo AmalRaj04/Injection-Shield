@@ -2,13 +2,14 @@ import { route } from '@forge/api';
 import {
   scanAdf,
   scanText,
-  toDisplayText,
+  toXray,
   type AdfDoc,
-  type DisplaySegment,
   type Finding,
   type RuleId,
+  type ScanResult,
   type Severity,
   type Verdict,
+  type XraySegment,
 } from '../engine/index';
 import { GET, jiraJson, type JiraRequest } from '../jira/client';
 import { getIssueBasics } from '../jira/issues';
@@ -58,10 +59,23 @@ export interface IssueView {
   canEdit: boolean;
 }
 
+export type TimelineStep = 'received' | 'scanned' | 'threat' | 'neutralized' | 'flagged' | 'safe';
+
+/** UPGRADE U-3 contract for the X-ray view. Every string is plain text for text nodes. */
 export interface SourceDetail {
+  sourceKey: string;
+  label: string;
+  verdict: Verdict;
+  confirmed: boolean;
   findings: Finding[];
-  originalDisplay: DisplaySegment[];
-  cleanedDisplay: DisplaySegment[];
+  /** Before cleaning (the stored original, else the current content). */
+  peopleView: XraySegment[];
+  aiView: XraySegment[];
+  /** Current content. */
+  peopleViewAfter: XraySegment[];
+  aiViewAfter: XraySegment[];
+  timeline: { step: TimelineStep; at?: string }[];
+  truncated: boolean;
 }
 
 const PREVIEW_CHARS = 300;
@@ -130,17 +144,32 @@ export async function getIssueView(
   return { ok: true, data: view };
 }
 
-function displayOf(
-  content: unknown,
-  sourceType: TextSourceType,
-  settings: Settings,
-): DisplaySegment[] {
+function scanOf(content: unknown, sourceType: TextSourceType, settings: Settings): ScanResult {
   const ctx = { sourceType, settings: toEngineSettings(settings) } as const;
-  const result =
-    sourceType === 'summary'
-      ? scanText(typeof content === 'string' ? content : '', { ...ctx, format: 'text' })
-      : scanAdf(content as AdfDoc, { ...ctx, format: 'adf' });
-  return toDisplayText(result.units, result.findings);
+  return sourceType === 'summary'
+    ? scanText(typeof content === 'string' ? content : '', { ...ctx, format: 'text' })
+    : scanAdf(content as AdfDoc, { ...ctx, format: 'adf' });
+}
+
+/** Protection timeline (U-3) from the stored source state. Steps without a time are omitted. */
+export function timelineFor(s: SourceState): SourceDetail['timeline'] {
+  const steps: SourceDetail['timeline'] = [];
+  const add = (step: TimelineStep, at: string | undefined) => {
+    if (at) steps.push({ step, at });
+  };
+  add('received', s.receivedAt);
+  if (s.verdict === 'error') return steps;
+  add('scanned', s.lastScanAt);
+  if (s.verdict === 'clean') {
+    add('safe', s.lastScanAt);
+    return steps;
+  }
+  if (s.findingCount > 0) add('threat', s.lastScanAt);
+  if (s.verdict === 'cleaned') add('neutralized', s.lastScanAt);
+  if (s.verdict === 'flagged') add('flagged', s.lastScanAt);
+  if (s.confirmedAt) add('safe', s.confirmedAt);
+  else if (s.verdict === 'cleaned') add('safe', s.lastScanAt);
+  return steps;
 }
 
 function textJob(issueId: string, sourceType: TextSourceType, sourceId: string): ScanTextJob {
@@ -182,12 +211,28 @@ export async function getSourceDetail(
   if (!current) return fail('not-found', 'Source no longer exists');
   const original = state.origKey ? await loadOriginal(deps.store, state.origKey) : undefined;
   const stored = await loadFindings(deps.store, issueId, key);
+  const before = scanOf(original?.content ?? current.content, type, deps.settings);
+  const after = scanOf(current.content, type, deps.settings);
+  const views = [
+    toXray(before.units, before.findings, { mode: 'people' }),
+    toXray(before.units, before.findings, { mode: 'ai' }),
+    toXray(after.units, after.findings, { mode: 'people' }),
+    toXray(after.units, after.findings, { mode: 'ai' }),
+  ] as const;
   return {
     ok: true,
     data: {
+      sourceKey: key,
+      label: state.label,
+      verdict: state.verdict,
+      confirmed: state.confirmedBy !== undefined,
       findings: stored?.findings ?? state.findingsDigest ?? [],
-      originalDisplay: displayOf(original?.content ?? current.content, type, deps.settings),
-      cleanedDisplay: displayOf(current.content, type, deps.settings),
+      peopleView: views[0].segments,
+      aiView: views[1].segments,
+      peopleViewAfter: views[2].segments,
+      aiViewAfter: views[3].segments,
+      timeline: timelineFor(state),
+      truncated: before.truncated || after.truncated || views.some((v) => v.truncated),
     },
   };
 }

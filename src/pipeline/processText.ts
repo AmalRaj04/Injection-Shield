@@ -119,6 +119,7 @@ export async function processText(deps: PipelineDeps, job: ScanTextJob): Promise
     trust,
     ...(src.authorAccountId ? { authorAccountId: src.authorAccountId } : {}),
     trigger: job.trigger,
+    ...(job.enqueuedAt ? { receivedAt: job.enqueuedAt } : {}),
     durationMs: Date.now() - started,
   });
   return {

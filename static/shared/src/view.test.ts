@@ -3,13 +3,14 @@ import type { Finding } from '../../../src/engine/types';
 import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 import {
   cardsFor,
-  displayText,
+  chipLabel,
   findingRows,
   formatTime,
   headerFor,
   panelMode,
   severityAppearance,
   verdictLozenge,
+  xrayText,
 } from './view';
 
 const finding = (over: Partial<Finding> = {}): Finding => ({
@@ -129,13 +130,20 @@ describe('panel view (SPEC §12.1)', () => {
     ]);
   });
 
-  it('joins display segments into plain text and formats times', () => {
+  it('joins X-ray segments into plain text and formats times', () => {
     expect(
-      displayText([
-        { text: 'a<b>', kind: 'normal' },
-        { text: '⟦U+E0041⟧', kind: 'hidden' },
+      xrayText([
+        { kind: 'text', text: 'a<b>' },
+        { kind: 'hidden-chars', codePoints: ['U+E0041'], count: 1, findingId: 'f' },
+        { kind: 'decoded', text: 'A', findingId: 'f' },
+        { kind: 'break' },
+        { kind: 'hidden-attr', attr: 'link.title', text: 't', findingId: 'g' },
+        { kind: 'removed-media', host: 'x.example', findingId: 'h' },
+        { kind: 'flagged-text', text: 'ignore', findingId: 'i' },
       ]),
-    ).toBe('a<b>⟦U+E0041⟧');
+    ).toBe('a<b>⟦U+E0041⟧⟦decoded: A⟧\n⟦link.title: t⟧⟦image from x.example⟧ignore');
+    expect(chipLabel(['U+200B', 'U+200C'], 2)).toBe('U+200B U+200C');
+    expect(chipLabel(['U+E0049'], 143)).toBe('U+E0049 … ×143');
     expect(formatTime('2026-12-10T08:00:00.000Z')).toBe('2026-12-10 08:00 UTC');
     expect(formatTime(undefined)).toBe('unknown');
   });

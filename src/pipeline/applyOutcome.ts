@@ -46,6 +46,8 @@ export interface SourceOutcome {
   trust: AuthorTrust;
   authorAccountId?: string;
   trigger: ScanTextJob['trigger'];
+  /** When the job that produced this outcome was queued (first sight of the content). */
+  receivedAt?: string;
   durationMs: number;
   reason?: string;
 }
@@ -70,6 +72,8 @@ function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: strin
   else if (!r && prev?.origKey) s.origKey = prev.origKey;
   if (o.authorAccountId) s.author = { accountId: o.authorAccountId, trust: o.trust };
   if (o.reason) s.extra = { skipped: o.reason };
+  const receivedAt = prev?.receivedAt ?? o.receivedAt;
+  if (receivedAt) s.receivedAt = receivedAt;
   return s;
 }
 

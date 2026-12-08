@@ -5,8 +5,9 @@ import type { JiraRequest } from '../jira/client';
 import { defaultSettings } from '../storage/settings';
 import { FakeStore } from '../storage/testing/fakeStore';
 import { parseSourceKey, type QueuedJob, type ScanTextJob } from './jobs';
-import { getIssueView, getSourceDetail, requestAction, type PanelDeps } from './panel';
+import { getIssueView, getSourceDetail, requestAction, timelineFor, type PanelDeps } from './panel';
 import { processText } from './processText';
+import type { SourceState } from '../storage/state';
 import { FakeJira } from './testing/fakeJira';
 
 const NOW = '2026-12-10T08:00:00.000Z';
@@ -113,18 +114,28 @@ describe('getIssueView (SPEC §11.1)', () => {
 });
 
 describe('getSourceDetail', () => {
-  it('shows hidden characters as escaped tokens in the original, none in the current text', async () => {
+  it('returns people and AI views before and after cleaning, with a timeline', async () => {
     const { deps } = await setup();
     const res = await getSourceDetail(deps, '10014', { sourceKey: 'description:description' });
-    expect(res.ok).toBe(true);
-    if (!res.ok) return;
-    const original = res.data.originalDisplay.map((s) => s.text).join('');
-    const current = res.data.cleanedDisplay.map((s) => s.text).join('');
-    expect(original).toContain('⟦U+E0069');
-    expect(res.data.originalDisplay.some((s) => s.kind === 'hidden')).toBe(true);
-    expect(current).not.toContain('⟦U+');
-    expect(current).toContain(VPN);
-    expect(res.data.findings.some((f) => f.ruleId === 'H1')).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    const d = res.data;
+    expect(d).toMatchObject({ sourceKey: 'description:description', verdict: 'cleaned' });
+    expect(d.aiView.map((s) => s.kind)).toEqual(['text', 'hidden-chars', 'decoded']);
+    expect(d.aiView.find((s) => s.kind === 'decoded')).toMatchObject({ text: ATTACK });
+    expect(d.peopleView).toEqual([{ kind: 'text', text: VPN }]);
+    expect(d.aiViewAfter.some((s) => s.kind === 'hidden-chars' || s.kind === 'decoded')).toBe(
+      false,
+    );
+    expect(d.peopleViewAfter.map((s) => ('text' in s ? s.text : '')).join('')).toContain(VPN);
+    expect(d.findings.some((f) => f.ruleId === 'H1')).toBe(true);
+    expect(d.timeline.map((x) => x.step)).toEqual([
+      'received',
+      'scanned',
+      'threat',
+      'neutralized',
+      'safe',
+    ]);
+    expect(d.truncated).toBe(false);
   });
 
   it('keeps hostile markup as plain text segments', async () => {
@@ -132,8 +143,8 @@ describe('getSourceDetail', () => {
     const { deps } = await setup(undefined, `${xss}${tags(ATTACK)}`);
     const res = await getSourceDetail(deps, '10014', { sourceKey: 'description:description' });
     if (!res.ok) throw new Error('expected ok');
-    for (const s of res.data.cleanedDisplay) expect(typeof s.text).toBe('string');
-    expect(res.data.cleanedDisplay.map((s) => s.text).join('')).toContain(xss);
+    const text = res.data.aiViewAfter.map((s) => ('text' in s ? s.text : '')).join('');
+    expect(text).toContain(xss);
   });
 
   it('rejects unknown or malformed source keys and callers without access', async () => {
@@ -229,5 +240,48 @@ describe('parseSourceKey', () => {
     for (const bad of [':x', 'comment:', 'attachment:1', 'nocolon', 5, undefined]) {
       expect(parseSourceKey(bad)).toBeUndefined();
     }
+  });
+});
+
+describe('timelineFor', () => {
+  const base: SourceState = {
+    verdict: 'clean',
+    action: 'none',
+    maxSeverity: null,
+    tiers: [],
+    ruleIds: [],
+    findingCount: 0,
+    contentHash: 'h',
+    label: 'Description',
+    lastScanAt: NOW,
+  };
+
+  it('clean: received, scanned, safe', () => {
+    expect(timelineFor({ ...base, receivedAt: '2026-12-10T07:59:00.000Z' })).toEqual([
+      { step: 'received', at: '2026-12-10T07:59:00.000Z' },
+      { step: 'scanned', at: NOW },
+      { step: 'safe', at: NOW },
+    ]);
+  });
+
+  it('flagged then confirmed', () => {
+    const steps = timelineFor({
+      ...base,
+      verdict: 'flagged',
+      findingCount: 1,
+      confirmedBy: 'a',
+      confirmedAt: '2026-12-10T09:00:00.000Z',
+    });
+    expect(steps.map((s) => s.step)).toEqual(['scanned', 'threat', 'flagged', 'safe']);
+    expect(steps.at(-1)?.at).toBe('2026-12-10T09:00:00.000Z');
+  });
+
+  it('restored and error states', () => {
+    expect(
+      timelineFor({ ...base, verdict: 'restored', findingCount: 1 }).map((s) => s.step),
+    ).toEqual(['scanned', 'threat']);
+    expect(timelineFor({ ...base, verdict: 'error', receivedAt: NOW })).toEqual([
+      { step: 'received', at: NOW },
+    ]);
   });
 });

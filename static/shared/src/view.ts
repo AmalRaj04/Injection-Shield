@@ -1,4 +1,4 @@
-import type { DisplaySegment, Finding, RuleId, Severity, Verdict } from '../../../src/engine/types';
+import type { Finding, RuleId, Severity, Verdict, XraySegment } from '../../../src/engine/types';
 import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 
 // Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
@@ -108,9 +108,32 @@ export function findingRows(source: SourceView): FindingRow[] {
   }));
 }
 
-/** Plain text for a `CodeBlock`; hidden characters are already `⟦U+XXXX⟧` tokens. */
-export function displayText(segments: readonly DisplaySegment[]): string {
-  return segments.map((s) => s.text).join('');
+/** A chip label: `U+E0049` or `U+E0049 … ×143`. */
+export function chipLabel(codePoints: readonly string[], count: number): string {
+  if (count <= codePoints.length) return codePoints.join(' ');
+  return `${codePoints[0] ?? ''} … ×${count}`;
+}
+
+/** One plain-text line for copying or for a text-only view; hidden parts become `⟦…⟧` tokens. */
+export function xrayText(segments: readonly XraySegment[]): string {
+  return segments
+    .map((s) => {
+      switch (s.kind) {
+        case 'break':
+          return '\n';
+        case 'hidden-chars':
+          return `⟦${chipLabel(s.codePoints, s.count)}⟧`;
+        case 'decoded':
+          return `⟦decoded: ${s.text}⟧`;
+        case 'hidden-attr':
+          return `⟦${s.attr}: ${s.text}⟧`;
+        case 'removed-media':
+          return `⟦image from ${s.host}⟧`;
+        default:
+          return s.text;
+      }
+    })
+    .join('');
 }
 
 export function formatTime(iso: string | undefined): string {
