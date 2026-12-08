@@ -14,11 +14,10 @@
     "test:cov": "vitest run --coverage",
     "measure": "tsx scripts/measure.ts",
     "fixtures": "tsx scripts/build-corpus-files.ts",
-    "deploy:dev": "npm run build:ui && forge deploy -e development",
-    "deploy:prod": "npm run build:ui && forge deploy -e production",
+    "deploy:dev": "forge deploy -e development",
+    "deploy:prod": "forge deploy -e production",
     "format": "prettier --write .",
-    "corpus:write": "tsx scripts/write-corpus.ts",
-    "build:ui": "vite build --config static/spike-hello/vite.config.ts"
+    "corpus:write": "tsx scripts/write-corpus.ts"
   },
   "dependencies": {
     "@atlaskit/tokens": "^20.15.0",
@@ -26,7 +25,6 @@
     "@forge/bridge": "^7.4.0",
     "@forge/events": "^3.0.11",
     "@forge/kvs": "^2.1.3",
-    "@forge/llm": "^1.1.1",
     "@forge/react": "^12.6.0",
     "@forge/resolver": "^2.0.2",
     "pdfjs-dist": "^6.5.438",

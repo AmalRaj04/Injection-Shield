@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 5.5 — IN PROGRESS
+**Current phase:** Phase 5.5 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -14,7 +14,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 3 | Storage + Jira client | Dec 10 | SPEC §7.8, §8, §10 | DONE |
 | 4 | Event pipeline | Dec 10–11 | SPEC §7.1–§7.6, §9.1–§9.3 | DONE |
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
-| 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | IN PROGRESS |
+| 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | REVIEW |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | NOT STARTED |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | NOT STARTED |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
@@ -36,14 +36,15 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 5.5 — Upgrade verification
 
-- [ ] V-15 app field value API · V-16 queue column
-- [ ] V-17 bridge opens Rovo chat with agent
-- [ ] V-18 `rovo:skill` syntax · V-19 `app.rovo` metadata
-- [ ] V-20 Teamwork Graph persisted query · V-21 Jira + Confluence install
-- [ ] V-22 `@forge/llm` · V-23 Rovo detection · V-24 create JSM project
-- [ ] End-to-end MCP check: a minimal `rovo:mcp` tool called from Claude
-- [ ] Custom UI hello-world deployed in issue context with `view.theme.enable()` and tokens (light + dark)
-- [ ] Results and decisions in `docs/verification.md`
+- [x] V-15 app field value API (pass) · V-16 queue column (pass)
+- [ ] V-17 bridge opens Rovo chat with agent — blocked: Rovo not on site (open issue)
+- [x] V-18 `rovo:skill` syntax (lint/deploy pass; Rovo chat check blocked) · V-19 `app.rovo` metadata (pass)
+- [x] V-20 Teamwork Graph persisted query (pass) · V-21 Jira + Confluence install (pass)
+- [x] V-22 `@forge/llm` (pass) · V-23 Rovo detection (works, reports off) · V-24 create JSM project (pass; not used)
+- [x] End-to-end MCP check: a minimal `rovo:mcp` tool called from Claude (pass)
+- [x] Custom UI hello-world deployed in issue context with `view.theme.enable()` and tokens (light + dark)
+- [x] Results and decisions in `docs/verification.md`
+- [x] Spike removed (kept `shield-status-field` and `app.rovo`)
 
 **Exit:** every V-15…V-24 row has a decision; fallbacks chosen where needed.
 
@@ -189,6 +190,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | Upgrade v1.1 adopted after Phase 5 backend; Custom UI replaces UI Kit | Close gaps found against Codegeist 2025 winners without reducing depth |
 | 2026-12-08 | Docs renamed to match CLAUDE.md: `UPGRADE.md` → `UPGRADE-v1.1.md`; v1.1 progress merged into `docs/PROGRESS.md` keeping all Phase 0–5 decisions and open issues | Every session reads PROGRESS first; nothing from earlier phases is lost |
 | 2026-12-08 | Forge LLMs (`@forge/llm`, Atlassian-hosted) are not "external AI calls" under CLAUDE.md; U-9 may use them after V-22 | Your approval of the Phase 5.5 plan; no egress from the app runtime |
+| 2026-12-08 | Keep `jira:customField` `shield-status-field` and `app.rovo` after the spike | V-15/V-19 passed; removing a custom-field module can delete its values |
+| 2026-12-08 | U-9 model: `claude-haiku-5-5`, `max_completion_tokens` 400, join content blocks, tolerant JSON parse | V-22: haiku-4-5 did not return clean JSON; 100 tokens was too few |
+| 2026-12-08 | Demo kit uses an existing admin-chosen JSM project; no `manage:jira-configuration` | V-24 works but the scope is heavy for Marketplace review |
+| 2026-12-08 | Contamination trace: automatic path uses Jira links/JQL/CQL; TWG only from the panel as the user | V-20: TWG runs as the user only |
+| 2026-12-08 | TWG GraphQL operation names use the `injshield_<operation>` form; Cypher uses typed relationships | V-20 errors otherwise |
+| 2026-12-08 | Spike scopes (`llm`, TWG, Confluence, `manage:jira-configuration`) and `@forge/llm` removed; re-added in the phase that uses them (8, 10, 11) | Keep the install's scope list to what the shipped code uses |
+| 2026-12-08 | `build:ui` and the deploy hook removed with the spike; Phase 6.1 adds them back for the real `static/` workspace | No UI to build until Phase 6 |
 
 ## Open issues
 
@@ -201,3 +209,5 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 9 (final measurement) |
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 12 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
+| 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
+| 2026-12-08 | MCP action payload: account id not found at `context.principal.accountId` / `context.accountId` | 8 |
