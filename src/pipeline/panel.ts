@@ -1,0 +1,227 @@
+import { route } from '@forge/api';
+import {
+  scanAdf,
+  scanText,
+  toDisplayText,
+  type AdfDoc,
+  type DisplaySegment,
+  type Finding,
+  type RuleId,
+  type Severity,
+  type Verdict,
+} from '../engine/index';
+import { GET, jiraJson, type JiraRequest } from '../jira/client';
+import { getIssueBasics } from '../jira/issues';
+import { userHasPermission } from '../jira/permissions';
+import { loadFindings } from '../storage/findings';
+import { loadOriginal } from '../storage/originals';
+import { toEngineSettings, type Settings } from '../storage/settings';
+import { loadState, type SourceState } from '../storage/state';
+import type { PipelineDeps } from './deps';
+import { parseSourceKey, type ScanTextJob, type TextSourceType } from './jobs';
+import { loadSource } from './sources';
+
+// Issue panel resolver logic (SPEC §11.1). The handler passes the issue id from the extension
+// context only; every call re-checks the caller's access with asUser requests.
+
+export interface PanelDeps extends PipelineDeps {
+  /** `asUser().requestJira`: the caller's own permissions. */
+  userRequest: JiraRequest;
+  accountId: string | undefined;
+}
+
+export type PanelErrorCode = 'forbidden' | 'invalid-input' | 'not-found' | 'failed';
+export type PanelResult<T> =
+  { ok: true; data: T } | { ok: false; error: { code: PanelErrorCode; message: string } };
+
+export interface SourceView {
+  sourceKey: string;
+  label: string;
+  verdict: Verdict;
+  maxSeverity: Severity | null;
+  findingCount: number;
+  ruleIds: RuleId[];
+  findings: Finding[];
+  confirmed: boolean;
+  restoreConflict: boolean;
+  canRestore: boolean;
+  /** First 300 characters of the first decoded hidden payload. */
+  revealedPreview?: string;
+}
+
+export interface IssueView {
+  protected: boolean;
+  issueVerdict: Verdict | 'not-scanned';
+  lastScanAt?: string;
+  engineVersion?: string;
+  sources: SourceView[];
+  canEdit: boolean;
+}
+
+export interface SourceDetail {
+  findings: Finding[];
+  originalDisplay: DisplaySegment[];
+  cleanedDisplay: DisplaySegment[];
+}
+
+const PREVIEW_CHARS = 300;
+
+const fail = (code: PanelErrorCode, message: string): PanelResult<never> => ({
+  ok: false,
+  error: { code, message },
+});
+
+/** The caller can open the issue (FR-UI-ISSUE-6; customers get 403/404 here). */
+export async function canBrowse(userRequest: JiraRequest, issueId: string): Promise<boolean> {
+  try {
+    await jiraJson(userRequest, route`/rest/api/3/issue/${issueId}?fields=id`, GET);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function canEditIssue(userRequest: JiraRequest, issueId: string): Promise<boolean> {
+  try {
+    return await userHasPermission(userRequest, 'EDIT_ISSUES', { issueId });
+  } catch {
+    return false;
+  }
+}
+
+export function sourceView(sourceKey: string, s: SourceState): SourceView {
+  const findings = s.findingsDigest ?? [];
+  const revealed = findings.find((f) => f.revealed)?.revealed;
+  const view: SourceView = {
+    sourceKey,
+    label: s.label,
+    verdict: s.verdict,
+    maxSeverity: s.maxSeverity,
+    findingCount: s.findingCount,
+    ruleIds: s.ruleIds,
+    findings,
+    confirmed: s.confirmedBy !== undefined,
+    restoreConflict: s.restoreConflict === true,
+    canRestore: s.verdict === 'cleaned' && s.origKey !== undefined,
+  };
+  if (revealed) view.revealedPreview = revealed.slice(0, PREVIEW_CHARS);
+  return view;
+}
+
+export async function getIssueView(
+  deps: PanelDeps,
+  issueId: string,
+): Promise<PanelResult<IssueView>> {
+  if (!(await canBrowse(deps.userRequest, issueId))) return fail('forbidden', 'No access');
+  const state = await loadState(deps.store, issueId);
+  const projectKey = state?.projectKey ?? (await getIssueBasics(deps.request, issueId)).projectKey;
+  const sources = Object.entries(state?.sources ?? {});
+  const lastScanAt = sources
+    .map(([, s]) => s.lastScanAt)
+    .sort()
+    .at(-1);
+  const view: IssueView = {
+    protected: deps.settings.projects.includes(projectKey),
+    issueVerdict: state && state.issueVerdict !== 'pending' ? state.issueVerdict : 'not-scanned',
+    sources: sources.map(([key, s]) => sourceView(key, s)),
+    canEdit: await canEditIssue(deps.userRequest, issueId),
+  };
+  if (lastScanAt) view.lastScanAt = lastScanAt;
+  return { ok: true, data: view };
+}
+
+function displayOf(
+  content: unknown,
+  sourceType: TextSourceType,
+  settings: Settings,
+): DisplaySegment[] {
+  const ctx = { sourceType, settings: toEngineSettings(settings) } as const;
+  const result =
+    sourceType === 'summary'
+      ? scanText(typeof content === 'string' ? content : '', { ...ctx, format: 'text' })
+      : scanAdf(content as AdfDoc, { ...ctx, format: 'adf' });
+  return toDisplayText(result.units, result.findings);
+}
+
+function textJob(issueId: string, sourceType: TextSourceType, sourceId: string): ScanTextJob {
+  return {
+    v: 1,
+    kind: 'scan-text',
+    issueId,
+    trigger: 'manual',
+    enqueuedAt: '',
+    sourceType,
+    sourceId,
+  };
+}
+
+/** Look up a source the panel may act on: the key must name a source in this issue's state. */
+async function knownSource(
+  deps: PanelDeps,
+  issueId: string,
+  payload: unknown,
+): Promise<PanelResult<{ key: string; type: TextSourceType; id: string; state: SourceState }>> {
+  const raw = (payload as { sourceKey?: unknown } | null)?.sourceKey;
+  const parsed = parseSourceKey(raw);
+  if (!parsed || typeof raw !== 'string') return fail('invalid-input', 'Unknown source');
+  const state = (await loadState(deps.store, issueId))?.sources[raw];
+  if (!state) return fail('not-found', 'Unknown source');
+  return { ok: true, data: { key: raw, type: parsed.sourceType, id: parsed.sourceId, state } };
+}
+
+export async function getSourceDetail(
+  deps: PanelDeps,
+  issueId: string,
+  payload: unknown,
+): Promise<PanelResult<SourceDetail>> {
+  if (!(await canBrowse(deps.userRequest, issueId))) return fail('forbidden', 'No access');
+  const known = await knownSource(deps, issueId, payload);
+  if (!known.ok) return known;
+  const { key, type, id, state } = known.data;
+  const current = await loadSource(deps.request, textJob(issueId, type, id));
+  if (!current) return fail('not-found', 'Source no longer exists');
+  const original = state.origKey ? await loadOriginal(deps.store, state.origKey) : undefined;
+  const stored = await loadFindings(deps.store, issueId, key);
+  return {
+    ok: true,
+    data: {
+      findings: stored?.findings ?? state.findingsDigest ?? [],
+      originalDisplay: displayOf(original?.content ?? current.content, type, deps.settings),
+      cleanedDisplay: displayOf(current.content, type, deps.settings),
+    },
+  };
+}
+
+/** Queue a restore or confirm (SPEC §7.7) after checking EDIT_ISSUES for the caller. */
+export async function requestAction(
+  deps: PanelDeps,
+  issueId: string,
+  payload: unknown,
+  kind: 'restore' | 'confirm',
+): Promise<PanelResult<{ queued: true }>> {
+  if (!deps.accountId || !(await canBrowse(deps.userRequest, issueId))) {
+    return fail('forbidden', 'No access');
+  }
+  if (!(await canEditIssue(deps.userRequest, issueId))) {
+    return fail('forbidden', 'You need permission to edit this issue');
+  }
+  const known = await knownSource(deps, issueId, payload);
+  if (!known.ok) return known;
+  if (kind === 'restore' && !sourceView(known.data.key, known.data.state).canRestore) {
+    return fail('invalid-input', 'Nothing to restore');
+  }
+  await deps.sink.push('scan', [
+    {
+      job: {
+        v: 1,
+        kind,
+        issueId,
+        trigger: 'manual',
+        enqueuedAt: deps.clock(),
+        sourceKey: known.data.key,
+        actorAccountId: deps.accountId,
+      },
+    },
+  ]);
+  return { ok: true, data: { queued: true } };
+}

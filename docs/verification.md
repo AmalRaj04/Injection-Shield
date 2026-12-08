@@ -43,6 +43,21 @@ Versions 3.2.0 (Clean) and 3.3.0 (Flag-only) on amalraj21, SHLD protected throug
 
 Also shown on site: `forgeStore` (KVS transactions for originals, state, `gateHash`) works on the real platform; agent-authored content (SHLD-32, SHLD-35) is skipped as `trusted`.
 
+## Phase 5 acceptance on the dev site (2026-12-08)
+
+Version 3.5.0 (Clean mode). Evidence: `review.done` / `scan.done` lines from `forge logs -e development`, the issue, comments and property read back from Jira, and your check of the panel.
+
+| Check | Ticket | Result | Evidence |
+| --- | --- | --- | --- |
+| FR-UI-ISSUE-1/2/3 panel: lozenge, decoded preview, findings, Original vs Current with `⟦U+…⟧` tokens | SHLD-39 (10038) | pass | You saw Cleaned, the warning box, the Description card, decoded text, findings table and the toggle |
+| Panel states Clean / Flagged without Restore | SHLD-36, SHLD-38 | pass | Your check |
+| Mark reviewed | SHLD-39 | pass | `review.done kind=confirm status=confirmed`; card shows Reviewed; `shield-flagged` removed |
+| AC-9 restore | SHLD-39 | pass | `review.done kind=restore status=restored`. Description holds the tag characters again, no marker; property `verdict: restored`; labels `shield-scanned` only; note line "original restored by an agent (accepted risk)" |
+| AC-9 no re-clean | SHLD-39 comment 10015 | pass | Only `comment:10015` scanned (`clean`); description not rescanned or changed |
+| FR-UI-ISSUE-6 customers see no panel | portal | pass | Your check as cust1 |
+| §7.7 restore conflict | SHLD-40 (10039) | pass | Agent edit → `skipped trusted`; then `review.done kind=restore status=conflict`; description keeps "added word"; panel showed the conflict message |
+| AC-10 restore/confirm without edit permission rejected | — | pass (unit) | `panel.test.ts`: mypermissions EDIT_ISSUES false → `forbidden`, no job queued; no browse → `forbidden` |
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.

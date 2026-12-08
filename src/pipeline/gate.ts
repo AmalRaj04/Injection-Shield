@@ -49,8 +49,12 @@ export function noteLineFor(source: SourceState): string | undefined {
     if (source.tiers.includes('I')) parts.push(noteSummary.instructionFound());
     return parts.length > 0 ? parts.join('; ') : noteSummary.instructionFound();
   }
+  if (source.verdict === 'restored') return noteSummary.restored();
   return undefined;
 }
+
+/** Needs a human: cleaned or flagged and not yet marked reviewed (D2: verdict stays, label goes). */
+const needsReview = (s: SourceState): boolean => FLAGGING.has(s.verdict) && !s.confirmedBy;
 
 export interface Gate {
   property: Omit<ShieldProperty, 'scannedAt'>;
@@ -76,7 +80,7 @@ export function desiredGate(state: IssueState): Gate {
       engineVersion: ENGINE_VERSION,
       sources: sources.length,
     },
-    flagged: sources.some((s) => FLAGGING.has(s.verdict)),
+    flagged: sources.some(needsReview),
     error: sources.some((s) => s.verdict === 'error'),
     lines,
   };

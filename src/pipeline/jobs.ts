@@ -28,7 +28,35 @@ export interface ScanAttachmentJob extends BaseJob {
   actorAccountId?: string;
 }
 
-export type Job = ScanTextJob | ScanAttachmentJob;
+/** Put the stored original back (SPEC §7.7); the actor was permission-checked by the resolver. */
+export interface RestoreJob extends BaseJob {
+  kind: 'restore';
+  sourceKey: string;
+  actorAccountId: string;
+}
+
+/** Mark a source reviewed (SPEC §7.7). */
+export interface ConfirmJob extends BaseJob {
+  kind: 'confirm';
+  sourceKey: string;
+  actorAccountId: string;
+}
+
+export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob;
+
+const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
+
+/** `description:description` → its parts; undefined for anything that is not a text source key. */
+export function parseSourceKey(
+  key: unknown,
+): { sourceType: TextSourceType; sourceId: string } | undefined {
+  if (typeof key !== 'string' || key.length > 100) return undefined;
+  const sep = key.indexOf(':');
+  const sourceType = key.slice(0, sep);
+  const sourceId = key.slice(sep + 1);
+  if (sep < 1 || !TEXT_SOURCES.has(sourceType) || sourceId.length === 0) return undefined;
+  return { sourceType: sourceType as TextSourceType, sourceId };
+}
 
 export type QueueName = 'scan' | 'attachment';
 

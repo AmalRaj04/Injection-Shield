@@ -271,7 +271,9 @@ export function neutralizeAdf(
   for (const op of dropOverlaps(planned.map((p) => p.op)).sort(order)) apply(out, op);
   dropEmptyText(out);
   const changes = planned.map((p) => p.change);
-  if (changes.length > 0) {
+  // L replacements carry their own visible text; the marker only stands in for removed H content.
+  const hidden = new Set(result.findings.filter((f) => f.tier === 'H').map((f) => f.id));
+  if (changes.some((c) => hidden.has(c.findingId))) {
     out.content.push({
       type: 'paragraph',
       content: [{ type: 'text', text: opts.markerText, marks: [{ type: 'em' }] }],
