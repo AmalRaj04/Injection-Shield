@@ -16,5 +16,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "vitest.config.ts", "eslint.config.js"]
+  "include": ["src", "static", "scripts", "vitest.config.ts", "eslint.config.js"]
 }

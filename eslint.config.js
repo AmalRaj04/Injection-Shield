@@ -9,7 +9,7 @@ const bannedEverywhere = {
 };
 
 export default tseslint.config(
-  { ignores: ['node_modules/', 'coverage/', 'dist/', '.forge/', 'spike-out/'] },
+  { ignores: ['node_modules/', 'coverage/', '**/dist/', '.forge/', 'spike-out/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { rules: bannedEverywhere },
