@@ -1,108 +1,112 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 5 — REVIEW
+**Current phase:** Phase 5.5 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
+**Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
-| Phase | Name | Target dates | SPEC sections to read | Status |
+| Phase | Name | Target dates | Read before starting | Status |
 | --- | --- | --- | --- | --- |
-| 0 | Scaffold + platform verification | Dec 5–6 | §2, §3, §16, §17 tasks 1–2 | DONE (V-14 → Phase 6) |
-| 1 | Detection engine | Dec 7–9 | §4, §5, §14.1 | DONE |
-| 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
-| 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | DONE |
-| 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | DONE |
-| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | REVIEW |
-| 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
-| 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
-| 8 | P1 extras (only if on schedule) | Dec 17–18 | §7.9, §7.10 | NOT STARTED |
-| 9 | Release: prod deploy, Marketplace, README | Dec 18–19 | §15, §18 | NOT STARTED |
-| 10 | Video + submission (done by me) | Dec 20–21 | PRD §12 | NOT STARTED |
+| 0 | Scaffold + platform verification | Dec 5–6 | SPEC §2, §3, §16 | DONE |
+| 1 | Detection engine | Dec 7–9 | SPEC §4, §5, §14.1 | DONE |
+| 2 | Corpus + measurement | Dec 9 | SPEC §14.2, §14.3 | DONE |
+| 3 | Storage + Jira client | Dec 10 | SPEC §7.8, §8, §10 | DONE |
+| 4 | Event pipeline | Dec 10–11 | SPEC §7.1–§7.6, §9.1–§9.3 | DONE |
+| 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
+| 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | IN PROGRESS |
+| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | NOT STARTED |
+| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | NOT STARTED |
+| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
+| 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
+| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
+| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
+| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
+| 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
 ---
 
-## Phase 0 — Scaffold + platform verification
+## Phase 5 — Panel backend + restore (DONE, merged in PR #6)
 
-- [x] 0.1 Forge app created (UI Kit, Jira) and registered — *I run `forge register`*
-- [x] 0.2 Repo layout per SPEC §2.1, tooling (tsconfig, ESLint with engine import ban, Prettier, Vitest), npm scripts
-- [x] 0.3 CI workflow per SPEC §14.5, green on a placeholder test
-- [x] 0.4 Manifest per SPEC §3 passes `forge lint` (with stub handlers)
-- [x] 0.5 Spike handlers that log event payloads (no logic) deployed to dev
-- [ ] 0.6 V-1…V-14 checked; results in `docs/verification.md` — V-1…V-13 done; V-14 deferred to Phase 6
-- [x] 0.7 Survival matrix in `docs/survival-matrix.md`
-- [x] 0.8 Spike code removed or isolated; decisions recorded below
-
-**Exit:** every V-row has pass/fail + decision; SPEC deviations listed under Decisions.
-
-## Phase 1 — Detection engine
-
-- [x] 1.1 ADF types, walker, corpus + offset map, normalization, Unicode sets and context predicates
-- [x] 1.2 Rules H1–H5, H7 reveal, H8
-- [x] 1.3 Rules H6, L1–L3 (`scanFile` wiring lands with the scan API in 1.4)
-- [x] 1.4 Rules I1–I4, severity escalation, verdictHint
-- [x] 1.5 Neutralize (ADF + text), display, stableStringify
-- [x] 1.6 All §14.1 cases, property tests, regex safety tests; coverage ≥ 90%
-
-**Exit:** `npm run test:cov` green; neutralize postconditions pass.
-
-## Phase 2 — Corpus + measurement
-
-- [x] 2.1 Fixture format + ≥ 40 attack, ≥ 200 benign, ≥ 30 tricky fixtures
-- [x] 2.2 `build-corpus-files.ts` (PDF/DOCX/HTML fixtures)
-- [x] 2.3 `measure.ts` → `corpus/REPORT.md`
-- [x] 2.4 First report reviewed; rule fixes recorded
-
-**Exit:** report generated; targets status known.
-
-## Phase 3 — Storage + Jira client
-
-- [x] 3.1 Settings (defaults, validation), keys
-- [x] 3.2 State, findings, originals (chunking + hash), records, audit, trust cache
-- [x] 3.3 Jira wrappers (issues, comments, attachments, users, properties, permissions, search) + retry classification
-- [x] 3.4 Unit tests with KVS and requestJira mocks
-
-## Phase 4 — Event pipeline
-
-- [x] 4.1 Queues, job types, intake handler
-- [x] 4.2 Trust resolution
-- [x] 4.3 processText (scan, neutralize, store original, hash re-check, write)
-- [x] 4.4 applyOutcome (state, property, labels, internal note, record)
-- [x] 4.5 Errors + retries
-- [x] 4.6 Verified on dev site: AC-1…AC-5, AC-7 on site; AC-13 by unit tests (AC-6 dropped)
-
-## Phase 5 — Issue panel + restore
-
-- [x] 5.1 panelStatus (lozenge)
-- [x] 5.2 panelResolver with server-side auth
-- [x] 5.3 issuePanel UI, all states
-- [x] 5.4 Restore + confirm jobs
+- [x] 5.1 `panelStatus` (native lozenge)
+- [x] 5.2 `panelResolver` (`getIssueView`, `getSourceDetail`, `restoreSource`, `confirmSource`) with server-side auth
+- [x] 5.3 Restore + confirm jobs on the per-issue queue
+- [x] 5.4 UI Kit panel (fuller than minimal: findings, original vs current, review, restore); replaced by Custom UI in Phase 6
 - [x] 5.5 Verified: AC-9 on site, AC-10 by unit tests
 
-## Phase 6 — Admin, Get started, Demo kit
+## Phase 5.5 — Upgrade verification
 
-- [ ] 6.1 adminResolver with ADMINISTER check
-- [ ] 6.2 Overview, Detections, Settings, Audit tabs
-- [ ] 6.3 Get started page
-- [ ] 6.4 Demo kit
-- [ ] 6.5 Verified: AC-11, AC-12
+- [ ] V-15 app field value API · V-16 queue column
+- [ ] V-17 bridge opens Rovo chat with agent
+- [ ] V-18 `rovo:skill` syntax · V-19 `app.rovo` metadata
+- [ ] V-20 Teamwork Graph persisted query · V-21 Jira + Confluence install
+- [ ] V-22 `@forge/llm` · V-23 Rovo detection · V-24 create JSM project
+- [ ] End-to-end MCP check: a minimal `rovo:mcp` tool called from Claude
+- [ ] Custom UI hello-world deployed in issue context with `view.theme.enable()` and tokens (light + dark)
+- [ ] Results and decisions in `docs/verification.md`
 
-## Phase 7 — Attachments + final measurement
+**Exit:** every V-15…V-24 row has a decision; fallbacks chosen where needed.
 
-- [ ] 7.1 Extractors: text, PDF, DOCX, HTML
-- [ ] 7.2 processAttachment
-- [ ] 7.3 Verified: AC-8
-- [ ] 7.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
+## Phase 6 — Custom UI foundation + X-ray issue panel + queue field
 
-## Phase 8 — P1 extras
+- [ ] 6.1 `static/` Vite workspace, shared component package, tokens, theming, ESLint `react/no-danger`, bundle budget check
+- [ ] 6.2 Engine `toXray` + tests (all segment kinds, adversarial input)
+- [ ] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
+- [ ] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
+- [ ] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
+- [ ] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
+- [ ] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
 
-- [ ] 8.1 Backfill · 8.2 CSV export · 8.3 Retention + cleanup · 8.4 Custom fields · 8.5 Agent scanning · 8.6 EML
+## Phase 7 — Admin dashboard + Get started + Demo kit v1.1
 
-## Phase 9 — Release
+- [ ] 7.1 Admin Custom UI: Overview (stats, trend, techniques, targeted projects, feed, protection status)
+- [ ] 7.2 Detections, Settings (grouped cards), Audit, How detection works
+- [ ] 7.3 `getCapabilities` + Get started progress tracker (projects, demo, gate + queue, MCP steps)
+- [ ] 7.4 Demo kit v1.1 (tickets A–E, issue link for E)
+- [ ] 7.5 Remove remaining UI Kit frontends
+- [ ] 7.6 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
-- [ ] 9.1 Production deploy, install link tested on a fresh site (AC-15)
-- [ ] 9.2 README, automation recipe, limitations, privacy
-- [ ] 9.3 Marketplace listing submitted
-- [ ] 9.4 Security checklist SPEC §15 complete
+## Phase 8 — Rovo + MCP
+
+- [ ] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
+- [ ] 8.2 `rovo:skill` + SKILL.md (or fallback)
+- [ ] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
+- [ ] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
+- [ ] 8.5 Panel "Ask Shield Analyst" (or fallback)
+- [ ] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
+- [ ] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
+
+## Phase 9 — Attachments + final measurement + Marketplace
+
+- [ ] 9.1 Extractors: text, PDF, DOCX, HTML
+- [ ] 9.2 `processAttachment`; X-ray support for attachment findings
+- [ ] 9.3 Verified: AC-8
+- [ ] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
+- [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
+
+## Phase 10 — Contamination trace
+
+- [ ] 10.1 Engine fingerprints + tests
+- [ ] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL, CQL (if V-21)
+- [ ] 10.3 Verification + `contamination-link` entity
+- [ ] 10.4 Clean copy (propagation trust) / flag-only paths
+- [ ] 10.5 Panel spread map + threat card count
+- [ ] 10.6 Verified: AC-U8-1…3
+
+## Phase 11 — Engineering signals, hardening, P1, AI second opinion
+
+- [ ] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
+- [ ] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
+- [ ] 11.3 Security checklist SPEC §15 complete
+- [ ] 11.4 P1: backfill, CSV export, retention + cleanup, custom fields, agent scanning, EML (in this order; stop when time runs out)
+- [ ] 11.5 U-9 AI second opinion (if V-22 passed) + measurement with/without
+
+## Phase 12 — Release
+
+- [ ] 12.1 Production deploy; install link tested on a fresh site (AC-15)
+- [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script
+- [ ] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy
+- [ ] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP, Teamwork Graph
 
 ---
 
@@ -182,15 +186,18 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-07 | Restore and confirm live in one file `pipeline/processReview.ts` and run on `scan-queue` with the issue concurrency key; state changes go through `applySourcePatch` (state, scan record, gate) | Same per-issue serialization as scans; no new queue or manifest change |
 | 2026-12-07 | A failed restore/confirm job is retried on transient errors and otherwise only logged; it never marks the source `error` | The content and its verdict are still valid; the agent can click again |
 | 2026-12-07 | A restore conflict sets `restoreConflict` and leaves verdict and content unchanged; the next rescan or successful restore clears it | SPEC §7.7 step 2 |
+| 2026-12-07 | Upgrade v1.1 adopted after Phase 5 backend; Custom UI replaces UI Kit | Close gaps found against Codegeist 2025 winners without reducing depth |
+| 2026-12-08 | Docs renamed to match CLAUDE.md: `UPGRADE.md` → `UPGRADE-v1.1.md`; v1.1 progress merged into `docs/PROGRESS.md` keeping all Phase 0–5 decisions and open issues | Every session reads PROGRESS first; nothing from earlier phases is lost |
+| 2026-12-08 | Forge LLMs (`@forge/llm`, Atlassian-hosted) are not "external AI calls" under CLAUDE.md; U-9 may use them after V-22 | Your approval of the Phase 5.5 plan; no egress from the app runtime |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 7 |
-| 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 1 / 2 |
-| 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 6 |
-| 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 6 / 10 |
-| 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 2 |
-| 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 6 (README limitations) |
-| 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 7 |
+| 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 9 |
+| 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 9 (final measurement) |
+| 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 7 (demo kit) / 12 (README) |
+| 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 12 / 13 |
+| 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 9 (final measurement) |
+| 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 12 (README limitations) |
+| 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
