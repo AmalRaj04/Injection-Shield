@@ -30,7 +30,7 @@ export async function ping(payload: unknown): Promise<Record<string, unknown>> {
   };
 }
 
-const QUERY = `query ShieldSpike($queryKey: String!, $queryParams: CypherRequestParams) {
+const QUERY = `query injshield_spikeLinks($queryKey: String!, $queryParams: CypherRequestParams) {
   customQuery(queryKey: $queryKey, queryParams: $queryParams, first: 25) {
     edges { node { columns { key value { __typename } } } }
   }
