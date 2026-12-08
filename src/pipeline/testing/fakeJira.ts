@@ -43,6 +43,10 @@ export class FakeJira {
   readonly calls: { method: string; path: string; body?: unknown }[] = [];
   private failures: Failure[] = [];
   private nextComment = 20000;
+  /** Our Shield status field's id; unset means the field module is not installed. */
+  shieldFieldId: string | undefined = 'customfield_10058';
+  /** issueId → Shield status value written through the app field API. */
+  readonly fieldValues = new Map<string, unknown>();
   /** Runs after each successful GET of an issue or comment (to simulate concurrent edits). */
   onRead: ((issue: FakeIssue) => void) | undefined;
 
@@ -94,6 +98,29 @@ export class FakeJira {
   private route(method: string, url: URL, body: unknown): APIResponse {
     const parts = url.pathname.split('/').filter(Boolean).slice(3);
     const q = url.searchParams;
+    if (parts[0] === 'field' && method === 'GET') {
+      return json([
+        { id: 'summary', schema: { system: 'summary' } },
+        ...(this.shieldFieldId
+          ? [
+              {
+                id: this.shieldFieldId,
+                schema: {
+                  custom: 'ari:cloud:ecosystem::extension/app/env/static/shield-status-field',
+                },
+              },
+            ]
+          : []),
+      ]);
+    }
+    if (parts[0] === 'app' && parts[1] === 'field' && method === 'PUT') {
+      if (parts[2] !== this.shieldFieldId) return empty(404);
+      const updates =
+        (body as { updates?: { issueIds: number[]; value: unknown }[] }).updates ?? [];
+      for (const u of updates)
+        for (const id of u.issueIds) this.fieldValues.set(String(id), u.value);
+      return empty(204);
+    }
     if (parts[0] === 'user' && parts[1] === 'permission') {
       const user = this.users.get(q.get('accountId') ?? '');
       return json(

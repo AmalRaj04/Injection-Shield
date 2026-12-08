@@ -269,3 +269,50 @@ describe('gate helpers', () => {
     expect(labelChanges(gate, ['shield-scanned'])).toEqual({ add: [], remove: [] });
   });
 });
+
+describe('Shield status field (U-4, SPEC §7.6 step 4b)', () => {
+  it('writes the issue verdict after each outcome and caches the field id', async () => {
+    const { jira, store, deps } = setup();
+    await applyOutcome(deps, outcome('cleaned', hidden()));
+    expect(jira.fieldValues.get('10014')).toBe('Cleaned');
+    expect(await store.get('field:shield-status')).toBe('customfield_10058');
+    expect((await loadState(store, '10014'))?.shieldStatus).toBe('Cleaned');
+
+    const before = jira.calls.length;
+    await applyOutcome(deps, outcome('cleaned', hidden()));
+    const fieldCalls = jira.calls.slice(before).filter((c) => c.path.includes('/field'));
+    expect(fieldCalls).toEqual([]);
+
+    await applyOutcome(deps, outcome('restored', hidden()));
+    expect(jira.fieldValues.get('10014')).toBe('Restored');
+  });
+
+  it('records receivedAt once and keeps it across rescans', async () => {
+    const { store, deps } = setup();
+    await applyOutcome(deps, outcome('clean', clean(), { receivedAt: '2026-12-10T07:59:00.000Z' }));
+    await applyOutcome(deps, outcome('clean', clean(), { receivedAt: '2026-12-10T09:00:00.000Z' }));
+    const s = (await loadState(store, '10014'))?.sources['description:description'];
+    expect(s?.receivedAt).toBe('2026-12-10T07:59:00.000Z');
+  });
+
+  it('a failed field write never blocks the gate and is retried on the next outcome', async () => {
+    const { jira, store, deps } = setup();
+    jira.fail('PUT', '/rest/api/3/app/field', 500);
+    const state = await applyOutcome(deps, outcome('flagged', visible()));
+    expect(state.gateHash).toBeDefined();
+    expect(jira.issues.get('10014')?.labels).toContain('shield-flagged');
+    expect(jira.fieldValues.has('10014')).toBe(false);
+    expect((await loadState(store, '10014'))?.shieldStatus).toBeUndefined();
+
+    await applyOutcome(deps, outcome('flagged', visible()));
+    expect(jira.fieldValues.get('10014')).toBe('Flagged');
+  });
+
+  it('skips the write when the field module is missing', async () => {
+    const { jira, store, deps } = setup();
+    jira.shieldFieldId = undefined;
+    await applyOutcome(deps, outcome('clean', clean()));
+    expect(await store.get('field:shield-status')).toBeUndefined();
+    expect((await loadState(store, '10014'))?.shieldStatus).toBeUndefined();
+  });
+});

@@ -54,7 +54,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 6.2 Engine `toXray` + tests (all segment kinds, adversarial input)
 - [x] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
 - [x] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
-- [ ] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
+- [x] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
 - [ ] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
 - [ ] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
 
@@ -205,6 +205,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | `SourceDetail` also returns `confirmed`; X-ray text for copy uses `⟦…⟧` tokens (`xrayText`) | Panel shows "Reviewed" without a second call; copy stays plain text |
 | 2026-12-09 | "Ask Shield Analyst" ships as "Copy question for AI" (clipboard, with an on-screen fallback) | V-17 blocked: Rovo not on the dev site |
 | 2026-12-09 | Findings use a token-styled `<table>`, not `@atlaskit/dynamic-table`; skeletons are token-styled blocks | Issue panel bundle is 294.5 KB gzipped against the 300 KB budget |
+| 2026-12-09 | Shield status field: written from `applyGate` when `IssueState.shieldStatus` differs from the verdict's value; best effort (logged `field.write`), retried on the next outcome; field id cached in KVS `field:shield-status` | U-4; a field failure must never block the gate. Existing tickets get the value on their next scan |
 
 ## Open issues
 

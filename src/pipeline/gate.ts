@@ -2,9 +2,16 @@ import { ENGINE_VERSION, stableStringify, type Tier, type Verdict } from '../eng
 import { buildInternalNote, noteSummary, type NoteLine } from '../jira/adfTemplates';
 import { JiraError } from '../jira/client';
 import { createInternalNote, updateComment } from '../jira/comments';
+import {
+  findShieldField,
+  setShieldStatus,
+  shieldStatusFor,
+  type ShieldStatus,
+} from '../jira/fields';
 import { updateLabels } from '../jira/issues';
 import { putShieldProperty, type ShieldProperty } from '../jira/properties';
 import { sha256 } from '../lib/hash';
+import { log } from '../lib/log';
 import { keys } from '../storage/keys';
 import { saveState, type IssueState, type SourceState } from '../storage/state';
 import type { PipelineDeps } from './deps';
@@ -118,8 +125,36 @@ async function upsertNote(deps: PipelineDeps, issueId: string, lines: NoteLine[]
 }
 
 /**
- * Write property, labels and note when they differ from what was last written. Idempotent:
- * re-delivered events and retries never add a second note.
+ * SPEC §7.6 step 4b (U-4): mirror the issue verdict into the Shield status field. Best effort:
+ * a failure is logged and never blocks the gate or fails the job. Returns the value written.
+ */
+async function writeShieldStatus(
+  deps: PipelineDeps,
+  issueId: string,
+  value: ShieldStatus,
+): Promise<ShieldStatus | undefined> {
+  try {
+    const fieldId = await findShieldField(deps.request, deps.store);
+    if (!fieldId) {
+      log.warn('field.write', { issueId, status: 'no-field' });
+      return undefined;
+    }
+    await setShieldStatus(deps.request, fieldId, issueId, value);
+    log.info('field.write', { issueId, status: 'ok' });
+    return value;
+  } catch (err) {
+    log.warn('field.write', {
+      issueId,
+      status: err instanceof JiraError ? String(err.status) : 'failed',
+    });
+    return undefined;
+  }
+}
+
+/**
+ * Write property, labels and note when they differ from what was last written, and the Shield
+ * status field when its last written value differs. Idempotent: re-delivered events and retries
+ * never add a second note; a failed field write is retried on the next outcome.
  */
 export async function applyGate(
   deps: PipelineDeps,
@@ -129,17 +164,27 @@ export async function applyGate(
   const gate = desiredGate(state);
   const gateHash = sha256(stableStringify(gate));
   const { add, remove } = labelChanges(gate, currentLabels);
-  if (state.gateHash === gateHash && add.length === 0 && remove.length === 0) return state;
+  const status = shieldStatusFor(state.issueVerdict === 'pending' ? 'clean' : state.issueVerdict);
+  const gateCurrent = state.gateHash === gateHash && add.length === 0 && remove.length === 0;
+  const fieldCurrent = status === undefined || state.shieldStatus === status;
+  if (gateCurrent && fieldCurrent) return state;
 
-  await putShieldProperty(deps.request, state.issueId, {
-    ...gate.property,
-    scannedAt: deps.clock(),
-  });
-  await updateLabels(deps.request, state.issueId, add, remove);
-  if (gate.lines.length > 0 && state.gateHash !== gateHash) {
-    await upsertNote(deps, state.issueId, gate.lines);
+  let next: IssueState = state;
+  if (!gateCurrent) {
+    await putShieldProperty(deps.request, state.issueId, {
+      ...gate.property,
+      scannedAt: deps.clock(),
+    });
+    await updateLabels(deps.request, state.issueId, add, remove);
+    if (gate.lines.length > 0 && state.gateHash !== gateHash) {
+      await upsertNote(deps, state.issueId, gate.lines);
+    }
+    next = { ...next, gateHash };
   }
-  const next = { ...state, gateHash };
-  await saveState(deps.store, next);
+  if (!fieldCurrent && status) {
+    const written = await writeShieldStatus(deps, state.issueId, status);
+    if (written) next = { ...next, shieldStatus: written };
+  }
+  if (next !== state) await saveState(deps.store, next);
   return next;
 }
