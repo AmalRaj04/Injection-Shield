@@ -1,5 +1,11 @@
 app:
   id: ari:cloud:ecosystem::app/6fd514a5-47f1-4e98-b281-4a39fe02d31d
+  rovo:
+    tag: shield
+    description: Detects hidden prompt-injection content in customer tickets
+    keywords:
+      - prompt-injection
+      - ticket-safety
   runtime:
     name: nodejs22.x
     memoryMB: 1024
@@ -129,6 +135,13 @@ modules:
     - key: retention-purge
       function: retention
       interval: day
+
+  jira:customField:
+    - key: shield-status-field
+      name: Shield status
+      description: Injection Shield verdict for this ticket
+      type: string
+      readOnly: true
 
   jira:issueContext:
     - key: shield-panel
