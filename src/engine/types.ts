@@ -114,6 +114,22 @@ export interface DisplaySegment {
   kind: 'normal' | 'hidden' | 'flagged';
 }
 
+/** X-ray view segment (UPGRADE U-3). All strings are plain text; render as text nodes only. */
+export type XraySegment =
+  | { kind: 'text'; text: string }
+  | { kind: 'hidden-chars'; codePoints: string[]; count: number; findingId: string }
+  | { kind: 'decoded'; text: string; findingId: string }
+  | { kind: 'hidden-styled'; text: string; findingId: string }
+  | { kind: 'hidden-attr'; attr: string; text: string; findingId: string }
+  | { kind: 'removed-media'; host: string; findingId: string }
+  | { kind: 'flagged-text'; text: string; findingId: string }
+  | { kind: 'break' };
+
+export interface XrayResult {
+  segments: XraySegment[];
+  truncated: boolean;
+}
+
 // ---------- Attachment extraction output (SPEC §6), consumed by scanFile ----------
 
 export type HiddenReason =
