@@ -9,6 +9,10 @@ import {
   headerFor,
   panelMode,
   severityAppearance,
+  outcomeLine,
+  relativeTime,
+  threatHeadline,
+  threatSource,
   verdictLozenge,
   xrayText,
 } from './view';
@@ -37,6 +41,7 @@ const source = (over: Partial<SourceView> = {}): SourceView => ({
   confirmed: false,
   restoreConflict: false,
   canRestore: true,
+  lastScanAt: '2026-12-10T08:00:00.000Z',
   ...over,
 });
 
@@ -146,5 +151,58 @@ describe('panel view (SPEC §12.1)', () => {
     expect(chipLabel(['U+E0049'], 143)).toBe('U+E0049 … ×143');
     expect(formatTime('2026-12-10T08:00:00.000Z')).toBe('2026-12-10 08:00 UTC');
     expect(formatTime(undefined)).toBe('unknown');
+  });
+});
+
+describe('threat card helpers', () => {
+  const NOW = Date.parse('2026-12-10T08:02:30.000Z');
+
+  it('headlines follow the U-3 templates and never include payload text', () => {
+    expect(threatHeadline(source())).toBe('Hidden instruction removed from the description');
+    expect(threatHeadline(source({ ruleIds: ['L1'] }))).toBe(
+      'External image that could leak data removed',
+    );
+    expect(
+      threatHeadline(source({ sourceKey: 'comment:10001', verdict: 'flagged', ruleIds: ['I1'] })),
+    ).toBe('Instruction aimed at AI found in a comment (not changed)');
+    expect(threatHeadline(source({ sourceKey: 'attachment:1', verdict: 'flagged' }))).toBe(
+      'Attachment contains hidden text (file not changed)',
+    );
+    expect(threatHeadline(source({ verdict: 'error' }))).toContain('could not finish');
+    expect(threatHeadline(source({ verdict: 'restored' }))).toContain('restored');
+    expect(threatHeadline(source({ verdict: 'flagged' }))).toBe(
+      'Hidden content found in the description (not changed)',
+    );
+    expect(threatHeadline(source({ ruleIds: ['L2'] }))).toBe(
+      'Risky content removed from the description',
+    );
+  });
+
+  it('picks the worst source for the card', () => {
+    const v = view({
+      sources: [
+        source({ sourceKey: 'comment:1', verdict: 'flagged' }),
+        source({ sourceKey: 'description:description', verdict: 'cleaned' }),
+        source({ sourceKey: 'summary:summary', verdict: 'clean' }),
+      ],
+    });
+    expect(threatSource(v)?.sourceKey).toBe('description:description');
+    expect(threatSource(view({ sources: [] }))).toBeUndefined();
+  });
+
+  it('relative times and outcome lines', () => {
+    expect(relativeTime('2026-12-10T08:02:00.000Z', NOW)).toBe('just now');
+    expect(relativeTime('2026-12-10T08:00:00.000Z', NOW)).toBe('2 min ago');
+    expect(relativeTime('2026-12-10T05:00:00.000Z', NOW)).toBe('3 h ago');
+    expect(relativeTime('2026-12-09T08:00:00.000Z', NOW)).toBe('1 day ago');
+    expect(relativeTime('2026-12-05T08:00:00.000Z', NOW)).toBe('5 days ago');
+    expect(relativeTime(undefined, NOW)).toBe('');
+    expect(outcomeLine(source(), NOW, '2026-12-10T08:00:00.000Z')).toBe('Neutralized 2 min ago');
+    expect(outcomeLine(source({ verdict: 'flagged' }), NOW, undefined)).toBe(
+      'Flagged, not changed',
+    );
+    expect(outcomeLine(source({ confirmed: true }), NOW, undefined)).toBe('Reviewed by an agent');
+    expect(outcomeLine(source({ verdict: 'restored' }), NOW, undefined)).toContain('Original');
+    expect(outcomeLine(source({ verdict: 'error' }), NOW, undefined)).toContain('untrusted');
   });
 });

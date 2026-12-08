@@ -53,7 +53,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 6.1 `static/` Vite workspace, shared component package, tokens, theming, ESLint `react/no-danger`, bundle budget check
 - [x] 6.2 Engine `toXray` + tests (all segment kinds, adversarial input)
 - [x] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
-- [ ] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
+- [x] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
 - [ ] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
 - [ ] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
 - [ ] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
@@ -203,6 +203,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | `toXray` returns `{ segments, truncated }`; `hidden-attr` only for attributes with a finding; unflagged invisible characters (emoji joiners) pass through without a chip | Keeps the AI view readable; flagged content is always shown |
 | 2026-12-09 | `SourceState.receivedAt` = first job's `enqueuedAt` (kept across rescans); timeline steps without a time are omitted | U-3 timeline "Received"; older records have no `receivedAt` |
 | 2026-12-09 | `SourceDetail` also returns `confirmed`; X-ray text for copy uses `⟦…⟧` tokens (`xrayText`) | Panel shows "Reviewed" without a second call; copy stays plain text |
+| 2026-12-09 | "Ask Shield Analyst" ships as "Copy question for AI" (clipboard, with an on-screen fallback) | V-17 blocked: Rovo not on the dev site |
+| 2026-12-09 | Findings use a token-styled `<table>`, not `@atlaskit/dynamic-table`; skeletons are token-styled blocks | Issue panel bundle is 294.5 KB gzipped against the 300 KB budget |
 
 ## Open issues
 
@@ -217,3 +219,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | MCP action payload: account id not found at `context.principal.accountId` / `context.accountId` | 8 |
+| 2026-12-09 | Issue panel bundle 294.5 KB gzipped, close to the 300 KB budget; split the restore modal or trim `@atlaskit` imports if it grows | 7 |

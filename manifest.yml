@@ -148,7 +148,6 @@ modules:
       title: Injection Shield
       label: Injection Shield
       resource: issue-panel-ui
-      render: native
       resolver:
         function: panel-resolver
       dynamicProperties:
@@ -211,7 +210,7 @@ modules:
 
 resources:
   - key: issue-panel-ui
-    path: src/frontend/issuePanel.tsx
+    path: static/issue-panel/dist
   - key: admin-ui
     path: src/frontend/admin.tsx
   - key: get-started-ui

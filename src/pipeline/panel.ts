@@ -46,6 +46,7 @@ export interface SourceView {
   confirmed: boolean;
   restoreConflict: boolean;
   canRestore: boolean;
+  lastScanAt: string;
   /** First 300 characters of the first decoded hidden payload. */
   revealedPreview?: string;
 }
@@ -117,6 +118,7 @@ export function sourceView(sourceKey: string, s: SourceState): SourceView {
     confirmed: s.confirmedBy !== undefined,
     restoreConflict: s.restoreConflict === true,
     canRestore: s.verdict === 'cleaned' && s.origKey !== undefined,
+    lastScanAt: s.lastScanAt,
   };
   if (revealed) view.revealedPreview = revealed.slice(0, PREVIEW_CHARS);
   return view;
