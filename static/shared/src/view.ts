@@ -1,5 +1,5 @@
-import type { DisplaySegment, Finding, RuleId, Severity, Verdict } from '../../engine/types';
-import type { IssueView, SourceView } from '../../pipeline/panel';
+import type { DisplaySegment, Finding, RuleId, Severity, Verdict } from '../../../src/engine/types';
+import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 
 // Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
 // Untrusted text only ever leaves here as plain strings for `Text` / `CodeBlock`.

@@ -31,7 +31,7 @@ import {
   headerFor,
   panelMode,
   verdictLozenge,
-} from './panel/view';
+} from '../../static/shared/src/view';
 
 // Issue context panel (SPEC §12.1). Untrusted text is rendered only as plain text in Text and
 // CodeBlock; never as ADF or HTML.

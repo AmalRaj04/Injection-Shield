@@ -14,6 +14,20 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   { rules: bannedEverywhere },
   {
+    // U-2: untrusted ticket text is only ever rendered as React text nodes.
+    // Same effect as react/no-danger; eslint-plugin-react does not support ESLint 10 yet.
+    files: ['**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Render untrusted text as React text nodes only (U-2).',
+        },
+      ],
+    },
+  },
+  {
     files: ['src/engine/**/*.ts'],
     rules: {
       'no-restricted-imports': [

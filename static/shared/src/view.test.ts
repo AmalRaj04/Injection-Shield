@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Finding } from '../../engine/types';
-import type { IssueView, SourceView } from '../../pipeline/panel';
+import type { Finding } from '../../../src/engine/types';
+import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 import {
   cardsFor,
   displayText,

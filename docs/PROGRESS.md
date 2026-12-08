@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 5.5 — REVIEW
+**Current phase:** Phase 6 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -14,8 +14,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 3 | Storage + Jira client | Dec 10 | SPEC §7.8, §8, §10 | DONE |
 | 4 | Event pipeline | Dec 10–11 | SPEC §7.1–§7.6, §9.1–§9.3 | DONE |
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
-| 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | REVIEW |
-| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | NOT STARTED |
+| 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
+| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | IN PROGRESS |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | NOT STARTED |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
@@ -50,7 +50,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 6 — Custom UI foundation + X-ray issue panel + queue field
 
-- [ ] 6.1 `static/` Vite workspace, shared component package, tokens, theming, ESLint `react/no-danger`, bundle budget check
+- [x] 6.1 `static/` Vite workspace, shared component package, tokens, theming, ESLint `react/no-danger`, bundle budget check
 - [ ] 6.2 Engine `toXray` + tests (all segment kinds, adversarial input)
 - [ ] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
 - [ ] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
@@ -197,6 +197,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-08 | TWG GraphQL operation names use the `injshield_<operation>` form; Cypher uses typed relationships | V-20 errors otherwise |
 | 2026-12-08 | Spike scopes (`llm`, TWG, Confluence, `manage:jira-configuration`) and `@forge/llm` removed; re-added in the phase that uses them (8, 10, 11) | Keep the install's scope list to what the shipped code uses |
 | 2026-12-08 | `build:ui` and the deploy hook removed with the spike; Phase 6.1 adds them back for the real `static/` workspace | No UI to build until Phase 6 |
+| 2026-12-09 | `react/no-danger` enforced with core `no-restricted-syntax` on `dangerouslySetInnerHTML`, plus a repo-wide test | `eslint-plugin-react` 7.37 does not support ESLint 10 |
+| 2026-12-09 | Custom UI styling uses inline `token()` styles and `@atlaskit/*` components; no `@atlaskit/css` | `cssMap` needs the Compiled build plugin; tokens alone meet U-2 |
+| 2026-12-09 | Admin and Get started stay UI Kit until Phase 7 | Phase 6 scope is the issue panel only |
 
 ## Open issues
 
