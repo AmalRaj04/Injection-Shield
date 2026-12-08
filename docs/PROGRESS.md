@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 5 — IN PROGRESS
+**Current phase:** Phase 5 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 
 Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
@@ -12,7 +12,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2 | Corpus + measurement | Dec 9 | §14.2, §14.3 | DONE |
 | 3 | Storage + Jira client | Dec 10 | §7.8, §8, §10 | DONE |
 | 4 | Event pipeline | Dec 10–11 | §7.1–§7.6, §9.1–§9.3 | DONE |
-| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | IN PROGRESS |
+| 5 | Issue panel + restore | Dec 12–13 | §7.7, §11.1, §11.2, §12.1 | REVIEW |
 | 6 | Admin, Get started, Demo kit | Dec 14–15 | §9.4, §10, §11.3, §12.2, §12.3 | NOT STARTED |
 | 7 | Attachments + final measurement | Dec 16–17 | §6, §7.5, §14.3 | NOT STARTED |
 | 8 | P1 extras (only if on schedule) | Dec 17–18 | §7.9, §7.10 | NOT STARTED |
@@ -72,11 +72,11 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 5 — Issue panel + restore
 
-- [ ] 5.1 panelStatus (lozenge)
-- [ ] 5.2 panelResolver with server-side auth
-- [ ] 5.3 issuePanel UI, all states
-- [ ] 5.4 Restore + confirm jobs
-- [ ] 5.5 Verified: AC-9, AC-10
+- [x] 5.1 panelStatus (lozenge)
+- [x] 5.2 panelResolver with server-side auth
+- [x] 5.3 issuePanel UI, all states
+- [x] 5.4 Restore + confirm jobs
+- [x] 5.5 Verified: AC-9 on site, AC-10 by unit tests
 
 ## Phase 6 — Admin, Get started, Demo kit
 
