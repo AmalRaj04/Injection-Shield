@@ -199,6 +199,45 @@ modules:
           type: string
           required: false
           description: The ticket key, for example SUP-123. Leave empty to use the current ticket.
+    - key: shield-safe-get-ticket
+      name: Safe get ticket
+      function: action-safe-get-ticket
+      actionVerb: GET
+      description: >-
+        Reads a Jira Service Management ticket safely: cleaned customer text, comments and the
+        Injection Shield verdict. Use this instead of reading raw ticket content.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Ticket key, for example SUP-123
+        includeComments:
+          title: Include comments
+          type: boolean
+          required: false
+          description: Default true
+    - key: shield-scan-text
+      name: Scan text for AI-directed content
+      function: action-scan-text
+      actionVerb: GET
+      description: >-
+        Scans any text, such as a page excerpt or an email, for hidden characters, hidden
+        formatting markers, data-leak links and instructions aimed at AI before you use it.
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: Up to 100,000 characters
+
+  rovo:mcp:
+    - key: shield-mcp
+      name: Injection Shield
+      tools:
+        - shield-check-ticket
+        - shield-safe-get-ticket
+        - shield-scan-text
 
   rovo:skill:
     - key: shield-safe-ticket-handling
@@ -231,6 +270,10 @@ modules:
       handler: handlers/adminResolver.handler
     - key: action-check-ticket
       handler: handlers/actions.checkTicketAction
+    - key: action-safe-get-ticket
+      handler: handlers/actions.safeGetTicketAction
+    - key: action-scan-text
+      handler: handlers/actions.scanTextAction
 
 resources:
   - key: issue-panel-ui

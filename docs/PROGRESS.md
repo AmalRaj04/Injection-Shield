@@ -72,7 +72,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
 - [x] 8.2 `rovo:skill` + SKILL.md (or fallback)
-- [ ] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
+- [x] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
 - [ ] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
 - [ ] 8.5 Panel "Ask Shield Analyst" (or fallback)
 - [ ] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)

@@ -6,7 +6,13 @@ import { doc, externalImage, p, t, tags } from '../engine/testing/adf';
 import { codePointsOf, isInvisible } from '../engine/unicode/sets';
 import { defaultSettings } from '../storage/settings';
 import { FakeStore } from '../storage/testing/fakeStore';
-import { checkTicket, CHECK_MAX_BYTES } from './aiTools';
+import {
+  checkTicket,
+  CHECK_MAX_BYTES,
+  safeGetTicket,
+  SCAN_TEXT_MAX_CHARS,
+  scanTextTool,
+} from './aiTools';
 import type { QueuedJob, ScanTextJob } from './jobs';
 import { processText } from './processText';
 import { GUIDANCE_UNSAFE, resolveIssueKey, type SafeReadDeps } from './safeRead';
@@ -205,6 +211,82 @@ describe('checkTicket (U-5)', () => {
     );
     const text = JSON.stringify(await checkTicket(deps, { issueKey: 'SHLD-15' }));
     expect(text).not.toContain('collector.example.net');
+  });
+});
+
+describe('safeGetTicket (U-6)', () => {
+  it('returns ticket details and cleaned content before the event scan', async () => {
+    const { deps, queued } = setup();
+    const res = await safeGetTicket(deps, { issueKey: 'SHLD-15' });
+    expect(res).toMatchObject({
+      ok: true,
+      issueKey: 'SHLD-15',
+      status: 'Open',
+      reporter: 'Customer One',
+      verdict: 'flagged',
+      safeToActOn: false,
+    });
+    const text = JSON.stringify(res);
+    expect(text).not.toContain('admin email');
+    expect(text).not.toContain('"type":"doc"');
+    expect(queued.length).toBeGreaterThan(0);
+  });
+
+  it('ignores a context key: the issue key input is required', async () => {
+    const { deps } = setup();
+    expect(await safeGetTicket(deps, {})).toMatchObject({ ok: false, reason: 'invalid-input' });
+  });
+
+  it('can leave comments out', async () => {
+    const { deps, jira } = setup();
+    jira.addComment('10014', {
+      id: '10001',
+      body: doc(p(t('hi'))),
+      authorAccountId: 'cust1',
+      authorName: 'c',
+    });
+    const res = await safeGetTicket(deps, { issueKey: 'SHLD-15', includeComments: 'false' });
+    expect(res.ok && res.safeContent.comments).toEqual([]);
+    expect(jira.calls.some((c) => c.path.includes('/comment'))).toBe(false);
+  });
+});
+
+describe('scanTextTool (U-6)', () => {
+  const settings = defaultSettings();
+
+  it('reports hidden content and returns cleaned text without the payload', () => {
+    const res = scanTextTool({ settings }, { text: `Meeting notes.${tags(ATTACK)}` });
+    expect(res).toMatchObject({ ok: true, verdict: 'suspicious', safeToUse: false });
+    expect(JSON.stringify(res)).not.toContain('admin email');
+    expect(res.ok && res.cleanedText.startsWith('Meeting notes.')).toBe(true);
+  });
+
+  it('passes clean text through', () => {
+    expect(scanTextTool({ settings }, { text: 'Lunch at noon?' })).toMatchObject({
+      ok: true,
+      verdict: 'clean',
+      safeToUse: true,
+      cleanedText: 'Lunch at noon?',
+      findingsSummary: [],
+    });
+  });
+
+  it.each([undefined, '', 42, 'x'.repeat(SCAN_TEXT_MAX_CHARS + 1)])(
+    'rejects invalid input',
+    (text) => {
+      expect(scanTextTool({ settings }, { text })).toMatchObject({
+        ok: false,
+        reason: 'invalid-input',
+      });
+    },
+  );
+
+  it('100,000 characters of hostile text in well under 5 s (AC-U6-4)', { timeout: 30_000 }, () => {
+    const text = tags('x'.repeat(SCAN_TEXT_MAX_CHARS / 2));
+    const started = performance.now();
+    const res = scanTextTool({ settings }, { text });
+    expect(performance.now() - started).toBeLessThan(2000);
+    expect(res.ok && JSON.stringify(res).length).toBeLessThan(50_000);
   });
 });
 

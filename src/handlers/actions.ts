@@ -1,7 +1,7 @@
 import api from '@forge/api';
 import { at, str } from '../jira/client';
 import { log } from '../lib/log';
-import { checkTicket } from '../pipeline/aiTools';
+import { checkTicket, safeGetTicket, scanTextTool } from '../pipeline/aiTools';
 import { forgeDeps } from '../pipeline/runtime';
 import { fail, type SafeReadDeps } from '../pipeline/safeRead';
 
@@ -40,4 +40,23 @@ export async function checkTicketAction(payload: unknown, context?: unknown): Pr
       contextIssueKey: at(payload, 'context', 'jira', 'issueKey'),
     }),
   );
+}
+
+export async function safeGetTicketAction(payload: unknown, context?: unknown): Promise<unknown> {
+  notePrincipal(payload, context, 'safe-get-ticket');
+  return guarded('safe-get-ticket', async () =>
+    safeGetTicket(await deps(), {
+      issueKey: at(payload, 'issueKey'),
+      includeComments: at(payload, 'includeComments'),
+    }),
+  );
+}
+
+/** Engine-only: no Jira access, nothing stored, the text is never logged. */
+export async function scanTextAction(payload: unknown, context?: unknown): Promise<unknown> {
+  notePrincipal(payload, context, 'scan-text');
+  return guarded('scan-text', async () => {
+    const { settings } = await forgeDeps();
+    return scanTextTool({ settings }, { text: at(payload, 'text') });
+  });
 }
