@@ -190,7 +190,10 @@ function Gate(props: { caps: Capabilities; onDone: () => void }): React.JSX.Elem
           <li>
             admin.atlassian.com → Apps → Sites → your site → Connected apps → Injection Shield.
           </li>
-          <li>Turn on the tools under Tools.</li>
+          <li>
+            Turn on the tools under Tools: <code>shield-check-ticket</code>,{' '}
+            <code>shield-safe-get-ticket</code> and <code>shield-scan-text</code>.
+          </li>
           <li>
             In a terminal: <code>{mcpCommand(appId)}</code>, then sign in with <code>/mcp</code>.
           </li>

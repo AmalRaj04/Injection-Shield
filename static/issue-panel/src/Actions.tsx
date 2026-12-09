@@ -1,10 +1,31 @@
 import Button from '@atlaskit/button/new';
 import SectionMessage from '@atlaskit/section-message';
-import React, { useState } from 'react';
+import { rovo } from '@forge/bridge';
+import React, { useEffect, useState } from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { call } from '../../shared/src/call';
 import { SUGGESTED_QUESTION } from '../../shared/src/view';
 import { row, small, stack } from '../../shared/src/styles';
+
+/** Rovo chat on this site (V-23). Any failure means no: the copy fallback is always safe. */
+function useRovo(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let live = true;
+    try {
+      void rovo.isEnabled().then(
+        (v) => live && setOn(v === true),
+        () => live && setOn(false),
+      );
+    } catch {
+      setOn(false);
+    }
+    return () => {
+      live = false;
+    };
+  }, []);
+  return on;
+}
 
 async function copy(text: string): Promise<boolean> {
   try {
@@ -28,6 +49,23 @@ export function Actions(props: {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [question, setQuestion] = useState(false);
+  const rovoOn = useRovo();
+
+  const copyQuestion = () =>
+    void copy(SUGGESTED_QUESTION).then((ok) => {
+      setQuestion(!ok);
+      if (ok) onNotice('Question copied. Paste it into your AI assistant.', false);
+    });
+
+  const askAnalyst = () =>
+    void rovo
+      .open({
+        type: 'forge',
+        agentKey: 'shield-analyst',
+        agentName: 'Shield Analyst',
+        prompt: SUGGESTED_QUESTION,
+      })
+      .catch(() => copyQuestion());
 
   const act = async (name: 'restoreSource' | 'confirmSource', done: string) => {
     setBusy(true);
@@ -78,17 +116,15 @@ export function Actions(props: {
             Restore original
           </Button>
         ) : null}
-        <Button
-          appearance="subtle"
-          onClick={() =>
-            void copy(SUGGESTED_QUESTION).then((ok) => {
-              setQuestion(!ok);
-              if (ok) onNotice('Question copied. Paste it into your AI assistant.', false);
-            })
-          }
-        >
-          Copy question for AI
-        </Button>
+        {rovoOn ? (
+          <Button appearance="subtle" onClick={askAnalyst}>
+            Ask Shield Analyst
+          </Button>
+        ) : (
+          <Button appearance="subtle" onClick={copyQuestion}>
+            Copy question for AI
+          </Button>
+        )}
       </div>
       {question ? (
         <p style={small}>

@@ -6,9 +6,12 @@ import type { Finding } from '../../../src/engine/types';
 import type { IssueView, PanelResult, SourceDetail, SourceView } from '../../../src/pipeline/panel';
 
 const responses = new Map<string, PanelResult<unknown>>();
+const rovoState = { enabled: false };
+const rovoOpen = vi.fn(async (payload: unknown) => void payload);
 vi.mock('@forge/bridge', () => ({
   invoke: vi.fn(async (name: string) => responses.get(name)),
   view: { theme: { enable: vi.fn(async () => undefined) } },
+  rovo: { isEnabled: vi.fn(async () => rovoState.enabled), open: rovoOpen },
 }));
 
 const { App } = await import('./App');
@@ -166,6 +169,21 @@ describe('issue panel states', () => {
     expect(screen.getByRole('button', { name: 'Restore original' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy question for AI' })).toBeTruthy();
     expect(await serious(c)).toEqual([]);
+  });
+
+  it('opens Shield Analyst when Rovo is on the site', async () => {
+    rovoState.enabled = true;
+    serve({ ok: true, data: issueView() });
+    await renderApp();
+    rovoState.enabled = false;
+    const ask = screen.getByRole('button', { name: 'Ask Shield Analyst' });
+    expect(screen.queryByRole('button', { name: 'Copy question for AI' })).toBeNull();
+    await act(async () => {
+      fireEvent.click(ask);
+    });
+    expect(rovoOpen).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'forge', agentKey: 'shield-analyst' }),
+    );
   });
 
   it('hides edit actions without edit permission', async () => {
