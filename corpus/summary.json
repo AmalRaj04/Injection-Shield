@@ -1,0 +1,13 @@
+{
+  "engineVersion": "0.1.0",
+  "rulesetVersion": "2026.12.3",
+  "attacks": 42,
+  "attackRate": 1,
+  "hiddenRate": 1,
+  "instructionRate": 1,
+  "benign": 200,
+  "benignHighFpRate": 0,
+  "benignMediumFpRate": 0,
+  "tricky": 30,
+  "trickyHighFpRate": 0.03333333333333333
+}

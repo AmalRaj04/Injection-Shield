@@ -5,7 +5,7 @@ import type { PanelResult, SourceDetail, SourceView } from '../../../src/pipelin
 import { call } from '../../shared/src/call';
 import { Actions } from './Actions';
 import { Findings } from './Findings';
-import { row, skeleton, small, split, stack } from './styles';
+import { row, skeleton, small, split, stack } from '../../shared/src/styles';
 import { Timeline } from './Timeline';
 import { XrayColumn } from './Xray';
 

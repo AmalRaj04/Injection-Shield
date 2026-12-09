@@ -3,7 +3,7 @@ import { token } from '@atlaskit/tokens';
 import React from 'react';
 import type { Finding, XraySegment } from '../../../src/engine/types';
 import { chipLabel, RULE_NAMES } from '../../shared/src/view';
-import { heading, pane, paneText, small } from './styles';
+import { heading, pane, paneText, small } from '../../shared/src/styles';
 
 // X-ray split view (U-3). Every value is rendered as a React text node; nothing is parsed as HTML.
 

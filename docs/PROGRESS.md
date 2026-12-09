@@ -63,7 +63,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 7.1 Admin backend: ADMINISTER gate, overview, detections, settings, projects, audit, detection info
 - [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
 - [x] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
-- [ ] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
+- [x] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
 - [ ] 7.5 Get started Custom UI (progress tracker, capability check, limits)
 - [ ] 7.6 Remove remaining UI Kit frontends
 - [ ] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
@@ -212,6 +212,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Tag and zero-width encoders moved from test helpers to `src/engine/encode.ts` | Demo payloads are generated in production code, never pasted |
 | 2026-12-09 | Capabilities: JSM projects, protected and recently active projects, field present, last demo run, recipe tick (`recipe:done`); Rovo via `rovo.isEnabled()` in the page; TWG check deferred to Phase 10 | U-11; no TWG scope until Phase 10 |
 | 2026-12-09 | `docs/automation-recipe.md`: gate on `labels = shield-scanned AND shieldVerdict in (clean, cleaned, restored)`; queue on `"Shield status" in (Flagged, Cleaned)` | V-10, V-15, V-16 results; cleaned content is safe for AI |
+| 2026-12-09 | Admin filters, project lists and mode use native `<select>`/`<input>`/checkboxes styled with tokens; charts are hand-built SVG coloured with `color.chart.*` tokens | U-2 bundle budget (admin 271 KB gzipped); accessible by default |
+| 2026-12-09 | `npm run measure` also writes `corpus/summary.json` (numbers only), bundled into "How detection works" | `report.json` is 65 KB; the page needs a dozen numbers |
+| 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
 
 ## Open issues
 

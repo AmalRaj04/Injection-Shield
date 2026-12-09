@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { call } from '../../shared/src/call';
 import { SUGGESTED_QUESTION } from '../../shared/src/view';
-import { row, small, stack } from './styles';
+import { row, small, stack } from '../../shared/src/styles';
 
 async function copy(text: string): Promise<boolean> {
   try {

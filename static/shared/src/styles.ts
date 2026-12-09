@@ -78,3 +78,56 @@ export const skeleton = (height: string): React.CSSProperties => ({
   borderRadius: token('radius.small'),
   background: token('color.skeleton'),
 });
+
+export const table: React.CSSProperties = {
+  width: '100%',
+  borderCollapse: 'collapse',
+  font: token('font.body'),
+};
+
+export const th: React.CSSProperties = {
+  padding: `${token('space.075')} ${token('space.100')}`,
+  borderBlockEnd: `${token('border.width.selected')} solid ${token('color.border')}`,
+  textAlign: 'start',
+  font: token('font.heading.xxsmall'),
+  color: token('color.text.subtle'),
+};
+
+export const td: React.CSSProperties = {
+  padding: `${token('space.075')} ${token('space.100')}`,
+  borderBlockEnd: `${token('border.width')} solid ${token('color.border')}`,
+  textAlign: 'start',
+  verticalAlign: 'top',
+};
+
+export const input: React.CSSProperties = {
+  font: token('font.body'),
+  color: token('color.text'),
+  background: token('color.background.input'),
+  border: `${token('border.width')} solid ${token('color.border.input')}`,
+  borderRadius: token('radius.small'),
+  padding: `${token('space.050')} ${token('space.100')}`,
+};
+
+export const linkButton: React.CSSProperties = {
+  font: token('font.body'),
+  color: token('color.link'),
+  background: 'none',
+  border: 'none',
+  padding: 0,
+  cursor: 'pointer',
+  textDecoration: 'underline',
+};
+
+export const page: React.CSSProperties = {
+  ...stack('space.300'),
+  padding: token('space.300'),
+  maxWidth: '1200px',
+  minWidth: '0',
+};
+
+export const grid = (min: string): React.CSSProperties => ({
+  display: 'grid',
+  gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}, 100%), 1fr))`,
+  gap: token('space.200'),
+});

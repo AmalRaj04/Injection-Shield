@@ -2,7 +2,7 @@ import Lozenge from '@atlaskit/lozenge';
 import React from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { outcomeLine, PREVIEW_CHARS, threatHeadline, verdictLozenge } from '../../shared/src/view';
-import { card, heading, quote, row, small } from './styles';
+import { card, heading, quote, row, small } from '../../shared/src/styles';
 
 export function ThreatCard(props: {
   source: SourceView;

@@ -38,6 +38,21 @@ const report = buildReport(outcomes, {
 });
 writeFileSync(join(CORPUS, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(join(CORPUS, 'REPORT.md'), renderMarkdown(report));
+// Small numbers-only summary bundled into the admin page ("How detection works").
+const summary = {
+  engineVersion: report.engineVersion,
+  rulesetVersion: report.rulesetVersion,
+  attacks: report.detection.overall.total,
+  attackRate: report.detection.overall.rate,
+  hiddenRate: report.detection.hidden.rate,
+  instructionRate: report.detection.byTier.I.rate,
+  benign: report.benign.highFp.total,
+  benignHighFpRate: report.benign.highFp.rate,
+  benignMediumFpRate: report.benign.mediumFp.rate,
+  tricky: report.tricky.highFp.total,
+  trickyHighFpRate: report.tricky.highFp.rate,
+};
+writeFileSync(join(CORPUS, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
 
 const pct = (r: number): string => `${(r * 100).toFixed(1)}%`;
 console.log(`hidden detection ${pct(report.detection.hidden.rate)} (target ≥ 95%)`);

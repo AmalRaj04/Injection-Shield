@@ -2,7 +2,7 @@ import { token } from '@atlaskit/tokens';
 import React from 'react';
 import type { SourceDetail } from '../../../src/pipeline/panel';
 import { formatTime, TIMELINE_LABELS } from '../../shared/src/view';
-import { small } from './styles';
+import { small } from '../../shared/src/styles';
 
 // Protection timeline (U-3): a horizontal stepper that wraps on narrow panels.
 

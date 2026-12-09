@@ -13,7 +13,7 @@ import {
   threatSource,
 } from '../../shared/src/view';
 import { SourcePanel } from './SourcePanel';
-import { row, skeleton, small, stack } from './styles';
+import { row, skeleton, small, stack } from '../../shared/src/styles';
 import { ThreatCard } from './ThreatCard';
 
 // Issue context panel (UPGRADE U-3). The status lozenge stays native (dynamicProperties).
