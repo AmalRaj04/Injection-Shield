@@ -15,6 +15,7 @@ export {
   DEFAULT_THRESHOLDS,
   defaultEngineSettings,
 } from './settings';
+export { RULES } from './rules/registry';
 export { ENGINE_VERSION, RULESET_VERSION } from './version';
 export { toXray } from './xray';
 export type * from './types';
