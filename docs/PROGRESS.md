@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 7 — IN PROGRESS
+**Current phase:** Phase 7 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -16,7 +16,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
-| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | IN PROGRESS |
+| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | REVIEW |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
@@ -66,7 +66,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
 - [x] 7.5 Get started Custom UI (progress tracker, capability check, limits)
 - [x] 7.6 Remove remaining UI Kit frontends
-- [ ] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
+- [x] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
 ## Phase 8 — Rovo + MCP
 
@@ -215,6 +215,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Admin filters, project lists and mode use native `<select>`/`<input>`/checkboxes styled with tokens; charts are hand-built SVG coloured with `color.chart.*` tokens | U-2 bundle budget (admin 271 KB gzipped); accessible by default |
 | 2026-12-09 | `npm run measure` also writes `corpus/summary.json` (numbers only), bundled into "How detection works" | `report.json` is 65 KB; the page needs a dozen numbers |
 | 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
+| 2026-12-09 | AC-11 verified by unit and component tests only (no second, non-admin agent account on the dev site) | Your call during Phase 7 site checks |
 | 2026-12-09 | Get started progress tracker is hand-built (numbered steps, done state from `getCapabilities`); MCP command shows the real app id parsed from the extension `localId` | Bundle budget; admins should not need to look up the app id |
 
 ## Open issues
