@@ -221,6 +221,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Safe reads authorize through `asUser()` Jira reads only; unknown, denied and malformed-at-Jira keys all answer `not-found-or-no-access`. Stale sources in protected projects get normal `manual` scan jobs; nothing is written | U-5; no existence leak; on-demand scans never write |
 | 2026-12-09 | The app's own internal note is left out of safe reads | Not ticket content; it names removed link hosts |
 | 2026-12-09 | `RULE_NAMES` moved to `src/engine/rules/names.ts` and re-exported by the panel | One list for UI and AI-facing summaries |
+| 2026-12-09 | Fixed quadratic scans: the tag flag-sequence check and the bidi run check now walk at most 9 / 3 code points. One 40,000-tag run took 27 s, now 23 ms; `src/engine/perf.test.ts` scans a 100 KB single run of every invisible kind in under 2 s | Found while measuring AC-U6-4; also protected the event scan worker (120 s timeout) |
 
 ## Open issues
 
