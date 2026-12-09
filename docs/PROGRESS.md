@@ -64,7 +64,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
 - [x] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
 - [x] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
-- [ ] 7.5 Get started Custom UI (progress tracker, capability check, limits)
+- [x] 7.5 Get started Custom UI (progress tracker, capability check, limits)
 - [ ] 7.6 Remove remaining UI Kit frontends
 - [ ] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
@@ -215,6 +215,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Admin filters, project lists and mode use native `<select>`/`<input>`/checkboxes styled with tokens; charts are hand-built SVG coloured with `color.chart.*` tokens | U-2 bundle budget (admin 271 KB gzipped); accessible by default |
 | 2026-12-09 | `npm run measure` also writes `corpus/summary.json` (numbers only), bundled into "How detection works" | `report.json` is 65 KB; the page needs a dozen numbers |
 | 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
+| 2026-12-09 | Get started progress tracker is hand-built (numbered steps, done state from `getCapabilities`); MCP command shows the real app id parsed from the extension `localId` | Bundle budget; admins should not need to look up the app id |
 
 ## Open issues
 
