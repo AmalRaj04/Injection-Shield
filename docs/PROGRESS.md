@@ -206,6 +206,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | "Ask Shield Analyst" ships as "Copy question for AI" (clipboard, with an on-screen fallback) | V-17 blocked: Rovo not on the dev site |
 | 2026-12-09 | Findings use a token-styled `<table>`, not `@atlaskit/dynamic-table`; skeletons are token-styled blocks | Issue panel bundle is 294.5 KB gzipped against the 300 KB budget |
 | 2026-12-09 | Shield status field: written from `applyGate` when `IssueState.shieldStatus` differs from the verdict's value; best effort (logged `field.write`), retried on the next outcome; field id cached in KVS `field:shield-status` | U-4; a field failure must never block the gate. Existing tickets get the value on their next scan |
+| 2026-12-09 | Restore confirmation is inline (section message), not `@atlaskit/modal-dialog` | A modal inside the narrow panel iframe filled the panel with empty space on the dev site; bundle drops to 268 KB gzipped |
 
 ## Open issues
 
@@ -220,4 +221,3 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | MCP action payload: account id not found at `context.principal.accountId` / `context.accountId` | 8 |
-| 2026-12-09 | Issue panel bundle 294.5 KB gzipped, close to the 300 KB budget; split the restore modal or trim `@atlaskit` imports if it grows | 7 |
