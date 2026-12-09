@@ -1,4 +1,3 @@
-import Heading from '@atlaskit/heading';
 import Tabs, { Tab, TabList, TabPanel } from '@atlaskit/tabs';
 import { token } from '@atlaskit/tokens';
 import React from 'react';
@@ -49,10 +48,7 @@ export function App(): React.JSX.Element {
   }
   return (
     <main style={page}>
-      <div>
-        <Heading size="large">Injection Shield</Heading>
-        <span style={small}>{TAGLINE}</span>
-      </div>
+      <span style={small}>{TAGLINE}</span>
       {body}
     </main>
   );

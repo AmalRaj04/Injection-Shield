@@ -1,5 +1,4 @@
 import Button from '@atlaskit/button/new';
-import Heading from '@atlaskit/heading';
 import Lozenge from '@atlaskit/lozenge';
 import SectionMessage from '@atlaskit/section-message';
 import { token } from '@atlaskit/tokens';
@@ -298,10 +297,7 @@ export function App(props: { rovoEnabled?: () => Promise<boolean> }): React.JSX.
   }
   return (
     <main style={page}>
-      <div>
-        <Heading size="large">Get started with Injection Shield</Heading>
-        <span style={small}>Rovo and MCP bring powerful AI into your help desk. {TAGLINE}</span>
-      </div>
+      <span style={small}>Rovo and MCP bring powerful AI into your help desk. {TAGLINE}</span>
       {body}
     </main>
   );

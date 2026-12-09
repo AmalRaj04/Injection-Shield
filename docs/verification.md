@@ -106,7 +106,7 @@ Version 5.3.0, Custom UI admin page and Get started. Your checks on SHLD, plus u
 | AC-U2-1 admin and Get started render in light and dark with tokens only | pass | You checked Overview in both themes; no hex colours in `static/` |
 | AC-U2-2 axe: no serious violations | pass (tests) | `static/admin/src/App.test.tsx` (every tab, forbidden, errors) and `static/get-started/src/App.test.tsx` |
 | AC-U2-3 no `dangerouslySetInnerHTML` | pass | ESLint rule + `scripts/no-danger.test.ts` |
-| AC-U2-4 bundle ≤ 300 KB gzipped | pass | `npm run check:bundle`: admin 271.2 KB, get-started 259.6 KB, issue-panel 268.1 KB |
+| AC-U2-4 bundle ≤ 300 KB gzipped | pass | `npm run check:bundle`: admin 271.0 KB, get-started 259.7 KB, issue-panel 268.1 KB |
 | Settings save and validation | pass | You saved SHLD + Clean ("Saved"); `not a domain` showed an error |
 | Scanning after dev override removed | pass | You raised a portal request as cust1 after unsetting the variables; the lozenge appeared |
 | AC-12 set up from the UI: protect, demo kit, gate | pass | Get started steps 1–3 done; demo kit created SHLD-46…50 (A–E); you confirmed the expected verdicts and the E→A "relates to" link; recipe tick saved |
