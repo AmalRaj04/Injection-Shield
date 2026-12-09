@@ -2,7 +2,7 @@ import Lozenge from '@atlaskit/lozenge';
 import React from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { outcomeLine, PREVIEW_CHARS, threatHeadline, verdictLozenge } from '../../shared/src/view';
-import { card, quote, row, small } from './styles';
+import { card, heading, quote, row, small } from './styles';
 
 export function ThreatCard(props: {
   source: SourceView;
@@ -16,7 +16,7 @@ export function ThreatCard(props: {
     <section style={card} aria-label="Threat summary">
       <div style={row}>
         <Lozenge appearance={appearance}>{label}</Lozenge>
-        <strong>{threatHeadline(source)}</strong>
+        <strong style={heading}>{threatHeadline(source)}</strong>
       </div>
       {preview ? (
         <figure style={{ margin: 0 }}>

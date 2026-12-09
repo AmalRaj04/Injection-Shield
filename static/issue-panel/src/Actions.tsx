@@ -1,16 +1,10 @@
 import Button from '@atlaskit/button/new';
-import ModalDialog, {
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  ModalTitle,
-  ModalTransition,
-} from '@atlaskit/modal-dialog';
+import SectionMessage from '@atlaskit/section-message';
 import React, { useState } from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { call } from '../../shared/src/call';
 import { SUGGESTED_QUESTION } from '../../shared/src/view';
-import { row, small } from './styles';
+import { row, small, stack } from './styles';
 
 async function copy(text: string): Promise<boolean> {
   try {
@@ -21,6 +15,10 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
+/**
+ * Review actions. The restore confirmation is inline: a modal inside the narrow panel iframe
+ * only fills the panel with empty space (seen on the dev site).
+ */
 export function Actions(props: {
   source: SourceView;
   canEdit: boolean;
@@ -43,7 +41,29 @@ export function Actions(props: {
     canEdit && !source.confirmed && (source.verdict === 'cleaned' || source.verdict === 'flagged');
 
   return (
-    <div>
+    <div style={stack('space.100')}>
+      {confirming ? (
+        <SectionMessage appearance="error" title="Restore the original text?">
+          <div style={stack('space.100')}>
+            <span>
+              This puts the hidden content back where AI tools can read it. Restore only if you are
+              sure the content is safe.
+            </span>
+            <div style={row}>
+              <Button
+                appearance="danger"
+                isDisabled={busy}
+                onClick={() => void act('restoreSource', 'Restore queued. Updating…')}
+              >
+                Restore
+              </Button>
+              <Button appearance="subtle" onClick={() => setConfirming(false)}>
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </SectionMessage>
+      ) : null}
       <div style={row}>
         {canConfirm ? (
           <Button
@@ -53,7 +73,7 @@ export function Actions(props: {
             Mark reviewed
           </Button>
         ) : null}
-        {canEdit && source.canRestore ? (
+        {canEdit && source.canRestore && !confirming ? (
           <Button isDisabled={busy} appearance="warning" onClick={() => setConfirming(true)}>
             Restore original
           </Button>
@@ -75,31 +95,6 @@ export function Actions(props: {
           Copy this question into your AI assistant: <q>{SUGGESTED_QUESTION}</q>
         </p>
       ) : null}
-      <ModalTransition>
-        {confirming ? (
-          <ModalDialog onClose={() => setConfirming(false)} width="small">
-            <ModalHeader>
-              <ModalTitle appearance="danger">Restore the original text?</ModalTitle>
-            </ModalHeader>
-            <ModalBody>
-              This puts the hidden content back where AI tools can read it. Restore only if you are
-              sure the content is safe.
-            </ModalBody>
-            <ModalFooter>
-              <Button appearance="subtle" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-              <Button
-                appearance="danger"
-                isDisabled={busy}
-                onClick={() => void act('restoreSource', 'Restore queued. Updating…')}
-              >
-                Restore
-              </Button>
-            </ModalFooter>
-          </ModalDialog>
-        ) : null}
-      </ModalTransition>
     </div>
   );
 }

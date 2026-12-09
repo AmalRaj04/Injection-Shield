@@ -5,7 +5,7 @@ import type { PanelResult, SourceDetail, SourceView } from '../../../src/pipelin
 import { call } from '../../shared/src/call';
 import { Actions } from './Actions';
 import { Findings } from './Findings';
-import { skeleton, small, split, stack } from './styles';
+import { row, skeleton, small, split, stack } from './styles';
 import { Timeline } from './Timeline';
 import { XrayColumn } from './Xray';
 
@@ -48,15 +48,17 @@ export function SourcePanel(props: {
       ) : (
         <>
           <Timeline steps={detail.data.timeline} />
-          <Toggle
-            id={`after-${source.sourceKey}`}
-            label="Show after cleaning"
-            isChecked={after}
-            onChange={() => setAfter(!after)}
-          />
-          <label htmlFor={`after-${source.sourceKey}`} style={small}>
-            {after ? 'After cleaning (current content)' : 'Before cleaning (as received)'}
-          </label>
+          <div style={row}>
+            <Toggle
+              id={`after-${source.sourceKey}`}
+              label="Show after cleaning"
+              isChecked={after}
+              onChange={() => setAfter(!after)}
+            />
+            <label htmlFor={`after-${source.sourceKey}`} style={small}>
+              {after ? 'After cleaning (current content)' : 'Before cleaning (as received)'}
+            </label>
+          </div>
           <div style={split}>
             <XrayColumn
               title="What people see"

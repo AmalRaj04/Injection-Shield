@@ -219,3 +219,19 @@ describe('untrusted text is inert (AC-U3-3)', () => {
     expect(chip.getAttribute('aria-label')).toContain('Invisible tag characters spell out text.');
   });
 });
+
+describe('restore confirmation', () => {
+  it('confirms inline and queues the restore', async () => {
+    serve({ ok: true, data: issueView() });
+    responses.set('restoreSource', { ok: true, data: { queued: true } });
+    await renderApp();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Restore original' }));
+    });
+    expect(screen.getByText('Restore the original text?')).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
+    });
+    expect(screen.getByText('Restore queued. Updating…')).toBeTruthy();
+  });
+});

@@ -25,6 +25,11 @@ export const card: React.CSSProperties = {
   boxShadow: token('elevation.shadow.raised'),
 };
 
+export const heading: React.CSSProperties = {
+  font: token('font.heading.xsmall'),
+  color: token('color.text'),
+};
+
 export const small: React.CSSProperties = {
   font: token('font.body.small'),
   color: token('color.text.subtle'),
@@ -64,7 +69,7 @@ export const paneText: React.CSSProperties = {
 /** Two columns, stacking when the panel is narrower than about 400 px. */
 export const split: React.CSSProperties = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
   gap: token('space.100'),
 };
 

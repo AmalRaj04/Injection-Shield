@@ -3,7 +3,7 @@ import { token } from '@atlaskit/tokens';
 import React from 'react';
 import type { Finding, XraySegment } from '../../../src/engine/types';
 import { chipLabel, RULE_NAMES } from '../../shared/src/view';
-import { pane, paneText, small } from './styles';
+import { heading, pane, paneText, small } from './styles';
 
 // X-ray split view (U-3). Every value is rendered as a React text node; nothing is parsed as HTML.
 
@@ -147,7 +147,7 @@ export function XrayColumn(props: {
   const byId = new Map(props.findings.map((f) => [f.id, f]));
   return (
     <section style={pane} aria-label={props.title}>
-      <strong>{props.title}</strong>
+      <strong style={heading}>{props.title}</strong>
       <span style={small}>{props.hint}</span>
       <p style={paneText}>
         {props.segments.length === 0 ? (
