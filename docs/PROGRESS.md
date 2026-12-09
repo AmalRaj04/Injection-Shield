@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 7 — REVIEW
+**Current phase:** Phase 8 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -16,8 +16,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
-| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | REVIEW |
-| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
+| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
+| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | IN PROGRESS |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
@@ -58,7 +58,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
 - [x] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
 
-## Phase 7 — Admin dashboard + Get started + Demo kit v1.1
+## Phase 7 — Admin dashboard + Get started + Demo kit v1.1 (DONE, merged in PR #9)
 
 - [x] 7.1 Admin backend: ADMINISTER gate, overview, detections, settings, projects, audit, detection info
 - [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
