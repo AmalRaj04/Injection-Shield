@@ -60,6 +60,7 @@ export async function markSourceError(
     contentHash: prev?.contentHash ?? '',
     trust: prev?.author?.trust ?? 'untrusted',
     trigger: job.trigger,
+    ...(job.enqueuedAt ? { receivedAt: job.enqueuedAt } : {}),
     durationMs: 0,
     reason,
   });

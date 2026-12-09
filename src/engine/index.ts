@@ -16,4 +16,5 @@ export {
   defaultEngineSettings,
 } from './settings';
 export { ENGINE_VERSION, RULESET_VERSION } from './version';
+export { toXray } from './xray';
 export type * from './types';

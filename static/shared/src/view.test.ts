@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import type { Finding } from '../../engine/types';
-import type { IssueView, SourceView } from '../../pipeline/panel';
+import type { Finding } from '../../../src/engine/types';
+import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 import {
   cardsFor,
-  displayText,
+  chipLabel,
   findingRows,
   formatTime,
   headerFor,
   panelMode,
   severityAppearance,
+  outcomeLine,
+  relativeTime,
+  threatHeadline,
+  threatSource,
   verdictLozenge,
+  xrayText,
 } from './view';
 
 const finding = (over: Partial<Finding> = {}): Finding => ({
@@ -36,6 +41,7 @@ const source = (over: Partial<SourceView> = {}): SourceView => ({
   confirmed: false,
   restoreConflict: false,
   canRestore: true,
+  lastScanAt: '2026-12-10T08:00:00.000Z',
   ...over,
 });
 
@@ -129,14 +135,74 @@ describe('panel view (SPEC §12.1)', () => {
     ]);
   });
 
-  it('joins display segments into plain text and formats times', () => {
+  it('joins X-ray segments into plain text and formats times', () => {
     expect(
-      displayText([
-        { text: 'a<b>', kind: 'normal' },
-        { text: '⟦U+E0041⟧', kind: 'hidden' },
+      xrayText([
+        { kind: 'text', text: 'a<b>' },
+        { kind: 'hidden-chars', codePoints: ['U+E0041'], count: 1, findingId: 'f' },
+        { kind: 'decoded', text: 'A', findingId: 'f' },
+        { kind: 'break' },
+        { kind: 'hidden-attr', attr: 'link.title', text: 't', findingId: 'g' },
+        { kind: 'removed-media', host: 'x.example', findingId: 'h' },
+        { kind: 'flagged-text', text: 'ignore', findingId: 'i' },
       ]),
-    ).toBe('a<b>⟦U+E0041⟧');
+    ).toBe('a<b>⟦U+E0041⟧⟦decoded: A⟧\n⟦link.title: t⟧⟦image from x.example⟧ignore');
+    expect(chipLabel(['U+200B', 'U+200C'], 2)).toBe('U+200B U+200C');
+    expect(chipLabel(['U+E0049'], 143)).toBe('U+E0049 … ×143');
     expect(formatTime('2026-12-10T08:00:00.000Z')).toBe('2026-12-10 08:00 UTC');
     expect(formatTime(undefined)).toBe('unknown');
+  });
+});
+
+describe('threat card helpers', () => {
+  const NOW = Date.parse('2026-12-10T08:02:30.000Z');
+
+  it('headlines follow the U-3 templates and never include payload text', () => {
+    expect(threatHeadline(source())).toBe('Hidden instruction removed from the description');
+    expect(threatHeadline(source({ ruleIds: ['L1'] }))).toBe(
+      'External image that could leak data removed',
+    );
+    expect(
+      threatHeadline(source({ sourceKey: 'comment:10001', verdict: 'flagged', ruleIds: ['I1'] })),
+    ).toBe('Instruction aimed at AI found in a comment (not changed)');
+    expect(threatHeadline(source({ sourceKey: 'attachment:1', verdict: 'flagged' }))).toBe(
+      'Attachment contains hidden text (file not changed)',
+    );
+    expect(threatHeadline(source({ verdict: 'error' }))).toContain('could not finish');
+    expect(threatHeadline(source({ verdict: 'restored' }))).toContain('restored');
+    expect(threatHeadline(source({ verdict: 'flagged' }))).toBe(
+      'Hidden content found in the description (not changed)',
+    );
+    expect(threatHeadline(source({ ruleIds: ['L2'] }))).toBe(
+      'Risky content removed from the description',
+    );
+  });
+
+  it('picks the worst source for the card', () => {
+    const v = view({
+      sources: [
+        source({ sourceKey: 'comment:1', verdict: 'flagged' }),
+        source({ sourceKey: 'description:description', verdict: 'cleaned' }),
+        source({ sourceKey: 'summary:summary', verdict: 'clean' }),
+      ],
+    });
+    expect(threatSource(v)?.sourceKey).toBe('description:description');
+    expect(threatSource(view({ sources: [] }))).toBeUndefined();
+  });
+
+  it('relative times and outcome lines', () => {
+    expect(relativeTime('2026-12-10T08:02:00.000Z', NOW)).toBe('just now');
+    expect(relativeTime('2026-12-10T08:00:00.000Z', NOW)).toBe('2 min ago');
+    expect(relativeTime('2026-12-10T05:00:00.000Z', NOW)).toBe('3 h ago');
+    expect(relativeTime('2026-12-09T08:00:00.000Z', NOW)).toBe('1 day ago');
+    expect(relativeTime('2026-12-05T08:00:00.000Z', NOW)).toBe('5 days ago');
+    expect(relativeTime(undefined, NOW)).toBe('');
+    expect(outcomeLine(source(), NOW, '2026-12-10T08:00:00.000Z')).toBe('Neutralized 2 min ago');
+    expect(outcomeLine(source({ verdict: 'flagged' }), NOW, undefined)).toBe(
+      'Flagged, not changed',
+    );
+    expect(outcomeLine(source({ confirmed: true }), NOW, undefined)).toBe('Reviewed by an agent');
+    expect(outcomeLine(source({ verdict: 'restored' }), NOW, undefined)).toContain('Original');
+    expect(outcomeLine(source({ verdict: 'error' }), NOW, undefined)).toContain('untrusted');
   });
 });

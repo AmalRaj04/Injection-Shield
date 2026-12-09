@@ -36,6 +36,8 @@ export interface SourceState {
     skipped?: string;
   };
   findingsDigest?: Finding[];
+  /** When the first job for this source was queued (panel timeline, U-3). */
+  receivedAt?: string;
   lastScanAt: string;
 }
 
@@ -48,6 +50,8 @@ export interface IssueState {
   firstScannedAt?: string;
   /** Hash of the last gate (property, labels, note) written to Jira; skips identical rewrites. */
   gateHash?: string;
+  /** Last value written to the Shield status field (U-4); rewritten when the verdict differs. */
+  shieldStatus?: 'Clean' | 'Cleaned' | 'Flagged' | 'Restored' | 'Error';
   updatedAt: string;
 }
 

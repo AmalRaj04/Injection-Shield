@@ -27,6 +27,7 @@ export const keys = {
   note: (issueId: string): string => checkKey(`note:${issueId}`),
   backfill: (runId: string): string => checkKey(`backfill:${runId}`),
   demoLast: (): string => 'demo:last',
+  shieldField: (): string => 'field:shield-status',
   scanRecord: (issueId: string, source: string, createdAt: string): string =>
     checkKey(`sr:${issueId}:${source}:${createdAt}`),
   auditEvent: (createdAt: string, id: string): string => checkKey(`ae:${createdAt}:${id}`),

@@ -78,6 +78,25 @@ Spike: webtrigger `spike-actions`, action `shield-spike-ping`, `rovo:mcp`, `rovo
 | Cleanup | Spike removed | pass | Deployed 5.0.0 (major: scopes removed); `forge eligibility` → eligible for Runs on Atlassian again | Re-adding `llm` in Phase 11 will drop eligibility again; record it in the submission notes |
 | UI | Custom UI hello-world, tokens, light/dark | pass | Vite + React + `@atlaskit/tokens`, `view.theme.enable()` before render, 70.7 KB gzipped; your screenshots in light and dark follow the theme | U-2 as written |
 
+## Phase 6 acceptance on the dev site (2026-12-09)
+
+Version 5.1.x, Custom UI issue panel. Your checks on new portal tickets from cust1 (tags, zero-width, link, visible instruction), plus unit/component tests.
+
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC-U2-1 panel renders in light and dark with tokens only | pass | `docs/screenshots/issue-panel-light-before.png`, `issue-panel-dark-after.png`; no hex colours in `static/` |
+| AC-U2-2 axe: no serious violations | pass (tests) | `App.test.tsx` runs axe-core on loading, not protected, clean and findings states |
+| AC-U2-3 no `dangerouslySetInnerHTML` | pass | ESLint `no-restricted-syntax` + `scripts/no-danger.test.ts` |
+| AC-U2-4 bundle ≤ 300 KB gzipped | pass | `npm run check:bundle`: 268.0 KB |
+| AC-U3-1 demo ticket A: AI view shows decoded instruction, people view none | pass | Light screenshot: people column shows only the visible sentence; AI column shows chip `U+E0069 … ×53` and the decoded instruction |
+| AC-U3-2 a segment of the right kind for each rule type | pass (tests) | `src/engine/xray.test.ts`: H1–H6, H8, L1–L3, I1–I4 |
+| AC-U3-3 malicious HTML/JS renders as inert text | pass (tests) | `App.test.tsx`: no `script`/`img` elements created, text shown literally |
+| AC-U4-1 field matches the verdict after every outcome | pass | You: `Cleaned` after scan, `Restored` after restore, `Flagged` kept after Mark reviewed; unit tests in `applyOutcome.test.ts` |
+| AC-U4-2 JQL on the field returns the demo tickets | pass | You ran `"Shield status" in (Flagged, Cleaned)` |
+| Keyboard reachability | pass | You tabbed through chips, toggle and buttons with visible focus |
+| Narrow panel / restore confirm | pass after fix | First run: serif headings, clipped right column at narrow width, restore modal filled the iframe. Fixed (ADS body font, `minmax(min(180px, 100%), 1fr)`, inline confirmation); you re-checked |
+| Portal shows no panel to customers | pass | You checked as cust1 |
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
