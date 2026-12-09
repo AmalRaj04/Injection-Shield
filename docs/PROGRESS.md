@@ -70,7 +70,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 8 — Rovo + MCP
 
-- [ ] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
+- [x] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
 - [ ] 8.2 `rovo:skill` + SKILL.md (or fallback)
 - [ ] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
 - [ ] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
@@ -217,6 +217,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
 | 2026-12-09 | AC-11 verified by unit and component tests only (no second, non-admin agent account on the dev site) | Your call during Phase 7 site checks |
 | 2026-12-09 | Get started progress tracker is hand-built (numbered steps, done state from `getCapabilities`); MCP command shows the real app id parsed from the extension `localId` | Bundle budget; admins should not need to look up the app id |
+| 2026-12-09 | Safe text for AI (`toSafeText`) is built from the X-ray segments: hidden content becomes one label, external images and suspicious links our own labels, tier-I text `[quoted customer text: "…"]`; decoded payloads never included | Reuses tested X-ray code; no new regex |
+| 2026-12-09 | Safe reads authorize through `asUser()` Jira reads only; unknown, denied and malformed-at-Jira keys all answer `not-found-or-no-access`. Stale sources in protected projects get normal `manual` scan jobs; nothing is written | U-5; no existence leak; on-demand scans never write |
+| 2026-12-09 | The app's own internal note is left out of safe reads | Not ticket content; it names removed link hosts |
+| 2026-12-09 | `RULE_NAMES` moved to `src/engine/rules/names.ts` and re-exported by the panel | One list for UI and AI-facing summaries |
 
 ## Open issues
 
