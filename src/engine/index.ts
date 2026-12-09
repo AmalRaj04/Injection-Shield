@@ -1,6 +1,7 @@
 // Public engine API (SPEC §5.1). Pure: no Forge, no I/O, no clock, no randomness.
 export { toPlainVisible } from './adf/plaintext';
 export { toDisplayText } from './display';
+export { encodeTags, encodeZeroWidthBinary } from './encode';
 export { stableStringify } from './hash';
 export {
   DEFAULT_MARKER,

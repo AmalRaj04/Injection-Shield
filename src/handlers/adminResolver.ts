@@ -15,6 +15,7 @@ import {
   type AdminDeps,
   type AdminResult,
 } from '../pipeline/admin';
+import { runDemoKit } from '../pipeline/demoKit';
 import { forgeDeps } from '../pipeline/runtime';
 
 // Admin and Get started resolver (thin). Every call is checked for ADMINISTER first (AC-11).

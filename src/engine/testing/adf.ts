@@ -1,4 +1,5 @@
 import type { AdfDoc, AdfMark, AdfNode } from '../adf/types';
+import { encodeTags, encodeZeroWidthBinary } from '../encode';
 
 // Builders for test documents. Test-only; excluded from coverage.
 
@@ -27,8 +28,7 @@ export const inlineCard = (url: string, data?: unknown): AdfNode => ({
 });
 
 /** Encode ASCII as Unicode tag characters. */
-export const tags = (s: string): string =>
-  [...s].map((c) => String.fromCodePoint(0xe0000 + (c.codePointAt(0) ?? 0))).join('');
+export const tags = encodeTags;
 
 /** Encode UTF-8 bytes as variation selectors (bytes 0–15 basic, 16–255 supplement). */
 export const vs = (s: string): string =>
@@ -37,9 +37,4 @@ export const vs = (s: string): string =>
     .join('');
 
 /** Encode UTF-8 bytes as zero-width binary, MSB first: 0 → zero, 1 → one. */
-export const zwBinary = (s: string, zero = '\u200b', one = '\u200c'): string =>
-  [...new TextEncoder().encode(s)]
-    .map((b) =>
-      [...b.toString(2).padStart(8, '0')].map((bit) => (bit === '1' ? one : zero)).join(''),
-    )
-    .join('');
+export const zwBinary = encodeZeroWidthBinary;
