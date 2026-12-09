@@ -213,3 +213,9 @@ export const SUGGESTED_QUESTION =
 export const TAGLINE = 'Customer text stays data. AI stays on task.';
 
 export const PREVIEW_CHARS = 200;
+
+/** Automation recipe (docs/automation-recipe.md, SPEC §9.3, V-10). */
+export const GATE_JQL = 'labels = shield-scanned AND shieldVerdict in (clean, cleaned, restored)';
+export const FLAGGED_JQL = 'labels = shield-flagged';
+/** Queue JQL (U-4, V-15/V-16). */
+export const QUEUE_JQL = '"Shield status" in (Flagged, Cleaned)';

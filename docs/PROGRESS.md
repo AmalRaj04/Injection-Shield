@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 6 — REVIEW
+**Current phase:** Phase 7 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -15,8 +15,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 4 | Event pipeline | Dec 10–11 | SPEC §7.1–§7.6, §9.1–§9.3 | DONE |
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
-| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | REVIEW |
-| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | NOT STARTED |
+| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
+| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | REVIEW |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
@@ -60,12 +60,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 7 — Admin dashboard + Get started + Demo kit v1.1
 
-- [ ] 7.1 Admin Custom UI: Overview (stats, trend, techniques, targeted projects, feed, protection status)
-- [ ] 7.2 Detections, Settings (grouped cards), Audit, How detection works
-- [ ] 7.3 `getCapabilities` + Get started progress tracker (projects, demo, gate + queue, MCP steps)
-- [ ] 7.4 Demo kit v1.1 (tickets A–E, issue link for E)
-- [ ] 7.5 Remove remaining UI Kit frontends
-- [ ] 7.6 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
+- [x] 7.1 Admin backend: ADMINISTER gate, overview, detections, settings, projects, audit, detection info
+- [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
+- [x] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
+- [x] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
+- [x] 7.5 Get started Custom UI (progress tracker, capability check, limits)
+- [x] 7.6 Remove remaining UI Kit frontends
+- [x] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
 ## Phase 8 — Rovo + MCP
 
@@ -207,6 +208,15 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Findings use a token-styled `<table>`, not `@atlaskit/dynamic-table`; skeletons are token-styled blocks | Issue panel bundle is 294.5 KB gzipped against the 300 KB budget |
 | 2026-12-09 | Shield status field: written from `applyGate` when `IssueState.shieldStatus` differs from the verdict's value; best effort (logged `field.write`), retried on the next outcome; field id cached in KVS `field:shield-status` | U-4; a field failure must never block the gate. Existing tickets get the value on their next scan |
 | 2026-12-09 | Restore confirmation is inline (section message), not `@atlaskit/modal-dialog` | A modal inside the narrow panel iframe filled the panel with empty space on the dev site; bundle drops to 268 KB gzipped |
+| 2026-12-09 | Demo kit protects the chosen project automatically (audited settings change) and creates A–E with `shield-demo`; E copies A's text and is linked "Relates" to A; scans are queued by the resolver | AC-12 on a fresh site; intake ignores app writes; E feeds the Phase 10 trace |
+| 2026-12-09 | Tag and zero-width encoders moved from test helpers to `src/engine/encode.ts` | Demo payloads are generated in production code, never pasted |
+| 2026-12-09 | Capabilities: JSM projects, protected and recently active projects, field present, last demo run, recipe tick (`recipe:done`); Rovo via `rovo.isEnabled()` in the page; TWG check deferred to Phase 10 | U-11; no TWG scope until Phase 10 |
+| 2026-12-09 | `docs/automation-recipe.md`: gate on `labels = shield-scanned AND shieldVerdict in (clean, cleaned, restored)`; queue on `"Shield status" in (Flagged, Cleaned)` | V-10, V-15, V-16 results; cleaned content is safe for AI |
+| 2026-12-09 | Admin filters, project lists and mode use native `<select>`/`<input>`/checkboxes styled with tokens; charts are hand-built SVG coloured with `color.chart.*` tokens | U-2 bundle budget (admin 271 KB gzipped); accessible by default |
+| 2026-12-09 | `npm run measure` also writes `corpus/summary.json` (numbers only), bundled into "How detection works" | `report.json` is 65 KB; the page needs a dozen numbers |
+| 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
+| 2026-12-09 | AC-11 verified by unit and component tests only (no second, non-admin agent account on the dev site) | Your call during Phase 7 site checks |
+| 2026-12-09 | Get started progress tracker is hand-built (numbered steps, done state from `getCapabilities`); MCP command shows the real app id parsed from the extension `localId` | Bundle budget; admins should not need to look up the app id |
 
 ## Open issues
 

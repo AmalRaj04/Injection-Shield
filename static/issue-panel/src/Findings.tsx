@@ -3,7 +3,7 @@ import { token } from '@atlaskit/tokens';
 import React from 'react';
 import type { SourceView } from '../../../src/pipeline/panel';
 import { findingRows } from '../../shared/src/view';
-import { small } from './styles';
+import { small } from '../../shared/src/styles';
 
 const table: React.CSSProperties = {
   width: '100%',

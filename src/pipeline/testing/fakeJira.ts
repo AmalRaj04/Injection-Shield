@@ -47,6 +47,9 @@ export class FakeJira {
   shieldFieldId: string | undefined = 'customfield_10058';
   /** issueId → Shield status value written through the app field API. */
   readonly fieldValues = new Map<string, unknown>();
+  /** Issue links created through `POST /issueLink`: [inwardKey, outwardKey, type]. */
+  readonly links: [string, string, string][] = [];
+  private nextIssue = 30000;
   /** Runs after each successful GET of an issue or comment (to simulate concurrent edits). */
   onRead: ((issue: FakeIssue) => void) | undefined;
 
@@ -143,6 +146,33 @@ export class FakeJira {
             issueTypes: [{ id: '10001' }],
           })
         : empty(404);
+    }
+    if (parts[0] === 'issueLink' && method === 'POST') {
+      const b = body as {
+        type: { name: string };
+        inwardIssue: { key: string };
+        outwardIssue: { key: string };
+      };
+      this.links.push([b.inwardIssue.key, b.outwardIssue.key, b.type.name]);
+      return empty(201);
+    }
+    if (parts[0] === 'issue' && parts[1] === undefined && method === 'POST') {
+      const f = (body as { fields: Record<string, unknown> }).fields;
+      const project = [...this.issues.values()].find(
+        (i) => i.projectId === (f.project as { id: string }).id,
+      );
+      const id = String(this.nextIssue++);
+      const key = `${project?.projectKey ?? 'SHLD'}-${id}`;
+      this.addIssue({
+        id,
+        key,
+        projectId: (f.project as { id: string }).id,
+        projectKey: project?.projectKey ?? 'SHLD',
+        summary: String(f.summary),
+        description: f.description,
+        labels: f.labels as string[],
+      });
+      return json({ id, key }, 201);
     }
     if (parts[0] !== 'issue') return empty(404);
     const issue = this.issues.get(parts[1] ?? '');

@@ -97,6 +97,23 @@ Version 5.1.x, Custom UI issue panel. Your checks on new portal tickets from cus
 | Narrow panel / restore confirm | pass after fix | First run: serif headings, clipped right column at narrow width, restore modal filled the iframe. Fixed (ADS body font, `minmax(min(180px, 100%), 1fr)`, inline confirmation); you re-checked |
 | Portal shows no panel to customers | pass | You checked as cust1 |
 
+## Phase 7 acceptance on the dev site (2026-12-09)
+
+Version 5.3.0, Custom UI admin page and Get started. Your checks on SHLD, plus unit and component tests. Dev variables `SHIELD_DEV_PROJECTS` and `SHIELD_DEV_MODE` unset; protection now comes from saved settings.
+
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC-U2-1 admin and Get started render in light and dark with tokens only | pass | You checked Overview in both themes; no hex colours in `static/` |
+| AC-U2-2 axe: no serious violations | pass (tests) | `static/admin/src/App.test.tsx` (every tab, forbidden, errors) and `static/get-started/src/App.test.tsx` |
+| AC-U2-3 no `dangerouslySetInnerHTML` | pass | ESLint rule + `scripts/no-danger.test.ts` |
+| AC-U2-4 bundle ≤ 300 KB gzipped | pass | `npm run check:bundle`: admin 271.0 KB, get-started 259.7 KB, issue-panel 268.1 KB |
+| Settings save and validation | pass | You saved SHLD + Clean ("Saved"); `not a domain` showed an error |
+| Scanning after dev override removed | pass | You raised a portal request as cust1 after unsetting the variables; the lozenge appeared |
+| AC-12 set up from the UI: protect, demo kit, gate | pass | Get started steps 1–3 done; demo kit created SHLD-46…50 (A–E); you confirmed the expected verdicts and the E→A "relates to" link; recipe tick saved |
+| Overview, Detections, Audit | pass | You checked tiles/trend/techniques after the demo, the Flagged filter and paging, and the settings change and demo run in Audit |
+| AC-11 non-admins are refused | pass (tests) | No second agent account; `src/pipeline/admin.test.ts` rejects non-admins on every resolver, UI tests show "Jira admin rights needed" |
+| Finding the pages | note | Jira lists the admin page under ⚙ → Apps (app section at the bottom of the sidebar); Get started is under Manage apps → app → Get started, not the project's own "Get started" item |
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
