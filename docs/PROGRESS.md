@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 6 — IN PROGRESS
+**Current phase:** Phase 6 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -15,7 +15,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 4 | Event pipeline | Dec 10–11 | SPEC §7.1–§7.6, §9.1–§9.3 | DONE |
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
-| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | IN PROGRESS |
+| 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | REVIEW |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | NOT STARTED |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
@@ -55,8 +55,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 6.3 `getSourceDetail` v1.1 contract (people/AI views before/after, timeline)
 - [x] 6.4 Issue panel: threat card, timeline, source selector, X-ray split view, findings, actions, all states
 - [x] 6.5 Shield status custom field + set value in `applyOutcome` (or fallback)
-- [ ] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
-- [ ] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
+- [x] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
+- [x] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
 
 ## Phase 7 — Admin dashboard + Get started + Demo kit v1.1
 
