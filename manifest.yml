@@ -231,6 +231,53 @@ modules:
           required: true
           description: Up to 100,000 characters
 
+    - key: shield-get-stats
+      name: Get detection statistics
+      function: action-get-stats
+      actionVerb: GET
+      description: >-
+        Counts of scanned, cleaned, flagged and restored tickets, plus top techniques and
+        projects, for the last 7, 30 or 90 days.
+      inputs:
+        days:
+          title: Days
+          type: integer
+          required: false
+          description: 7, 30 or 90; default 7
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Optional service project key
+    - key: shield-list-detections
+      name: List recent detections
+      function: action-list-detections
+      actionVerb: GET
+      description: Recent detections with issue key, verdict, severity and technique.
+      inputs:
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: 1 to 25, default 10
+        verdict:
+          title: Verdict
+          type: string
+          required: false
+          description: cleaned or flagged
+    - key: shield-explain-ticket
+      name: Explain ticket findings
+      function: action-explain-ticket
+      actionVerb: GET
+      description: >-
+        Plain-language explanation of what Injection Shield found on a ticket and what it did.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Defaults to the current ticket
+
   rovo:mcp:
     - key: shield-mcp
       name: Injection Shield
@@ -246,6 +293,23 @@ modules:
       dependencies:
         tools:
           - shield-check-ticket
+
+  rovo:agent:
+    - key: shield-analyst
+      name: Shield Analyst
+      description: Explains Injection Shield detections and trends for your service desk.
+      prompt: resource:shield-prompts;shield-analyst.md
+      conversationStarters:
+        - What attacks did Injection Shield block this week?
+        - Explain the finding on this ticket
+        - Which projects are targeted most?
+        - Is this ticket safe to hand to an AI assistant?
+      followUpPrompt: Suggest two short follow-up questions about the detections.
+      actions:
+        - shield-check-ticket
+        - shield-get-stats
+        - shield-list-detections
+        - shield-explain-ticket
 
   function:
     - key: intake
@@ -274,8 +338,16 @@ modules:
       handler: handlers/actions.safeGetTicketAction
     - key: action-scan-text
       handler: handlers/actions.scanTextAction
+    - key: action-get-stats
+      handler: handlers/actions.getStatsAction
+    - key: action-list-detections
+      handler: handlers/actions.listDetectionsAction
+    - key: action-explain-ticket
+      handler: handlers/actions.explainTicketAction
 
 resources:
+  - key: shield-prompts
+    path: resources/prompts
   - key: issue-panel-ui
     path: static/issue-panel/dist
   - key: admin-ui

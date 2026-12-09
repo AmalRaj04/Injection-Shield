@@ -90,8 +90,8 @@ const MAX_RECORDS = 5000;
 const DAY_MS = 86_400_000;
 
 /** Scan records newer than `from`, newest first, at most MAX_RECORDS. */
-async function recordsSince(
-  deps: AdminDeps,
+export async function recordsSince(
+  deps: Pick<PipelineDeps, 'store'>,
   from: string,
 ): Promise<{ records: ScanRecord[]; capped: boolean }> {
   const records: ScanRecord[] = [];
@@ -123,7 +123,7 @@ function addTo(t: Totals, r: ScanRecord): void {
 /** Pure aggregation, exported for tests. `now` is an ISO timestamp. */
 export function aggregate(
   records: readonly ScanRecord[],
-  days: 7 | 30,
+  days: number,
   now: string,
 ): Omit<Overview, 'mode' | 'projects' | 'capped' | 'days'> {
   const end = Date.parse(now);

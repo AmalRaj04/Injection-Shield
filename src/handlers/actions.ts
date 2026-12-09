@@ -2,6 +2,7 @@ import api from '@forge/api';
 import { at, str } from '../jira/client';
 import { log } from '../lib/log';
 import { checkTicket, safeGetTicket, scanTextTool } from '../pipeline/aiTools';
+import { explainTicket, getStats, listRecentDetections } from '../pipeline/analyst';
 import { forgeDeps } from '../pipeline/runtime';
 import { fail, type SafeReadDeps } from '../pipeline/safeRead';
 
@@ -59,4 +60,31 @@ export async function scanTextAction(payload: unknown, context?: unknown): Promi
     const { settings } = await forgeDeps();
     return scanTextTool({ settings }, { text: at(payload, 'text') });
   });
+}
+
+export async function getStatsAction(payload: unknown, context?: unknown): Promise<unknown> {
+  notePrincipal(payload, context, 'get-stats');
+  return guarded('get-stats', async () =>
+    getStats(await deps(), { days: at(payload, 'days'), projectKey: at(payload, 'projectKey') }),
+  );
+}
+
+export async function listDetectionsAction(payload: unknown, context?: unknown): Promise<unknown> {
+  notePrincipal(payload, context, 'list-detections');
+  return guarded('list-detections', async () =>
+    listRecentDetections(await deps(), {
+      limit: at(payload, 'limit'),
+      verdict: at(payload, 'verdict'),
+    }),
+  );
+}
+
+export async function explainTicketAction(payload: unknown, context?: unknown): Promise<unknown> {
+  notePrincipal(payload, context, 'explain-ticket');
+  return guarded('explain-ticket', async () =>
+    explainTicket(await deps(), {
+      issueKey: at(payload, 'issueKey'),
+      contextIssueKey: at(payload, 'context', 'jira', 'issueKey'),
+    }),
+  );
 }

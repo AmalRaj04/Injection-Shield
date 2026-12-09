@@ -73,7 +73,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
 - [x] 8.2 `rovo:skill` + SKILL.md (or fallback)
 - [x] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
-- [ ] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
+- [x] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
 - [ ] 8.5 Panel "Ask Shield Analyst" (or fallback)
 - [ ] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
 - [ ] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
@@ -222,6 +222,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | The app's own internal note is left out of safe reads | Not ticket content; it names removed link hosts |
 | 2026-12-09 | `RULE_NAMES` moved to `src/engine/rules/names.ts` and re-exported by the panel | One list for UI and AI-facing summaries |
 | 2026-12-09 | Fixed quadratic scans: the tag flag-sequence check and the bidi run check now walk at most 9 / 3 code points. One 40,000-tag run took 27 s, now 23 ms; `src/engine/perf.test.ts` scans a 100 KB single run of every invisible kind in under 2 s | Found while measuring AC-U6-4; also protected the event scan worker (120 s timeout) |
+| 2026-12-09 | Shield Analyst scope: site ADMINISTER, or ADMINISTER_PROJECTS on the filtered project, sees all records; others get records for issues they can browse via one `POST /permissions/check` as the user (≤ 50 issue ids), with a note in the answer | U-7; the bulk check ignores deleted issues where JQL `key in` would fail |
+| 2026-12-09 | Explain output gives technique, severity, status and rule explanation plus intent phrases per rule; never ticket text | AC-U7-2 |
+| 2026-12-09 | Agent icon left out (optional in the manifest) | No icon resource yet; Phase 12 polish |
 
 ## Open issues
 
