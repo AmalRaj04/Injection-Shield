@@ -65,7 +65,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
 - [x] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
 - [x] 7.5 Get started Custom UI (progress tracker, capability check, limits)
-- [ ] 7.6 Remove remaining UI Kit frontends
+- [x] 7.6 Remove remaining UI Kit frontends
 - [ ] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
 ## Phase 8 — Rovo + MCP

@@ -157,13 +157,11 @@ modules:
     - key: shield-admin
       title: Injection Shield
       resource: admin-ui
-      render: native
       resolver:
         function: admin-resolver
     - key: shield-get-started
       title: Get started with Injection Shield
       resource: get-started-ui
-      render: native
       useAsGetStarted: true
       resolver:
         function: admin-resolver
@@ -212,9 +210,9 @@ resources:
   - key: issue-panel-ui
     path: static/issue-panel/dist
   - key: admin-ui
-    path: src/frontend/admin.tsx
+    path: static/admin/dist
   - key: get-started-ui
-    path: src/frontend/getStarted.tsx
+    path: static/get-started/dist
 
 permissions:
   scopes:
