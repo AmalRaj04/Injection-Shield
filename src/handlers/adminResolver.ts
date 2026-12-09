@@ -15,6 +15,7 @@ import {
   type AdminDeps,
   type AdminResult,
 } from '../pipeline/admin';
+import { getCapabilities, setRecipeDone } from '../pipeline/capabilities';
 import { runDemoKit } from '../pipeline/demoKit';
 import { forgeDeps } from '../pipeline/runtime';
 
@@ -58,5 +59,11 @@ resolver.define(
   'getDetectionInfo',
   run('getDetectionInfo', (deps) => getDetectionInfo(deps)),
 );
+resolver.define('runDemoKit', run('runDemoKit', runDemoKit));
+resolver.define(
+  'getCapabilities',
+  run('getCapabilities', (deps) => getCapabilities(deps)),
+);
+resolver.define('setRecipeDone', run('setRecipeDone', setRecipeDone));
 
 export const handler = resolver.getDefinitions();

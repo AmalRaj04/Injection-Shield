@@ -62,7 +62,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 7.1 Admin backend: ADMINISTER gate, overview, detections, settings, projects, audit, detection info
 - [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
-- [ ] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
+- [x] 7.3 `getCapabilities` + gate recipe tick + automation recipe doc
 - [ ] 7.4 Admin Custom UI: Overview, Detections, Settings, Demo kit, Audit, How detection works
 - [ ] 7.5 Get started Custom UI (progress tracker, capability check, limits)
 - [ ] 7.6 Remove remaining UI Kit frontends
@@ -210,6 +210,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Restore confirmation is inline (section message), not `@atlaskit/modal-dialog` | A modal inside the narrow panel iframe filled the panel with empty space on the dev site; bundle drops to 268 KB gzipped |
 | 2026-12-09 | Demo kit protects the chosen project automatically (audited settings change) and creates A–E with `shield-demo`; E copies A's text and is linked "Relates" to A; scans are queued by the resolver | AC-12 on a fresh site; intake ignores app writes; E feeds the Phase 10 trace |
 | 2026-12-09 | Tag and zero-width encoders moved from test helpers to `src/engine/encode.ts` | Demo payloads are generated in production code, never pasted |
+| 2026-12-09 | Capabilities: JSM projects, protected and recently active projects, field present, last demo run, recipe tick (`recipe:done`); Rovo via `rovo.isEnabled()` in the page; TWG check deferred to Phase 10 | U-11; no TWG scope until Phase 10 |
+| 2026-12-09 | `docs/automation-recipe.md`: gate on `labels = shield-scanned AND shieldVerdict in (clean, cleaned, restored)`; queue on `"Shield status" in (Flagged, Cleaned)` | V-10, V-15, V-16 results; cleaned content is safe for AI |
 
 ## Open issues
 
