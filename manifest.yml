@@ -200,6 +200,14 @@ modules:
           required: false
           description: The ticket key, for example SUP-123. Leave empty to use the current ticket.
 
+  rovo:skill:
+    - key: shield-safe-ticket-handling
+      source:
+        dir: resources/skills/safe-ticket-handling
+      dependencies:
+        tools:
+          - shield-check-ticket
+
   function:
     - key: intake
       handler: handlers/intake.handler
