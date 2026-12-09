@@ -79,17 +79,22 @@ export const LIMITS: readonly string[] = [
   'AI that reads a ticket in the seconds before the scan finishes, outside a gated automation, can see the original.',
 ];
 
-/** Loads a resolver result; `reload` fetches again. `null` while loading. */
+/**
+ * Loads a resolver result. `null` until the first result for this payload; `reload` refreshes in
+ * the background and keeps the current data on screen until the new result arrives.
+ */
 export function useResolver<T>(
   name: string,
   payload: Record<string, string | number | boolean>,
 ): [PanelResult<T> | null, () => void] {
   const key = JSON.stringify(payload);
   const [result, setResult] = useState<PanelResult<T> | null>(null);
-  const load = useCallback(() => {
-    setResult(null);
+  const fetchNow = useCallback(() => {
     void call<T>(name, JSON.parse(key) as Record<string, unknown>).then(setResult);
   }, [name, key]);
-  useEffect(load, [load]);
-  return [result, load];
+  useEffect(() => {
+    setResult(null);
+    fetchNow();
+  }, [fetchNow]);
+  return [result, fetchNow];
 }
