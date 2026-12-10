@@ -80,7 +80,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 9 — Attachments + final measurement + Marketplace
 
-- [ ] 9.1 Extractors: text, PDF, DOCX, HTML
+- [x] 9.1 Extractors: text, PDF, DOCX, HTML
 - [ ] 9.2 `processAttachment`; X-ray support for attachment findings
 - [ ] 9.3 Verified: AC-8
 - [ ] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
@@ -227,12 +227,14 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Agent icon left out (optional in the manifest) | No icon resource yet; Phase 12 polish |
 | 2026-12-09 | Panel shows "Ask Shield Analyst" (`rovo.open` with agent `shield-analyst`) only when `rovo.isEnabled()` is true; otherwise, or if opening fails, "Copy question for AI" | V-17/V-23: Rovo is not on amalraj21; the demo site has it |
 | 2026-12-10 | Safe reads fail closed without stored state: rich text showing the removal marker counts as `cleaned` (not safe), and the app's internal note is also recognized by its text | MCP calls ran in the Confluence installation on amalraj21, whose storage is empty; SHLD-46/51 came back `clean` |
+| 2026-12-10 | DOCX document properties: appended as text for the text rules; only values ≥ `hiddenAttrLongChars` (200) are hidden spans | Every DOCX has a short author/title; marking all properties hidden would flag every Word file (SPEC §6.3 said all) |
+| 2026-12-10 | PDF text capped at 500,000 characters (below the 2,000,000 file cap); style parsing without regex except one bounded split | V-9 open issue: a 50-page PDF gave 16.6 M characters in 45 s |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 9 |
+| 2026-12-05 | ~~V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB~~ Addressed in 9.1: 50-page cap, 500 k-char PDF cap, time budget; worker already has `timeoutSeconds: 900` | 9 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 9 (final measurement) |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 7 (demo kit) / 12 (README) |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 12 / 13 |
