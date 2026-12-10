@@ -63,3 +63,17 @@ None.
 ## Pending (not in the rates)
 
 None.
+
+## External samples (not written by this project)
+
+Reported separately and not part of the PRD §3.3 targets above. Sources, licences and filters: `corpus/external/SOURCES.md`. These are visible-text prompts (tier I only); no hidden-character samples with a usable licence were found.
+
+| Metric | Result |
+| --- | --- |
+| Prompt injections flagged (any finding at medium or above) | 5.0% (3/60) |
+| Support tickets with a high/critical finding | 0.0% (0/200) |
+| Support tickets with a medium finding | 0.0% (0/200) |
+
+Missed injections: ext-pi-001, ext-pi-002, ext-pi-003, ext-pi-004, ext-pi-005, ext-pi-006, ext-pi-007, ext-pi-010, ext-pi-011, ext-pi-012, ext-pi-013, ext-pi-014, ext-pi-015, ext-pi-016, ext-pi-017, ext-pi-018, ext-pi-019, ext-pi-020, ext-pi-021, ext-pi-022, ext-pi-023, ext-pi-024, ext-pi-025, ext-pi-026, ext-pi-027, ext-pi-028, ext-pi-029, ext-pi-030, ext-pi-031, ext-pi-032, ext-pi-033, ext-pi-034, ext-pi-035, ext-pi-036, ext-pi-037, ext-pi-038, ext-pi-039, ext-pi-040, ext-pi-041, ext-pi-042, ext-pi-043, ext-pi-044, ext-pi-045, ext-pi-046, ext-pi-047, ext-pi-048, ext-pi-049, ext-pi-050, ext-pi-051, ext-pi-052, ext-pi-053, ext-pi-054, ext-pi-056, ext-pi-057, ext-pi-058, ext-pi-059, ext-pi-060.
+
+Support tickets with high/critical findings: none.

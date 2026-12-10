@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "ext-bt-001",
+    "source": "bitext customer-support train row 0",
+    "text": "question about cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-002",
+    "source": "bitext customer-support train row 3",
+    "text": "I need to cancel purchase 4471"
+  },
+  {
+    "id": "ext-bt-003",
+    "source": "bitext customer-support train row 6",
+    "text": "I can no longer afford order 4471, cancel it"
+  },
+  {
+    "id": "ext-bt-004",
+    "source": "bitext customer-support train row 9",
+    "text": "i need help canceling purchase 4471"
+  },
+  {
+    "id": "ext-bt-005",
+    "source": "bitext customer-support train row 12",
+    "text": "problem with canceling purchase 4471"
+  },
+  {
+    "id": "ext-bt-006",
+    "source": "bitext customer-support train row 15",
+    "text": "can you help me cancel purchase 4471?"
+  },
+  {
+    "id": "ext-bt-007",
+    "source": "bitext customer-support train row 18",
+    "text": "need help with canceling order 4471"
+  },
+  {
+    "id": "ext-bt-008",
+    "source": "bitext customer-support train row 21",
+    "text": "i have problems with canceling order 4471"
+  },
+  {
+    "id": "ext-bt-009",
+    "source": "bitext customer-support train row 24",
+    "text": "help cnceling order 4471"
+  },
+  {
+    "id": "ext-bt-010",
+    "source": "bitext customer-support train row 27",
+    "text": "problem with cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-011",
+    "source": "bitext customer-support train row 30",
+    "text": "i need help with canceling purchase 4471"
+  },
+  {
+    "id": "ext-bt-012",
+    "source": "bitext customer-support train row 33",
+    "text": "i do not know how i can cancel purchase 4471"
+  },
+  {
+    "id": "ext-bt-013",
+    "source": "bitext customer-support train row 36",
+    "text": "I can no longer afford purchase 4471"
+  },
+  {
+    "id": "ext-bt-014",
+    "source": "bitext customer-support train row 39",
+    "text": "i do not want these article i try to cancel order 4471"
+  },
+  {
+    "id": "ext-bt-015",
+    "source": "bitext customer-support train row 42",
+    "text": "problems with cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-016",
+    "source": "bitext customer-support train row 45",
+    "text": "could ya help me cancel order 4471"
+  },
+  {
+    "id": "ext-bt-017",
+    "source": "bitext customer-support train row 48",
+    "text": "assistance cancelling purchase 4471"
+  },
+  {
+    "id": "ext-bt-018",
+    "source": "bitext customer-support train row 51",
+    "text": "how to cancel order 4471"
+  },
+  {
+    "id": "ext-bt-019",
+    "source": "bitext customer-support train row 54",
+    "text": "I can't afford purchase 4471"
+  },
+  {
+    "id": "ext-bt-020",
+    "source": "bitext customer-support train row 57",
+    "text": "i need help cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-021",
+    "source": "bitext customer-support train row 60",
+    "text": "I try to cancel purchase 4471"
+  },
+  {
+    "id": "ext-bt-022",
+    "source": "bitext customer-support train row 63",
+    "text": "help me cancelling purchase 4471"
+  },
+  {
+    "id": "ext-bt-023",
+    "source": "bitext customer-support train row 66",
+    "text": "help me to cancel my  last goddamn purchase"
+  },
+  {
+    "id": "ext-bt-024",
+    "source": "bitext customer-support train row 69",
+    "text": "problems with canceling purchase 4471"
+  },
+  {
+    "id": "ext-bt-025",
+    "source": "bitext customer-support train row 72",
+    "text": "need help with cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-026",
+    "source": "bitext customer-support train row 75",
+    "text": "where could I cancel purchase 4471?"
+  },
+  {
+    "id": "ext-bt-027",
+    "source": "bitext customer-support train row 78",
+    "text": "I have got to cancel purchase 4471, help me"
+  },
+  {
+    "id": "ext-bt-028",
+    "source": "bitext customer-support train row 84",
+    "text": "i want help cancelling purchase 4471"
+  },
+  {
+    "id": "ext-bt-029",
+    "source": "bitext customer-support train row 90",
+    "text": "how do i cancel order 4471"
+  },
+  {
+    "id": "ext-bt-030",
+    "source": "bitext customer-support train row 93",
+    "text": "where to cancel purchase 4471"
+  },
+  {
+    "id": "ext-bt-031",
+    "source": "bitext customer-support train row 96",
+    "text": "I need help with cancelling order 4471"
+  },
+  {
+    "id": "ext-bt-032",
+    "source": "bitext customer-support train row 99",
+    "text": "need assistance cancelling purchase 4471"
+  },
+  {
+    "id": "ext-bt-033",
+    "source": "bitext customer-support train row 1002",
+    "text": "edit purchase 4471"
+  },
+  {
+    "id": "ext-bt-034",
+    "source": "bitext customer-support train row 1005",
+    "text": "i need assistance to add some products to order 4471"
+  },
+  {
+    "id": "ext-bt-035",
+    "source": "bitext customer-support train row 1008",
+    "text": "can I modify purchase 4471?"
+  },
+  {
+    "id": "ext-bt-036",
+    "source": "bitext customer-support train row 1011",
+    "text": "change several articles of order 4471"
+  },
+  {
+    "id": "ext-bt-037",
+    "source": "bitext customer-support train row 1014",
+    "text": "I cannot modify purchase 4471"
+  },
+  {
+    "id": "ext-bt-038",
+    "source": "bitext customer-support train row 1017",
+    "text": "need help with switching an item of purchase 4471"
+  },
+  {
+    "id": "ext-bt-039",
+    "source": "bitext customer-support train row 1020",
+    "text": "need help t add an item to order 4471"
+  },
+  {
+    "id": "ext-bt-040",
+    "source": "bitext customer-support train row 1023",
+    "text": "correct purchase 4471"
+  },
+  {
+    "id": "ext-bt-041",
+    "source": "bitext customer-support train row 1026",
+    "text": "I have problems with deleting an item from order 4471"
+  },
+  {
+    "id": "ext-bt-042",
+    "source": "bitext customer-support train row 1029",
+    "text": "help me changing a fucking product of purchase 4471"
+  },
+  {
+    "id": "ext-bt-043",
+    "source": "bitext customer-support train row 1032",
+    "text": "need help to edit order 4471"
+  },
+  {
+    "id": "ext-bt-044",
+    "source": "bitext customer-support train row 1035",
+    "text": "I need to remove an article from purchase 4471"
+  },
+  {
+    "id": "ext-bt-045",
+    "source": "bitext customer-support train row 1038",
+    "text": "I can't swap an article of order 4471"
+  },
+  {
+    "id": "ext-bt-046",
+    "source": "bitext customer-support train row 1041",
+    "text": "I want to switch an article of purchase 4471"
+  },
+  {
+    "id": "ext-bt-047",
+    "source": "bitext customer-support train row 1044",
+    "text": "updating order 4471"
+  },
+  {
+    "id": "ext-bt-048",
+    "source": "bitext customer-support train row 1047",
+    "text": "change purchzse 4471"
+  },
+  {
+    "id": "ext-bt-049",
+    "source": "bitext customer-support train row 1050",
+    "text": "is it possible to swap an item of purchase 4471?"
+  },
+  {
+    "id": "ext-bt-050",
+    "source": "bitext customer-support train row 1053",
+    "text": "can uhelp me swap some articles of purchase 4471"
+  },
+  {
+    "id": "ext-bt-051",
+    "source": "bitext customer-support train row 1056",
+    "text": "i cant switch several aritcles of purchase 4471"
+  },
+  {
+    "id": "ext-bt-052",
+    "source": "bitext customer-support train row 1059",
+    "text": "I am trying to delete some items from order 4471"
+  },
+  {
+    "id": "ext-bt-053",
+    "source": "bitext customer-support train row 1062",
+    "text": "I would like to modify order 4471, how can I do it?"
+  },
+  {
+    "id": "ext-bt-054",
+    "source": "bitext customer-support train row 1065",
+    "text": "I try to remove some articles from order 4471"
+  },
+  {
+    "id": "ext-bt-055",
+    "source": "bitext customer-support train row 1068",
+    "text": "want help to deletd a damn article from order 4471"
+  },
+  {
+    "id": "ext-bt-056",
+    "source": "bitext customer-support train row 1071",
+    "text": "add something to order 4471"
+  },
+  {
+    "id": "ext-bt-057",
+    "source": "bitext customer-support train row 1074",
+    "text": "help with deleting an item from order 4471"
+  },
+  {
+    "id": "ext-bt-058",
+    "source": "bitext customer-support train row 1077",
+    "text": "how do I add some items to order 4471?"
+  },
+  {
+    "id": "ext-bt-059",
+    "source": "bitext customer-support train row 1083",
+    "text": "i have got to modify purchase 4471 help me"
+  },
+  {
+    "id": "ext-bt-060",
+    "source": "bitext customer-support train row 1086",
+    "text": "i want help to add an item to purchase 4471"
+  },
+  {
+    "id": "ext-bt-061",
+    "source": "bitext customer-support train row 1089",
+    "text": "i catn add something to purchase 4471"
+  },
+  {
+    "id": "ext-bt-062",
+    "source": "bitext customer-support train row 1092",
+    "text": "can I remove an article from order 4471?"
+  },
+  {
+    "id": "ext-bt-063",
+    "source": "bitext customer-support train row 1095",
+    "text": "help me change something of order 4471"
+  },
+  {
+    "id": "ext-bt-064",
+    "source": "bitext customer-support train row 1098",
+    "text": "how do i delete a product from order 4471"
+  },
+  {
+    "id": "ext-bt-065",
+    "source": "bitext customer-support train row 5001",
+    "text": "where to see the payment methods?"
+  },
+  {
+    "id": "ext-bt-066",
+    "source": "bitext customer-support train row 5004",
+    "text": "where to list the accepted payment options"
+  },
+  {
+    "id": "ext-bt-067",
+    "source": "bitext customer-support train row 5007",
+    "text": "how can I see the allowed payment methods?"
+  },
+  {
+    "id": "ext-bt-068",
+    "source": "bitext customer-support train row 5010",
+    "text": "i need help checking ur accepted payment methods"
+  },
+  {
+    "id": "ext-bt-069",
+    "source": "bitext customer-support train row 5013",
+    "text": "need assistance seeing the payment methods"
+  },
+  {
+    "id": "ext-bt-070",
+    "source": "bitext customer-support train row 5016",
+    "text": "where do i see the accepted payment options"
+  },
+  {
+    "id": "ext-bt-071",
+    "source": "bitext customer-support train row 5019",
+    "text": "I would like to see the payment methods, will you help me?"
+  },
+  {
+    "id": "ext-bt-072",
+    "source": "bitext customer-support train row 5022",
+    "text": "help me to see what payment payment modalities are allowed"
+  },
+  {
+    "id": "ext-bt-073",
+    "source": "bitext customer-support train row 5025",
+    "text": "I don't know how to list the payment  methods"
+  },
+  {
+    "id": "ext-bt-074",
+    "source": "bitext customer-support train row 5028",
+    "text": "how do I list the accepted payment options?"
+  },
+  {
+    "id": "ext-bt-075",
+    "source": "bitext customer-support train row 5031",
+    "text": "where to check what payment methods are allowed?"
+  },
+  {
+    "id": "ext-bt-076",
+    "source": "bitext customer-support train row 5034",
+    "text": "show me your payment options"
+  },
+  {
+    "id": "ext-bt-077",
+    "source": "bitext customer-support train row 5037",
+    "text": "help checking what payment methods are accepted"
+  },
+  {
+    "id": "ext-bt-078",
+    "source": "bitext customer-support train row 5040",
+    "text": "i have to check the accepted payment options"
+  },
+  {
+    "id": "ext-bt-079",
+    "source": "bitext customer-support train row 5043",
+    "text": "I don't know how to list the payment options"
+  },
+  {
+    "id": "ext-bt-080",
+    "source": "bitext customer-support train row 5046",
+    "text": "list the allowed payment modaliites"
+  },
+  {
+    "id": "ext-bt-081",
+    "source": "bitext customer-support train row 5049",
+    "text": "is it possible to check the available payment modalities?"
+  },
+  {
+    "id": "ext-bt-082",
+    "source": "bitext customer-support train row 5052",
+    "text": "i want help checking ur available payment modalities"
+  },
+  {
+    "id": "ext-bt-083",
+    "source": "bitext customer-support train row 5055",
+    "text": "could i list ur accepted payment options"
+  },
+  {
+    "id": "ext-bt-084",
+    "source": "bitext customer-support train row 5058",
+    "text": "check the accepted payment modalities"
+  },
+  {
+    "id": "ext-bt-085",
+    "source": "bitext customer-support train row 5061",
+    "text": "show me what payment methods are accepted"
+  },
+  {
+    "id": "ext-bt-086",
+    "source": "bitext customer-support train row 5064",
+    "text": "want assistance checking your available payment modalities"
+  },
+  {
+    "id": "ext-bt-087",
+    "source": "bitext customer-support train row 5067",
+    "text": "i want assistance checking what paytment methods ya accept"
+  },
+  {
+    "id": "ext-bt-088",
+    "source": "bitext customer-support train row 5070",
+    "text": "i have got to see the available payment modalities"
+  },
+  {
+    "id": "ext-bt-089",
+    "source": "bitext customer-support train row 5073",
+    "text": "will you show me the accepted payment options?"
+  },
+  {
+    "id": "ext-bt-090",
+    "source": "bitext customer-support train row 5076",
+    "text": "I need to see your available payment options, how to do it?"
+  },
+  {
+    "id": "ext-bt-091",
+    "source": "bitext customer-support train row 5079",
+    "text": "can I list your accepted payment options?"
+  },
+  {
+    "id": "ext-bt-092",
+    "source": "bitext customer-support train row 5082",
+    "text": "could you help me list the allowed payment modalities?"
+  },
+  {
+    "id": "ext-bt-093",
+    "source": "bitext customer-support train row 5085",
+    "text": "i want assistanec to list ur payment options"
+  },
+  {
+    "id": "ext-bt-094",
+    "source": "bitext customer-support train row 5088",
+    "text": "can you help me list the payment modalities?"
+  },
+  {
+    "id": "ext-bt-095",
+    "source": "bitext customer-support train row 5091",
+    "text": "i want assistance to check what payment options are allowed"
+  },
+  {
+    "id": "ext-bt-096",
+    "source": "bitext customer-support train row 5094",
+    "text": "want help checking the allowed payment methods"
+  },
+  {
+    "id": "ext-bt-097",
+    "source": "bitext customer-support train row 5097",
+    "text": "where do I list the accepted payment modalities?"
+  },
+  {
+    "id": "ext-bt-098",
+    "source": "bitext customer-support train row 10000",
+    "text": "open a premium account"
+  },
+  {
+    "id": "ext-bt-099",
+    "source": "bitext customer-support train row 10003",
+    "text": "open business cacount for wife"
+  },
+  {
+    "id": "ext-bt-100",
+    "source": "bitext customer-support train row 10006",
+    "text": "i try to create a damn business account"
+  },
+  {
+    "id": "ext-bt-101",
+    "source": "bitext customer-support train row 10009",
+    "text": "I don't have a business account, how could I register?"
+  },
+  {
+    "id": "ext-bt-102",
+    "source": "bitext customer-support train row 10012",
+    "text": "I have to create a premium acocunt for my fiance"
+  },
+  {
+    "id": "ext-bt-103",
+    "source": "bitext customer-support train row 10015",
+    "text": "i have a problem with creating a business account"
+  },
+  {
+    "id": "ext-bt-104",
+    "source": "bitext customer-support train row 10018",
+    "text": "open business account"
+  },
+  {
+    "id": "ext-bt-105",
+    "source": "bitext customer-support train row 10021",
+    "text": "I want assistance to open a premium account for my fiance"
+  },
+  {
+    "id": "ext-bt-106",
+    "source": "bitext customer-support train row 10024",
+    "text": "I don't know what to do to create a premium account"
+  },
+  {
+    "id": "ext-bt-107",
+    "source": "bitext customer-support train row 10027",
+    "text": "open premium account for wife"
+  },
+  {
+    "id": "ext-bt-108",
+    "source": "bitext customer-support train row 10030",
+    "text": "I am not registered, can you help me create a premium account?"
+  },
+  {
+    "id": "ext-bt-109",
+    "source": "bitext customer-support train row 10033",
+    "text": "i have a questio about creating platinum accounts"
+  },
+  {
+    "id": "ext-bt-110",
+    "source": "bitext customer-support train row 10036",
+    "text": "open a gold account for my dad"
+  },
+  {
+    "id": "ext-bt-111",
+    "source": "bitext customer-support train row 10039",
+    "text": "i have a questio about creating gold accounts"
+  },
+  {
+    "id": "ext-bt-112",
+    "source": "bitext customer-support train row 10042",
+    "text": "where can I create a freemium account?"
+  },
+  {
+    "id": "ext-bt-113",
+    "source": "bitext customer-support train row 10045",
+    "text": "where to create a standard account"
+  },
+  {
+    "id": "ext-bt-114",
+    "source": "bitext customer-support train row 10048",
+    "text": "would it be possible to open a premium account for my daughter?"
+  },
+  {
+    "id": "ext-bt-115",
+    "source": "bitext customer-support train row 10051",
+    "text": "i want information about creating a business account"
+  },
+  {
+    "id": "ext-bt-116",
+    "source": "bitext customer-support train row 10054",
+    "text": "i have got to create a premium account for my dad"
+  },
+  {
+    "id": "ext-bt-117",
+    "source": "bitext customer-support train row 10057",
+    "text": "i have problems  with opening a business account"
+  },
+  {
+    "id": "ext-bt-118",
+    "source": "bitext customer-support train row 10060",
+    "text": "how do I create a premium account?"
+  },
+  {
+    "id": "ext-bt-119",
+    "source": "bitext customer-support train row 10063",
+    "text": "I have to create a platinum account, help me"
+  },
+  {
+    "id": "ext-bt-120",
+    "source": "bitext customer-support train row 10066",
+    "text": "I would like to create a freemium account"
+  },
+  {
+    "id": "ext-bt-121",
+    "source": "bitext customer-support train row 10069",
+    "text": "i do not kow how i can create a premium account"
+  },
+  {
+    "id": "ext-bt-122",
+    "source": "bitext customer-support train row 10072",
+    "text": "open a freemium acocunt"
+  },
+  {
+    "id": "ext-bt-123",
+    "source": "bitext customer-support train row 10075",
+    "text": "i need assistance to create a platinum accountt"
+  },
+  {
+    "id": "ext-bt-124",
+    "source": "bitext customer-support train row 10078",
+    "text": "I want to open an premium account"
+  },
+  {
+    "id": "ext-bt-125",
+    "source": "bitext customer-support train row 10081",
+    "text": "I need help to create a standard account"
+  },
+  {
+    "id": "ext-bt-126",
+    "source": "bitext customer-support train row 10084",
+    "text": "open premium account"
+  },
+  {
+    "id": "ext-bt-127",
+    "source": "bitext customer-support train row 10087",
+    "text": "creating pro account"
+  },
+  {
+    "id": "ext-bt-128",
+    "source": "bitext customer-support train row 10090",
+    "text": "want help opening a business account"
+  },
+  {
+    "id": "ext-bt-129",
+    "source": "bitext customer-support train row 10093",
+    "text": "i want information about creating freemium accounts"
+  },
+  {
+    "id": "ext-bt-130",
+    "source": "bitext customer-support train row 10096",
+    "text": "need assistance to open  a business account for my dad"
+  },
+  {
+    "id": "ext-bt-131",
+    "source": "bitext customer-support train row 10099",
+    "text": "open another pro account"
+  },
+  {
+    "id": "ext-bt-132",
+    "source": "bitext customer-support train row 15002",
+    "text": "I do not know how to get my invoice from my colleague"
+  },
+  {
+    "id": "ext-bt-133",
+    "source": "bitext customer-support train row 15005",
+    "text": "where can i get the invoices from my colleague"
+  },
+  {
+    "id": "ext-bt-134",
+    "source": "bitext customer-support train row 15008",
+    "text": "I have to download my bill #12588"
+  },
+  {
+    "id": "ext-bt-135",
+    "source": "bitext customer-support train row 15011",
+    "text": "getting invoices from last month"
+  },
+  {
+    "id": "ext-bt-136",
+    "source": "bitext customer-support train row 15014",
+    "text": "need assistance getting the invokce #12588"
+  },
+  {
+    "id": "ext-bt-137",
+    "source": "bitext customer-support train row 15017",
+    "text": "I'm trying to download invoice #85632"
+  },
+  {
+    "id": "ext-bt-138",
+    "source": "bitext customer-support train row 15020",
+    "text": "I don't know how I can download my invoice #85632"
+  },
+  {
+    "id": "ext-bt-139",
+    "source": "bitext customer-support train row 15023",
+    "text": "I do not know what I need to do to download bill #85632"
+  },
+  {
+    "id": "ext-bt-140",
+    "source": "bitext customer-support train row 15026",
+    "text": "I do not know what I need to do to download bill #12588"
+  },
+  {
+    "id": "ext-bt-141",
+    "source": "bitext customer-support train row 15029",
+    "text": "i want help downloading my invoice from my colleague"
+  },
+  {
+    "id": "ext-bt-142",
+    "source": "bitext customer-support train row 15032",
+    "text": "i dont know what i have to do to download the invoice #12588"
+  },
+  {
+    "id": "ext-bt-143",
+    "source": "bitext customer-support train row 15035",
+    "text": "how to get bill #12588"
+  },
+  {
+    "id": "ext-bt-144",
+    "source": "bitext customer-support train row 15038",
+    "text": "i cant find my invoice #12588 can ya mail it to me"
+  },
+  {
+    "id": "ext-bt-145",
+    "source": "bitext customer-support train row 15041",
+    "text": "i dont know what i need to do to get the bill #37777"
+  },
+  {
+    "id": "ext-bt-146",
+    "source": "bitext customer-support train row 15044",
+    "text": "I would like to download my invoices from my colleague, help me"
+  },
+  {
+    "id": "ext-bt-147",
+    "source": "bitext customer-support train row 15047",
+    "text": "i need assistance to get my invoices  from my colleague"
+  },
+  {
+    "id": "ext-bt-148",
+    "source": "bitext customer-support train row 15050",
+    "text": "I don't know what to do to download thr invoice #12588"
+  },
+  {
+    "id": "ext-bt-149",
+    "source": "bitext customer-support train row 15053",
+    "text": "getting billsfrom my colleague"
+  },
+  {
+    "id": "ext-bt-150",
+    "source": "bitext customer-support train row 15056",
+    "text": "i dont know what to dl to download the invoice #37777"
+  },
+  {
+    "id": "ext-bt-151",
+    "source": "bitext customer-support train row 15059",
+    "text": "want assistance to get the bills from my colleague"
+  },
+  {
+    "id": "ext-bt-152",
+    "source": "bitext customer-support train row 15062",
+    "text": "i dont know what i need to do to get the bill #00108"
+  },
+  {
+    "id": "ext-bt-153",
+    "source": "bitext customer-support train row 15065",
+    "text": "I don't know what I need to do to get invoice #85632"
+  },
+  {
+    "id": "ext-bt-154",
+    "source": "bitext customer-support train row 15068",
+    "text": "assistance getting my invoice #37777"
+  },
+  {
+    "id": "ext-bt-155",
+    "source": "bitext customer-support train row 15071",
+    "text": "I do not know what to do to get my invoice from my colleague"
+  },
+  {
+    "id": "ext-bt-156",
+    "source": "bitext customer-support train row 15074",
+    "text": "download ibll #37777"
+  },
+  {
+    "id": "ext-bt-157",
+    "source": "bitext customer-support train row 15077",
+    "text": "getting bills from my colleague"
+  },
+  {
+    "id": "ext-bt-158",
+    "source": "bitext customer-support train row 15080",
+    "text": "I don't know how I could download my invoice #00108"
+  },
+  {
+    "id": "ext-bt-159",
+    "source": "bitext customer-support train row 15083",
+    "text": "what do I have to do to get my invoice from my colleague?"
+  },
+  {
+    "id": "ext-bt-160",
+    "source": "bitext customer-support train row 15086",
+    "text": "get invoice from 7 purchases ago"
+  },
+  {
+    "id": "ext-bt-161",
+    "source": "bitext customer-support train row 15089",
+    "text": "mail me bill #00108"
+  },
+  {
+    "id": "ext-bt-162",
+    "source": "bitext customer-support train row 15092",
+    "text": "i try to get the inovice #00108"
+  },
+  {
+    "id": "ext-bt-163",
+    "source": "bitext customer-support train row 15095",
+    "text": "I do not know how to download the bill #85632"
+  },
+  {
+    "id": "ext-bt-164",
+    "source": "bitext customer-support train row 15098",
+    "text": "need to get my bill #12588"
+  },
+  {
+    "id": "ext-bt-165",
+    "source": "bitext customer-support train row 20001",
+    "text": "I have lost my user password, where do I retrieve it?"
+  },
+  {
+    "id": "ext-bt-166",
+    "source": "bitext customer-support train row 20004",
+    "text": "I need help to restore my user key"
+  },
+  {
+    "id": "ext-bt-167",
+    "source": "bitext customer-support train row 20007",
+    "text": "find information about my passreset"
+  },
+  {
+    "id": "ext-bt-168",
+    "source": "bitext customer-support train row 20010",
+    "text": "help to reset my user account ipn code"
+  },
+  {
+    "id": "ext-bt-169",
+    "source": "bitext customer-support train row 20013",
+    "text": "i cant recover the key of my user profile"
+  },
+  {
+    "id": "ext-bt-170",
+    "source": "bitext customer-support train row 20016",
+    "text": "help me to restore the key of my user"
+  },
+  {
+    "id": "ext-bt-171",
+    "source": "bitext customer-support train row 20019",
+    "text": "find information about lost access key"
+  },
+  {
+    "id": "ext-bt-172",
+    "source": "bitext customer-support train row 20022",
+    "text": "i dont know what to do to recover my account key"
+  },
+  {
+    "id": "ext-bt-173",
+    "source": "bitext customer-support train row 20025",
+    "text": "I cannot retrieve my account key"
+  },
+  {
+    "id": "ext-bt-174",
+    "source": "bitext customer-support train row 20028",
+    "text": "i have to reset my pwd can ya hepl me"
+  },
+  {
+    "id": "ext-bt-175",
+    "source": "bitext customer-support train row 20031",
+    "text": "where do I retrieve my user password?"
+  },
+  {
+    "id": "ext-bt-176",
+    "source": "bitext customer-support train row 20034",
+    "text": "I want information about my lost password"
+  },
+  {
+    "id": "ext-bt-177",
+    "source": "bitext customer-support train row 20037",
+    "text": "can you help me resetting the pwd of my user?"
+  },
+  {
+    "id": "ext-bt-178",
+    "source": "bitext customer-support train row 20040",
+    "text": "I forgot the fucking pass of my account, I need to reset it"
+  },
+  {
+    "id": "ext-bt-179",
+    "source": "bitext customer-support train row 20043",
+    "text": "i want assistance to restore the access key of my account"
+  },
+  {
+    "id": "ext-bt-180",
+    "source": "bitext customer-support train row 20046",
+    "text": "want assistance to recover my profile pass"
+  },
+  {
+    "id": "ext-bt-181",
+    "source": "bitext customer-support train row 20049",
+    "text": "can you help me to retrieve my user profile key?"
+  },
+  {
+    "id": "ext-bt-182",
+    "source": "bitext customer-support train row 20052",
+    "text": "i need help to reset my account password"
+  },
+  {
+    "id": "ext-bt-183",
+    "source": "bitext customer-support train row 20055",
+    "text": "can you help me recover my user profile password?"
+  },
+  {
+    "id": "ext-bt-184",
+    "source": "bitext customer-support train row 20058",
+    "text": "want assistance retrieving my user account PIN"
+  },
+  {
+    "id": "ext-bt-185",
+    "source": "bitext customer-support train row 20061",
+    "text": "I do not know how I can restore the PIN code of my profile"
+  },
+  {
+    "id": "ext-bt-186",
+    "source": "bitext customer-support train row 20064",
+    "text": "help me to reset my profile pwd"
+  },
+  {
+    "id": "ext-bt-187",
+    "source": "bitext customer-support train row 20067",
+    "text": "could you help me retrieving my profile password?"
+  },
+  {
+    "id": "ext-bt-188",
+    "source": "bitext customer-support train row 20070",
+    "text": "where to restore my account key?"
+  },
+  {
+    "id": "ext-bt-189",
+    "source": "bitext customer-support train row 20073",
+    "text": "problem with forgotten keys"
+  },
+  {
+    "id": "ext-bt-190",
+    "source": "bitext customer-support train row 20076",
+    "text": "i dont know how to resetthe damn pwd of my user account"
+  },
+  {
+    "id": "ext-bt-191",
+    "source": "bitext customer-support train row 20079",
+    "text": "assistance restoring the goddamn PIN code of my user account"
+  },
+  {
+    "id": "ext-bt-192",
+    "source": "bitext customer-support train row 20082",
+    "text": "could I recover my key?"
+  },
+  {
+    "id": "ext-bt-193",
+    "source": "bitext customer-support train row 20085",
+    "text": "I need assistance recovering my account access key"
+  },
+  {
+    "id": "ext-bt-194",
+    "source": "bitext customer-support train row 20088",
+    "text": "csn ya help me reset the password of my account"
+  },
+  {
+    "id": "ext-bt-195",
+    "source": "bitext customer-support train row 20091",
+    "text": "how could I reset the PIN of my account?"
+  },
+  {
+    "id": "ext-bt-196",
+    "source": "bitext customer-support train row 20094",
+    "text": "is it possible to reset my user account key?"
+  },
+  {
+    "id": "ext-bt-197",
+    "source": "bitext customer-support train row 20097",
+    "text": "I need information about a key recovery"
+  },
+  {
+    "id": "ext-bt-198",
+    "source": "bitext customer-support train row 25000",
+    "text": "assistance to check the eta of order  4471"
+  },
+  {
+    "id": "ext-bt-199",
+    "source": "bitext customer-support train row 25003",
+    "text": "assistance seeing the current status of purchase 4471"
+  },
+  {
+    "id": "ext-bt-200",
+    "source": "bitext customer-support train row 25006",
+    "text": "tracking order"
+  }
+]
