@@ -16,7 +16,9 @@ export {
   DEFAULT_THRESHOLDS,
   defaultEngineSettings,
 } from './settings';
+export { RULE_NAMES } from './rules/names';
 export { RULES } from './rules/registry';
+export { summarizeFindings, toSafeText, type FindingSummary, type SafeText } from './safeText';
 export { ENGINE_VERSION, RULESET_VERSION } from './version';
 export { toXray } from './xray';
 export type * from './types';

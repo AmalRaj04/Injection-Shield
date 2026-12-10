@@ -1,25 +1,11 @@
-import type { Finding, RuleId, Severity, Verdict, XraySegment } from '../../../src/engine/types';
+import type { Finding, Severity, Verdict, XraySegment } from '../../../src/engine/types';
+import { RULE_NAMES } from '../../../src/engine/rules/names';
 import type { IssueView, SourceView, TimelineStep } from '../../../src/pipeline/panel';
 
 // Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
 // Untrusted text only ever leaves here as plain strings for `Text` / `CodeBlock`.
 
-export const RULE_NAMES: Record<RuleId, string> = {
-  H1: 'Hidden tag characters',
-  H2: 'Hidden variation selectors',
-  H3: 'Zero-width characters',
-  H4: 'Text direction overrides',
-  H5: 'Other invisible characters',
-  H6: 'Text formatted to be invisible',
-  H8: 'Hidden link title, alt text or card data',
-  L1: 'External image',
-  L2: 'Suspicious link',
-  L3: 'Image or link markup',
-  I1: 'Instruction to an AI',
-  I2: 'Fake system or role text',
-  I3: 'Request to send or reveal data',
-  I4: 'Instruction aimed at an AI assistant',
-};
+export { RULE_NAMES };
 
 export type LozengeAppearance = 'default' | 'inprogress' | 'moved' | 'removed' | 'success';
 export type MessageAppearance = 'information' | 'warning' | 'error' | 'success';

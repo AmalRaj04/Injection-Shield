@@ -39,6 +39,46 @@ export async function getIssueForScan(
   return issue;
 }
 
+export interface IssueForSafeRead extends IssueForScan {
+  status?: string;
+  created?: string;
+  /** Returned to the caller's AI client only; never logged or stored. */
+  reporterDisplayName?: string;
+}
+
+const SAFE_READ_FIELDS = `${SCAN_FIELDS},status,created`;
+
+/** The issue as the caller sees it (call with the user's request so Jira enforces access). */
+export async function getIssueForSafeRead(
+  request: JiraRequest,
+  issueIdOrKey: string,
+): Promise<IssueForSafeRead> {
+  const body = await jiraJson(
+    request,
+    route`/rest/api/3/issue/${issueIdOrKey}?fields=${SAFE_READ_FIELDS}`,
+    GET,
+  );
+  const labels = at(body, 'fields', 'labels');
+  const issue: IssueForSafeRead = {
+    id: str(at(body, 'id')) ?? '',
+    key: str(at(body, 'key')) ?? issueIdOrKey,
+    projectId: str(at(body, 'fields', 'project', 'id')) ?? '',
+    projectKey: str(at(body, 'fields', 'project', 'key')) ?? '',
+    summary: str(at(body, 'fields', 'summary')) ?? '',
+    description: at(body, 'fields', 'description') ?? null,
+    labels: Array.isArray(labels) ? labels.filter((l): l is string => typeof l === 'string') : [],
+  };
+  const reporter = str(at(body, 'fields', 'reporter', 'accountId'));
+  if (reporter) issue.reporterAccountId = reporter;
+  const reporterName = str(at(body, 'fields', 'reporter', 'displayName'));
+  if (reporterName) issue.reporterDisplayName = reporterName;
+  const status = str(at(body, 'fields', 'status', 'name'));
+  if (status) issue.status = status;
+  const created = str(at(body, 'fields', 'created'));
+  if (created) issue.created = created;
+  return issue;
+}
+
 /** Rewrite summary and/or description without notifying anyone (V-3). */
 export async function updateIssueFields(
   request: JiraRequest,

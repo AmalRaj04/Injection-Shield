@@ -55,12 +55,17 @@ export function isLetter(cp: number | undefined): boolean {
 const TAG_SEQ_INNER = (cp: number): boolean =>
   (cp >= 0xe0030 && cp <= 0xe0039) || (cp >= 0xe0061 && cp <= 0xe007a);
 
+/** A valid flag sequence holds at most 7 inner tags plus the cancel tag. */
+const MAX_TAG_SEQ = 8;
+
 /** U+1F3F4, then 2–7 tag digits/letters, then U+E007F (subdivision flags such as England). */
 function inEmojiTagSequence(cps: number[], i: number): boolean {
+  // Bounded walks: a longer run can never be a flag, and unbounded walks are quadratic.
   let start = i;
-  while (start > 0 && has(TAGS, cps[start - 1] ?? -1)) start--;
+  while (start > 0 && i - start <= MAX_TAG_SEQ && has(TAGS, cps[start - 1] ?? -1)) start--;
   let end = i;
-  while (end + 1 < cps.length && has(TAGS, cps[end + 1] ?? -1)) end++;
+  while (end + 1 < cps.length && end - i <= MAX_TAG_SEQ && has(TAGS, cps[end + 1] ?? -1)) end++;
+  if (end - start + 1 > MAX_TAG_SEQ) return false;
   if (cps[start - 1] !== 0x1f3f4 || cps[end] !== CANCEL_TAG) return false;
   const inner = end - start;
   if (inner < 2 || inner > 7) return false;
@@ -68,12 +73,13 @@ function inEmojiTagSequence(cps: number[], i: number): boolean {
   return true;
 }
 
-function runLength(cps: number[], i: number, inSet: (cp: number) => boolean): number {
+/** Length of the run around `i`, counted up to `cap` (callers only compare against small limits). */
+function runLength(cps: number[], i: number, inSet: (cp: number) => boolean, cap: number): number {
   let lo = i;
-  while (lo > 0 && inSet(cps[lo - 1] ?? -1)) lo--;
+  while (lo > 0 && i - lo < cap && inSet(cps[lo - 1] ?? -1)) lo--;
   let hi = i;
-  while (hi + 1 < cps.length && inSet(cps[hi + 1] ?? -1)) hi++;
-  return hi - lo + 1;
+  while (hi + 1 < cps.length && hi - i < cap && inSet(cps[hi + 1] ?? -1)) hi++;
+  return Math.min(cap, hi - lo + 1);
 }
 
 function rtlNearby(cps: number[], i: number): boolean {
@@ -124,7 +130,7 @@ export function isAllowed(cps: number[], i: number): boolean {
     return isIdeograph(prev) && !(next !== undefined && has(VS_SUPPLEMENT, next));
   }
   if (has(BIDI_MARKS, cp)) {
-    return rtlNearby(cps, i) || runLength(cps, i, (c) => has(BIDI_MARKS, c)) <= 2;
+    return rtlNearby(cps, i) || runLength(cps, i, (c) => has(BIDI_MARKS, c), 3) <= 2;
   }
   if (has(SOFT_HYPHEN, cp)) {
     return isLetter(prev) && isLetter(next);

@@ -1,5 +1,5 @@
 import { route } from '@forge/api';
-import { at, GET, jiraJson, type JiraRequest } from './client';
+import { at, GET, jiraJson, json, type JiraRequest } from './client';
 
 /**
  * Whether the account can work on issues in the project (an agent). V-5: `permissions/check` is
@@ -18,17 +18,52 @@ export async function isProjectAgent(
   return Array.isArray(body) && body.length > 0;
 }
 
-export type UserPermission = 'EDIT_ISSUES' | 'ADMINISTER' | 'BROWSE_PROJECTS';
+export type UserPermission =
+  | 'EDIT_ISSUES'
+  | 'ADMINISTER'
+  | 'ADMINISTER_PROJECTS'
+  | 'BROWSE_PROJECTS';
 
 /** The calling user's permission (resolvers pass `asUser().requestJira`). */
 export async function userHasPermission(
   userRequest: JiraRequest,
   permission: UserPermission,
-  scope: { issueId?: string } = {},
+  scope: { issueId?: string; projectKey?: string } = {},
 ): Promise<boolean> {
   const path = scope.issueId
     ? route`/rest/api/3/mypermissions?permissions=${permission}&issueId=${scope.issueId}`
-    : route`/rest/api/3/mypermissions?permissions=${permission}`;
+    : scope.projectKey
+      ? route`/rest/api/3/mypermissions?permissions=${permission}&projectKey=${scope.projectKey}`
+      : route`/rest/api/3/mypermissions?permissions=${permission}`;
   const body = await jiraJson(userRequest, path, GET);
   return at(body, 'permissions', permission, 'havePermission') === true;
+}
+
+/**
+ * Which of `issueIds` the calling user can browse (bulk permission check, run as the user).
+ * Deleted or unknown ids are simply absent from the answer.
+ */
+export async function browsableIssueIds(
+  userRequest: JiraRequest,
+  issueIds: readonly string[],
+): Promise<Set<string>> {
+  if (issueIds.length === 0) return new Set();
+  const body = await jiraJson(
+    userRequest,
+    route`/rest/api/3/permissions/check`,
+    json('POST', {
+      projectPermissions: [
+        { permissions: ['BROWSE_PROJECTS'], issues: issueIds.map((id) => Number(id)) },
+      ],
+    }),
+  );
+  const granted = at(body, 'projectPermissions');
+  const ids = new Set<string>();
+  if (Array.isArray(granted)) {
+    for (const g of granted) {
+      const issues = at(g, 'issues');
+      if (Array.isArray(issues)) for (const i of issues) ids.add(String(i));
+    }
+  }
+  return ids;
 }

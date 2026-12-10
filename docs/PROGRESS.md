@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 7 — REVIEW
+**Current phase:** Phase 8 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -16,8 +16,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 5 | Panel backend + restore | Dec 7–8 | SPEC §7.7, §11.1, §11.2 | DONE |
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
-| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | REVIEW |
-| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | NOT STARTED |
+| 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
+| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | REVIEW |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
@@ -58,7 +58,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 6.6 Component tests; axe check; light/dark screenshots in `docs/screenshots/`
 - [x] 6.7 Verified: AC-U2-1…4 (panel), AC-U3-1…3, AC-U4-1…2
 
-## Phase 7 — Admin dashboard + Get started + Demo kit v1.1
+## Phase 7 — Admin dashboard + Get started + Demo kit v1.1 (DONE, merged in PR #9)
 
 - [x] 7.1 Admin backend: ADMINISTER gate, overview, detections, settings, projects, audit, detection info
 - [x] 7.2 Demo kit v1.1 (tickets A–E, issue link for E)
@@ -70,13 +70,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 8 — Rovo + MCP
 
-- [ ] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
-- [ ] 8.2 `rovo:skill` + SKILL.md (or fallback)
-- [ ] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
-- [ ] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
-- [ ] 8.5 Panel "Ask Shield Analyst" (or fallback)
-- [ ] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
-- [ ] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
+- [x] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
+- [x] 8.2 `rovo:skill` + SKILL.md (or fallback)
+- [x] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
+- [x] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
+- [x] 8.5 Panel "Ask Shield Analyst" (or fallback)
+- [x] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
+- [x] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
 
 ## Phase 9 — Attachments + final measurement + Marketplace
 
@@ -217,6 +217,16 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Panel styles moved to `static/shared/src/styles.ts`; shared `useResolver`, `Failure`, `IssueLink` (via `router.open`), `CopyButton`, `LIMITS` in `static/shared/src/ui.tsx` | Same look and states across the three Custom UI resources |
 | 2026-12-09 | AC-11 verified by unit and component tests only (no second, non-admin agent account on the dev site) | Your call during Phase 7 site checks |
 | 2026-12-09 | Get started progress tracker is hand-built (numbered steps, done state from `getCapabilities`); MCP command shows the real app id parsed from the extension `localId` | Bundle budget; admins should not need to look up the app id |
+| 2026-12-09 | Safe text for AI (`toSafeText`) is built from the X-ray segments: hidden content becomes one label, external images and suspicious links our own labels, tier-I text `[quoted customer text: "…"]`; decoded payloads never included | Reuses tested X-ray code; no new regex |
+| 2026-12-09 | Safe reads authorize through `asUser()` Jira reads only; unknown, denied and malformed-at-Jira keys all answer `not-found-or-no-access`. Stale sources in protected projects get normal `manual` scan jobs; nothing is written | U-5; no existence leak; on-demand scans never write |
+| 2026-12-09 | The app's own internal note is left out of safe reads | Not ticket content; it names removed link hosts |
+| 2026-12-09 | `RULE_NAMES` moved to `src/engine/rules/names.ts` and re-exported by the panel | One list for UI and AI-facing summaries |
+| 2026-12-09 | Fixed quadratic scans: the tag flag-sequence check and the bidi run check now walk at most 9 / 3 code points. One 40,000-tag run took 27 s, now 23 ms; `src/engine/perf.test.ts` scans a 100 KB single run of every invisible kind in under 2 s | Found while measuring AC-U6-4; also protected the event scan worker (120 s timeout) |
+| 2026-12-09 | Shield Analyst scope: site ADMINISTER, or ADMINISTER_PROJECTS on the filtered project, sees all records; others get records for issues they can browse via one `POST /permissions/check` as the user (≤ 50 issue ids), with a note in the answer | U-7; the bulk check ignores deleted issues where JQL `key in` would fail |
+| 2026-12-09 | Explain output gives technique, severity, status and rule explanation plus intent phrases per rule; never ticket text | AC-U7-2 |
+| 2026-12-09 | Agent icon left out (optional in the manifest) | No icon resource yet; Phase 12 polish |
+| 2026-12-09 | Panel shows "Ask Shield Analyst" (`rovo.open` with agent `shield-analyst`) only when `rovo.isEnabled()` is true; otherwise, or if opening fails, "Copy question for AI" | V-17/V-23: Rovo is not on amalraj21; the demo site has it |
+| 2026-12-10 | Safe reads fail closed without stored state: rich text showing the removal marker counts as `cleaned` (not safe), and the app's internal note is also recognized by its text | MCP calls ran in the Confluence installation on amalraj21, whose storage is empty; SHLD-46/51 came back `clean` |
 
 ## Open issues
 
@@ -230,4 +240,5 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 12 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
-| 2026-12-08 | MCP action payload: account id not found at `context.principal.accountId` / `context.accountId` | 8 |
+| 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
+| 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |

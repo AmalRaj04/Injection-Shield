@@ -20,6 +20,8 @@ export interface FakeIssue {
   description: unknown;
   labels: string[];
   reporter?: string;
+  reporterName?: string;
+  status?: string;
   created?: string;
   comments: Map<string, FakeComment>;
   properties: Map<string, unknown>;
@@ -175,10 +177,25 @@ export class FakeJira {
       return json({ id, key }, 201);
     }
     if (parts[0] !== 'issue') return empty(404);
-    const issue = this.issues.get(parts[1] ?? '');
+    const issue =
+      this.issues.get(parts[1] ?? '') ??
+      [...this.issues.values()].find((i) => i.key === parts[1]);
     if (!issue) return empty(404);
     const sub = parts[2];
     if (sub === undefined) return this.issueRoute(method, issue, body);
+    if (sub === 'comment' && parts[3] === undefined && method === 'GET') {
+      const max = Number(url.searchParams.get('maxResults') ?? '50');
+      const all = [...issue.comments.values()].reverse();
+      return json({
+        total: all.length,
+        comments: all.slice(0, max).map((c) => ({
+          id: c.id,
+          body: c.body,
+          author: { accountId: c.authorAccountId, displayName: c.authorName },
+          jsdPublic: c.jsdPublic,
+        })),
+      });
+    }
     if (sub === 'comment') return this.commentRoute(method, issue, parts[3], body);
     if (sub === 'properties') {
       const key = parts[3] ?? '';
@@ -202,7 +219,10 @@ export class FakeJira {
           summary: issue.summary,
           description: issue.description,
           labels: issue.labels,
-          ...(issue.reporter ? { reporter: { accountId: issue.reporter } } : {}),
+          ...(issue.reporter
+            ? { reporter: { accountId: issue.reporter, displayName: issue.reporterName } }
+            : {}),
+          ...(issue.status ? { status: { name: issue.status } } : {}),
           project: { id: issue.projectId, key: issue.projectKey },
           ...(issue.created ? { created: issue.created } : {}),
         },
