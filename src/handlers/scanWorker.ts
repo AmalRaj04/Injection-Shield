@@ -25,6 +25,7 @@ async function run(deps: PipelineDeps, job: WorkerJob, attempt: number, t0: numb
     });
     return;
   }
+  if (job.kind === 'scan-attachment') return;
   const res =
     job.kind === 'restore' ? await processRestore(deps, job) : await processConfirm(deps, job);
   log.info('review.done', {

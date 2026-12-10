@@ -50,8 +50,11 @@ export function noteLineFor(source: SourceState): string | undefined {
   }
   if (source.verdict === 'flagged') {
     const parts: string[] = [];
+    const attachment = source.extra?.kind !== undefined;
     if (source.tiers.includes('H') || source.tiers.includes('L')) {
-      parts.push(noteSummary.hiddenTextFlagOnly());
+      parts.push(
+        attachment ? noteSummary.attachmentHiddenText() : noteSummary.hiddenTextFlagOnly(),
+      );
     }
     if (source.tiers.includes('I')) parts.push(noteSummary.instructionFound());
     return parts.length > 0 ? parts.join('; ') : noteSummary.instructionFound();

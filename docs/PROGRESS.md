@@ -81,7 +81,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 9 — Attachments + final measurement + Marketplace
 
 - [x] 9.1 Extractors: text, PDF, DOCX, HTML
-- [ ] 9.2 `processAttachment`; X-ray support for attachment findings
+- [x] 9.2 `processAttachment` (X-ray part in 9.3 below)
 - [ ] 9.3 Verified: AC-8
 - [ ] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
 - [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
@@ -229,6 +229,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | Safe reads fail closed without stored state: rich text showing the removal marker counts as `cleaned` (not safe), and the app's internal note is also recognized by its text | MCP calls ran in the Confluence installation on amalraj21, whose storage is empty; SHLD-46/51 came back `clean` |
 | 2026-12-10 | DOCX document properties: appended as text for the text rules; only values ≥ `hiddenAttrLongChars` (200) are hidden spans | Every DOCX has a short author/title; marking all properties hidden would flag every Word file (SPEC §6.3 said all) |
 | 2026-12-10 | PDF text capped at 500,000 characters (below the 2,000,000 file cap); style parsing without regex except one bounded split | V-9 open issue: a 50-page PDF gave 16.6 M characters in 45 s |
+| 2026-12-10 | Attachments are never cleaned: verdict `flagged` or `clean`. Unsupported (e.g. images) and > 10 MB files are recorded as not scanned and stay `clean`; unreadable files end as `error` (gate stays closed) | FR-NEU-8; images are the most common attachment and must not block every ticket |
+| 2026-12-10 | Safe reads include stored attachment verdicts; AI clients see "Attachment (PDF)", never the customer-chosen filename | A flagged file made the ticket unsafe but check-ticket still said safe |
 
 ## Open issues
 

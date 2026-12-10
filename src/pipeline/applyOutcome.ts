@@ -50,6 +50,8 @@ export interface SourceOutcome {
   receivedAt?: string;
   durationMs: number;
   reason?: string;
+  /** Attachment details (filename, kind, pages, truncated) for the panel. */
+  extra?: SourceState['extra'];
 }
 
 function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: string): SourceState {
@@ -71,7 +73,7 @@ function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: strin
   if (o.origKey) s.origKey = o.origKey;
   else if (!r && prev?.origKey) s.origKey = prev.origKey;
   if (o.authorAccountId) s.author = { accountId: o.authorAccountId, trust: o.trust };
-  if (o.reason) s.extra = { skipped: o.reason };
+  if (o.extra || o.reason) s.extra = { ...o.extra, ...(o.reason ? { skipped: o.reason } : {}) };
   const receivedAt = prev?.receivedAt ?? o.receivedAt;
   if (receivedAt) s.receivedAt = receivedAt;
   return s;
