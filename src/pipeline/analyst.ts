@@ -216,12 +216,12 @@ export async function explainTicket(
   const read = await readTicket(deps, key, { comments: true });
   if ('reason' in read) return read;
   const rows = findingRows(read);
-  const rules = new Set(rows.map((r) => r.ruleId));
+  const rules = new Set(rows.flatMap((r) => (r.ruleId ? [r.ruleId] : [])));
   const intent = [...rules].flatMap((id) => (INTENT[id] ? [INTENT[id]] : []));
-  if (intent.length === 0 && [...rules].some((id) => RULES[id].tier === 'H')) {
+  const hidden = rows.some((r) => !r.ruleId) || [...rules].some((id) => RULES[id].tier === 'H');
+  if (intent.length === 0 && hidden) {
     intent.push('hides text from people that AI tools can still read');
   }
-  const hidden = [...rules].some((id) => RULES[id].tier === 'H');
   const summary =
     rows.length === 0
       ? 'Injection Shield found nothing hidden or aimed at AI in this ticket.'
@@ -247,7 +247,9 @@ export async function explainTicket(
       technique: r.type,
       severity: r.severity,
       status: STATUS_WORDS[r.status] ?? r.status,
-      explanation: RULES[r.ruleId].explanation,
+      explanation: r.ruleId
+        ? RULES[r.ruleId].explanation
+        : 'Injection Shield removed hidden content here earlier; the panel’s X-ray view shows what.',
     })),
     intent,
     nextSteps,

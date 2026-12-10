@@ -1,5 +1,6 @@
 import type { APIResponse, RequestInit, Route } from '@forge/api';
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_MARKER } from '../engine/index';
 import { doc, p, t, tags } from '../engine/testing/adf';
 import type { JiraRequest } from '../jira/client';
 import { writeScanRecord, type ScanRecord } from '../storage/records';
@@ -244,6 +245,31 @@ describe('explainTicket (U-7)', () => {
     const out = JSON.stringify(res);
     expect(out).not.toContain('api keys');
     expect(out).not.toContain('attacker');
+  });
+
+  it('without stored state, explains content Shield removed earlier from its marker', async () => {
+    const { deps, jira } = await setup({ admin: false });
+    jira.addIssue({
+      id: '10051',
+      key: 'SHLD-51',
+      summary: 'Invoice',
+      description: doc(p(t('Invoice will not download.')), p(t(DEFAULT_MARKER))),
+    });
+    const res = await explainTicket(deps, { issueKey: 'SHLD-51' });
+    expect(res).toMatchObject({
+      ok: true,
+      verdict: 'cleaned',
+      safeToActOn: false,
+      summary: expect.stringContaining('hidden from people'),
+      intent: ['hides text from people that AI tools can still read'],
+    });
+    if (!res.ok) return;
+    expect(res.findings).toEqual([
+      expect.objectContaining({
+        source: 'Description',
+        explanation: expect.stringContaining('X-ray'),
+      }),
+    ]);
   });
 
   it('says so when nothing was found', async () => {

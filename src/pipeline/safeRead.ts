@@ -1,8 +1,10 @@
 import {
+  DEFAULT_MARKER,
   RULE_NAMES,
   scanAdf,
   scanText,
   summarizeFindings,
+  toPlainVisible,
   toSafeText,
   type AdfDoc,
   type RuleId,
@@ -12,6 +14,7 @@ import {
 } from '../engine/index';
 import { JiraError, type JiraRequest } from '../jira/client';
 import { listRecentComments, type CommentForScan } from '../jira/comments';
+import { NOTE_LEAD } from '../jira/adfTemplates';
 import { getIssueForSafeRead, type IssueForSafeRead } from '../jira/issues';
 import { contentHash } from '../lib/hash';
 import { log } from '../lib/log';
@@ -82,7 +85,8 @@ interface Source {
 export interface FindingRow {
   source: string;
   type: string;
-  ruleId: RuleId;
+  /** Absent for content Injection Shield removed earlier, known only from its marker. */
+  ruleId?: RuleId;
   severity: Severity;
   /** removed: cleaned in Jira; flagged: left in place; detected: found now, scan queued. */
   status: 'removed' | 'flagged' | 'restored' | 'detected';
@@ -93,6 +97,8 @@ export interface Assessed {
   scan: ScanResult;
   prev: SourceState | undefined;
   fresh: boolean;
+  /** No usable stored state, but the text carries Shield's removal marker. */
+  marked: boolean;
   verdict: Verdict;
   safe: boolean;
 }
@@ -165,7 +171,19 @@ const worst = (vs: readonly Verdict[]): Verdict =>
     'pending',
   );
 
-function assess(src: Source, scan: ScanResult, prev: SourceState | undefined): Assessed {
+/** Rich-text sources that already show Injection Shield's removal marker. */
+function hasMarker(src: Source, markers: readonly string[]): boolean {
+  if (src.format !== 'adf') return false;
+  const plain = toPlainVisible(src.content);
+  return markers.some((m) => plain.includes(m));
+}
+
+function assess(
+  src: Source,
+  scan: ScanResult,
+  prev: SourceState | undefined,
+  markers: readonly string[],
+): Assessed {
   const hash = contentHash(src.content);
   const fresh =
     prev !== undefined &&
@@ -176,10 +194,13 @@ function assess(src: Source, scan: ScanResult, prev: SourceState | undefined): A
     const safe =
       scan.verdictHint === 'clean' &&
       (prev.verdict === 'clean' || (prev.verdict === 'restored' && !!prev.confirmedBy));
-    return { source: src, scan, prev, fresh, verdict: prev.verdict, safe };
+    return { source: src, scan, prev, fresh, marked: false, verdict: prev.verdict, safe };
   }
-  const verdict: Verdict = scan.verdictHint === 'clean' ? 'clean' : 'flagged';
-  return { source: src, scan, prev, fresh: false, verdict, safe: verdict === 'clean' };
+  // Fail closed without stored state (e.g. another product's installation of the app): text that
+  // Shield already cleaned rescans as clean, but its marker shows content was removed.
+  const marked = hasMarker(src, markers);
+  const verdict: Verdict = marked ? 'cleaned' : scan.verdictHint === 'clean' ? 'clean' : 'flagged';
+  return { source: src, scan, prev, fresh: false, marked, verdict, safe: verdict === 'clean' };
 }
 
 /** Read, scan on demand and assess the ticket as the invoking user. Writes nothing to Jira. */
@@ -209,14 +230,18 @@ export async function readTicket(
   const state = await loadState(deps.store, issue.id);
   // Our own internal warning note is not ticket content (and names removed link hosts).
   const note = await deps.store.get<{ commentId: string }>(keys.note(issue.id));
-  const own = comments.filter((c) => c.id !== note?.commentId);
+  const isOwnNote = (c: CommentForScan): boolean =>
+    c.id === note?.commentId ||
+    (c.jsdPublic === false && toPlainVisible(c.body).startsWith(NOTE_LEAD));
+  const own = comments.filter((c) => !isOwnNote(c));
+  const markers = [...new Set([deps.settings.markerText, DEFAULT_MARKER])];
   const sources = sourcesOf(issue, own).map((src) => {
     const ctx = { sourceType: src.sourceType, format: src.format, settings } as const;
     const scan =
       src.format === 'adf'
         ? scanAdf(src.content as AdfDoc, ctx)
         : scanText(src.content as string, ctx);
-    return assess(src, scan, state?.sources[src.sourceKey]);
+    return assess(src, scan, state?.sources[src.sourceKey], markers);
   });
 
   // Close the timing gap: anything not scanned yet goes through the normal pipeline.
@@ -276,6 +301,14 @@ export function findingRows(read: TicketRead): FindingRow[] {
         rows.push({ source: label, type: RULE_NAMES[ruleId], ruleId, severity: sev, status });
       }
       continue;
+    }
+    if (s.marked) {
+      rows.push({
+        source: label,
+        type: 'Hidden content (removed earlier by Injection Shield)',
+        severity: 'high',
+        status: 'removed',
+      });
     }
     for (const f of summarizeFindings(s.scan.findings)) {
       rows.push({

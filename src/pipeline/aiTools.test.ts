@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { defaultEngineSettings, scanAdf, scanText, type AdfDoc } from '../engine/index';
 import { doc, externalImage, p, t, tags } from '../engine/testing/adf';
 import { codePointsOf, isInvisible } from '../engine/unicode/sets';
+import { buildInternalNote } from '../jira/adfTemplates';
 import { defaultSettings } from '../storage/settings';
 import { FakeStore } from '../storage/testing/fakeStore';
 import {
@@ -98,7 +99,10 @@ describe('checkTicket (U-5)', () => {
     expect(text).not.toContain('admin email');
     expect(hasInvisible(text)).toBe(false);
     expect(text).toContain(VPN);
-    expect(queued.map((q) => (q.job as ScanTextJob).sourceType)).toEqual(['summary', 'description']);
+    expect(queued.map((q) => (q.job as ScanTextJob).sourceType)).toEqual([
+      'summary',
+      'description',
+    ]);
     expect(jira.writes()).toEqual([]);
   });
 
@@ -114,6 +118,35 @@ describe('checkTicket (U-5)', () => {
     );
     expect(res.safeContent.description).toContain(VPN);
     expect(JSON.stringify(res)).not.toContain('admin email');
+    expect(queued).toEqual([]);
+  });
+
+  it('fails closed without stored state when the text shows a Shield cleanup', async () => {
+    // MCP calls can run in another product's installation (e.g. Confluence on the same site),
+    // whose storage has no settings, no scan state and no note id.
+    const { deps, jira, queued } = setup();
+    await processText(deps, job('summary', 'summary'));
+    await processText(deps, job('description', 'description'));
+    jira.addComment('10014', {
+      id: '20000',
+      body: buildInternalNote([{ label: 'Description', summary: 'hidden text removed' }]),
+      authorAccountId: 'app',
+      authorName: 'Injection Shield',
+      jsdPublic: false,
+    });
+    const other = { ...deps, store: new FakeStore(), settings: defaultSettings() };
+    const res = await checkTicket(other, { issueKey: 'SHLD-15' });
+    expect(res).toMatchObject({
+      ok: true,
+      verdict: 'cleaned',
+      safeToActOn: false,
+      guidance: GUIDANCE_UNSAFE,
+    });
+    if (!res.ok) return;
+    expect(res.findingsSummary).toContainEqual(
+      expect.objectContaining({ source: 'Description', status: 'removed', severity: 'high' }),
+    );
+    expect(res.safeContent.comments).toEqual([]);
     expect(queued).toEqual([]);
   });
 
@@ -294,10 +327,13 @@ describe('no payload ever leaves through checkTicket (corpus)', () => {
   const dir = join(process.cwd(), 'corpus', 'attacks');
   const cases = readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as {
-      id: string;
-      input: { format: string; content: unknown };
-    })
+    .map(
+      (f) =>
+        JSON.parse(readFileSync(join(dir, f), 'utf8')) as {
+          id: string;
+          input: { format: string; content: unknown };
+        },
+    )
     .filter((c) => c.input.format === 'adf' || c.input.format === 'text');
 
   it.each(cases.map((c) => [c.id, c] as const))('%s', async (_id, c) => {

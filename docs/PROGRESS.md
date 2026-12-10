@@ -226,6 +226,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Explain output gives technique, severity, status and rule explanation plus intent phrases per rule; never ticket text | AC-U7-2 |
 | 2026-12-09 | Agent icon left out (optional in the manifest) | No icon resource yet; Phase 12 polish |
 | 2026-12-09 | Panel shows "Ask Shield Analyst" (`rovo.open` with agent `shield-analyst`) only when `rovo.isEnabled()` is true; otherwise, or if opening fails, "Copy question for AI" | V-17/V-23: Rovo is not on amalraj21; the demo site has it |
+| 2026-12-10 | Safe reads fail closed without stored state: rich text showing the removal marker counts as `cleaned` (not safe), and the app's internal note is also recognized by its text | MCP calls ran in the Confluence installation on amalraj21, whose storage is empty; SHLD-46/51 came back `clean` |
 
 ## Open issues
 
@@ -239,4 +240,5 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 12 (README limitations) |
 | 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
-| 2026-12-08 | MCP action payload: account id not found at `context.principal.accountId` / `context.accountId` | 8 |
+| 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
+| 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |
