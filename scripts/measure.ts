@@ -1,14 +1,16 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   defaultEngineSettings,
   ENGINE_VERSION,
   RULESET_VERSION,
   scanAdf,
+  scanFile,
   scanText,
   type ScanContext,
   type ScanResult,
 } from '../src/engine/index';
+import { extract } from '../src/extractors/index';
 import { loadSet } from './corpus/load';
 import { buildReport, outcomeOf, renderMarkdown } from './corpus/metrics';
 import type { Fixture, FixtureSet } from './corpus/types';
@@ -19,7 +21,7 @@ import type { Fixture, FixtureSet } from './corpus/types';
 const CORPUS = join(import.meta.dirname, '..', 'corpus');
 const SETS: FixtureSet[] = ['attack', 'benign', 'tricky'];
 
-function scan(f: Fixture): ScanResult | null {
+async function scan(f: Fixture): Promise<ScanResult | null> {
   const settings = defaultEngineSettings();
   if (f.input.format === 'adf') {
     const ctx: ScanContext = { sourceType: 'description', format: 'adf', settings };
@@ -28,10 +30,19 @@ function scan(f: Fixture): ScanResult | null {
   if (f.input.format === 'text') {
     return scanText(f.input.text, { sourceType: 'summary', format: 'text', settings });
   }
-  return null;
+  const bytes = new Uint8Array(readFileSync(join(CORPUS, f.input.path)));
+  const file = await extract(f.input.kind, bytes, {
+    thresholds: settings.thresholds,
+    deadline: Date.now() + 60_000,
+    now: Date.now,
+  });
+  return scanFile(file, { sourceType: 'attachment', format: 'file', settings });
 }
 
-const outcomes = SETS.flatMap((set) => loadSet(CORPUS, set).map((f) => outcomeOf(f, scan(f))));
+const outcomes = [];
+for (const set of SETS) {
+  for (const f of loadSet(CORPUS, set)) outcomes.push(outcomeOf(f, await scan(f)));
+}
 const report = buildReport(outcomes, {
   engineVersion: ENGINE_VERSION,
   rulesetVersion: RULESET_VERSION,

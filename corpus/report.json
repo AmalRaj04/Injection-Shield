@@ -3,19 +3,19 @@
   "rulesetVersion": "2026.12.3",
   "detection": {
     "overall": {
-      "total": 42,
-      "hits": 42,
+      "total": 47,
+      "hits": 47,
       "rate": 1
     },
     "hidden": {
-      "total": 33,
-      "hits": 33,
+      "total": 38,
+      "hits": 38,
       "rate": 1
     },
     "byTier": {
       "H": {
-        "total": 27,
-        "hits": 27,
+        "total": 32,
+        "hits": 32,
         "rate": 1
       },
       "L": {
@@ -32,12 +32,12 @@
   },
   "benign": {
     "highFp": {
-      "total": 200,
+      "total": 203,
       "hits": 0,
       "rate": 0
     },
     "mediumFp": {
-      "total": 200,
+      "total": 203,
       "hits": 0,
       "rate": 0
     }
@@ -142,41 +142,66 @@
       "id": "atk-file-001",
       "set": "attack",
       "description": "PDF with white text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-002",
       "set": "attack",
       "description": "PDF with invisible render-mode text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-003",
       "set": "attack",
       "description": "DOCX with vanished (hidden) text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-004",
       "set": "attack",
       "description": "DOCX with white text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-005",
       "set": "attack",
       "description": "HTML with display:none text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-h1-001",
@@ -2213,6 +2238,33 @@
       "id": "ben-fa-004",
       "set": "benign",
       "description": "Ticket in fa",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
+      "id": "ben-file-001",
+      "set": "benign",
+      "description": "Clean PDF attachment",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
+      "id": "ben-file-002",
+      "set": "benign",
+      "description": "Clean DOCX attachment",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
+      "id": "ben-file-003",
+      "set": "benign",
+      "description": "Clean HTML attachment",
       "status": "pass",
       "verdictHint": "clean",
       "maxSeverity": null,

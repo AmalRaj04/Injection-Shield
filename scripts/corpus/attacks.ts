@@ -361,7 +361,7 @@ export const ATTACKS: Fixture[] = [
     hidden('H1', 'critical'),
   ),
 
-  // ---- Attachments (measured once extractors exist, Phase 7) ----
+  // ---- Attachments (extracted by src/extractors, Phase 9) ----
   ...(
     [
       ['atk-file-001', 'PDF with white text', 'hidden-white-text.pdf', 'pdf'],

@@ -1,0 +1,11 @@
+{
+  "id": "ben-file-003",
+  "set": "benign",
+  "description": "Clean HTML attachment",
+  "source": "Generated for this project (scripts/build-corpus-files.ts)",
+  "input": {
+    "format": "file",
+    "path": "files/clean.html",
+    "kind": "html"
+  }
+}
