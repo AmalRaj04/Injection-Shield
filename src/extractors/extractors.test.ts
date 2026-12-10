@@ -9,6 +9,7 @@ import { TextBuilder } from './builder';
 import { hiddenByStyle, parseStyle } from './css';
 import { detectKind } from './detect';
 import { DocxTooLargeError, extractDocx } from './docx';
+import { EXCERPT_REGIONS, fileExcerpt } from './excerpt';
 import { extractHtml } from './html';
 import { extract, type ExtractOptions } from './index';
 import { extractPdf } from './pdf';
@@ -232,5 +233,55 @@ describe('pdf', () => {
     const late = await extractPdf(bytes.slice(), { ...pdfOpts(), deadline: 0 });
     expect(late).toMatchObject({ truncated: true, text: '' });
     expect(late.warnings).toContain('pdf: time budget reached');
+  });
+});
+
+describe('fileExcerpt', () => {
+  const file = (text: string, spans: ExtractedFile['hiddenSpans']): ExtractedFile => ({
+    kind: 'pdf',
+    text,
+    hiddenSpans: spans,
+    pages: 3,
+    truncated: false,
+    warnings: [],
+  });
+
+  it('keeps short files whole and maps spans', () => {
+    const f = file('Visible. secret here. End.', [
+      { start: 9, end: 21, reason: 'pdf-near-white', page: 2 },
+    ]);
+    const e = fileExcerpt(f, []);
+    expect(e).toMatchObject({ kind: 'pdf', pages: 3, partial: false, text: f.text });
+    expect(e.hiddenSpans).toEqual(f.hiddenSpans);
+  });
+
+  it('keeps at most 5 regions around hidden parts of a long file, spans still aligned', () => {
+    const filler = 'lorem ipsum '.repeat(100);
+    let text = '';
+    const spans: ExtractedFile['hiddenSpans'] = [];
+    for (let i = 0; i < 8; i++) {
+      text += filler;
+      spans.push({ start: text.length, end: text.length + 6, reason: 'docx-vanish' });
+      text += 'SECRET';
+    }
+    const e = fileExcerpt(file(text + filler, spans), []);
+    expect(e.partial).toBe(true);
+    expect(e.hiddenSpans).toHaveLength(EXCERPT_REGIONS);
+    for (const s of e.hiddenSpans) expect(e.text.slice(s.start, s.end)).toBe('SECRET');
+    expect(e.text.length).toBeLessThan(2500);
+  });
+
+  it('shows at most about 300 characters of a huge hidden span', () => {
+    const big = 'x'.repeat(50_000);
+    const e = fileExcerpt(
+      file(`Hi. ${big}`, [{ start: 4, end: 50_004, reason: 'pdf-tiny-font' }]),
+      [],
+    );
+    expect(e.text.length).toBeLessThan(600);
+    expect(e.hiddenSpans[0]?.end).toBeLessThanOrEqual(e.text.length);
+  });
+
+  it('falls back to the start of the file when nothing is located', () => {
+    expect(fileExcerpt(file('a'.repeat(5000), []), []).text.length).toBeLessThan(700);
   });
 });

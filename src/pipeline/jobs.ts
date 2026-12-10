@@ -46,6 +46,17 @@ export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob;
 
 const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
 
+/** A source the panel may show or confirm: a text source key or `attachment:<id>`. */
+export function parseReviewKey(
+  key: unknown,
+): { sourceType: TextSourceType | 'attachment'; sourceId: string } | undefined {
+  if (typeof key === 'string' && key.length <= 100 && key.startsWith('attachment:')) {
+    const sourceId = key.slice('attachment:'.length);
+    return /^\d{1,20}$/.test(sourceId) ? { sourceType: 'attachment', sourceId } : undefined;
+  }
+  return parseSourceKey(key);
+}
+
 /** `description:description` → its parts; undefined for anything that is not a text source key. */
 export function parseSourceKey(
   key: unknown,

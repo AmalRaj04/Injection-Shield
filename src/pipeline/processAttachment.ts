@@ -1,4 +1,5 @@
 import { scanFile, type ScanContext, type ScanResult, type Verdict } from '../engine/index';
+import { fileExcerpt } from '../extractors/excerpt';
 import { detectKind, extract, MAX_FILE_BYTES, type FileKind } from '../extractors/index';
 import { downloadAttachment, getAttachmentMeta, type AttachmentMeta } from '../jira/attachments';
 import { orGone } from '../jira/client';
@@ -119,6 +120,7 @@ export async function processAttachment(
     result,
     contentHash: hash,
     durationMs: now() - started,
+    ...(verdict === 'flagged' ? { excerpt: fileExcerpt(extracted, result.findings) } : {}),
     extra: {
       filename: meta.filename,
       kind,

@@ -82,6 +82,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 9.1 Extractors: text, PDF, DOCX, HTML
 - [x] 9.2 `processAttachment` (X-ray part in 9.3 below)
+- [x] 9.3a X-ray for attachments (stored excerpt) and "Mark reviewed" for attachments
 - [ ] 9.3 Verified: AC-8
 - [ ] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
 - [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
@@ -231,6 +232,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | PDF text capped at 500,000 characters (below the 2,000,000 file cap); style parsing without regex except one bounded split | V-9 open issue: a 50-page PDF gave 16.6 M characters in 45 s |
 | 2026-12-10 | Attachments are never cleaned: verdict `flagged` or `clean`. Unsupported (e.g. images) and > 10 MB files are recorded as not scanned and stay `clean`; unreadable files end as `error` (gate stays closed) | FR-NEU-8; images are the most common attachment and must not block every ticket |
 | 2026-12-10 | Safe reads include stored attachment verdicts; AI clients see "Attachment (PDF)", never the customer-chosen filename | A flagged file made the ticket unsafe but check-ticket still said safe |
+| 2026-12-10 | Attachment X-ray from a stored excerpt (≤ 5 regions around findings, ≤ ~300 chars of each hidden part) kept with the findings record; agents can "Mark reviewed" a flagged attachment (no restore) | Resolvers have 25 s and a PDF can take 45 s; without confirm the flagged label could never clear |
 
 ## Open issues
 

@@ -146,7 +146,11 @@ export function threatHeadline(source: SourceView): string {
   const hidden = source.ruleIds.some((r) => r.startsWith('H'));
   if (source.verdict === 'error') return `Injection Shield could not finish scanning ${where}`;
   if (source.verdict === 'restored') return `An agent restored the original text in ${where}`;
-  if (attachment) return 'Attachment contains hidden text (file not changed)';
+  if (attachment) {
+    return hidden
+      ? 'Attachment contains hidden text (file not changed)'
+      : 'Attachment contains instructions aimed at AI (file not changed)';
+  }
   if (source.verdict === 'cleaned') {
     if (hidden) return `Hidden instruction removed from ${where}`;
     if (source.ruleIds.includes('L1')) return 'External image that could leak data removed';

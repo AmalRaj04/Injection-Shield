@@ -1,4 +1,5 @@
 import type { Finding } from '../engine/index';
+import type { FileExcerpt } from '../extractors/excerpt';
 import { keys } from './keys';
 import type { Store } from './store';
 
@@ -8,6 +9,8 @@ export interface StoredFindings {
   findings: Finding[];
   /** Number of findings before truncation. */
   total: number;
+  /** Attachments only: the parts of the file the X-ray shows. */
+  excerpt?: FileExcerpt;
 }
 
 const bytes = (v: unknown): number => Buffer.byteLength(JSON.stringify(v), 'utf8');
@@ -30,8 +33,10 @@ export async function saveFindings(
   issueId: string,
   sourceKey: string,
   findings: readonly Finding[],
+  excerpt?: FileExcerpt,
 ): Promise<StoredFindings> {
   const stored = fitFindings(findings);
+  if (excerpt) stored.excerpt = excerpt;
   await store.set(keys.findings(issueId, sourceKey), stored);
   return stored;
 }

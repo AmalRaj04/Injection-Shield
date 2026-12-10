@@ -153,15 +153,17 @@ describe('getSourceDetail', () => {
       {},
       null,
       { sourceKey: 'x'.repeat(200) },
-      { sourceKey: 'attachment:1' },
+      { sourceKey: 'attachment:abc' },
     ]) {
       expect(await getSourceDetail(deps, '10014', payload)).toMatchObject({
         error: { code: 'invalid-input' },
       });
     }
-    expect(await getSourceDetail(deps, '10014', { sourceKey: 'comment:999' })).toMatchObject({
-      error: { code: 'not-found' },
-    });
+    for (const sourceKey of ['comment:999', 'attachment:1']) {
+      expect(await getSourceDetail(deps, '10014', { sourceKey })).toMatchObject({
+        error: { code: 'not-found' },
+      });
+    }
     const denied = { ...deps, userRequest: userJira({ browse: false, edit: false }).request };
     expect(
       await getSourceDetail(denied, '10014', { sourceKey: 'description:description' }),

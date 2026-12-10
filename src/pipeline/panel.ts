@@ -1,6 +1,7 @@
 import { route } from '@forge/api';
 import {
   scanAdf,
+  scanFile,
   scanText,
   toXray,
   type AdfDoc,
@@ -19,7 +20,7 @@ import { loadOriginal } from '../storage/originals';
 import { toEngineSettings, type Settings } from '../storage/settings';
 import { loadState, type SourceState } from '../storage/state';
 import type { PipelineDeps } from './deps';
-import { parseSourceKey, type ScanTextJob, type TextSourceType } from './jobs';
+import { parseReviewKey, type ScanTextJob, type TextSourceType } from './jobs';
 import { loadSource } from './sources';
 
 // Issue panel resolver logic (SPEC §11.1). The handler passes the issue id from the extension
@@ -77,6 +78,8 @@ export interface SourceDetail {
   aiViewAfter: XraySegment[];
   timeline: { step: TimelineStep; at?: string }[];
   truncated: boolean;
+  /** Attachments: the views show parts of the file; the file itself is never changed. */
+  file?: { kind: string; pages?: number; partial: boolean };
 }
 
 const PREVIEW_CHARS = 300;
@@ -191,9 +194,11 @@ async function knownSource(
   deps: PanelDeps,
   issueId: string,
   payload: unknown,
-): Promise<PanelResult<{ key: string; type: TextSourceType; id: string; state: SourceState }>> {
+): Promise<
+  PanelResult<{ key: string; type: TextSourceType | 'attachment'; id: string; state: SourceState }>
+> {
   const raw = (payload as { sourceKey?: unknown } | null)?.sourceKey;
-  const parsed = parseSourceKey(raw);
+  const parsed = parseReviewKey(raw);
   if (!parsed || typeof raw !== 'string') return fail('invalid-input', 'Unknown source');
   const state = (await loadState(deps.store, issueId))?.sources[raw];
   if (!state) return fail('not-found', 'Unknown source');
@@ -209,6 +214,7 @@ export async function getSourceDetail(
   const known = await knownSource(deps, issueId, payload);
   if (!known.ok) return known;
   const { key, type, id, state } = known.data;
+  if (type === 'attachment') return attachmentDetail(deps, issueId, key, state);
   const current = await loadSource(deps.request, textJob(issueId, type, id));
   if (!current) return fail('not-found', 'Source no longer exists');
   const original = state.origKey ? await loadOriginal(deps.store, state.origKey) : undefined;
@@ -235,6 +241,59 @@ export async function getSourceDetail(
       aiViewAfter: views[3].segments,
       timeline: timelineFor(state),
       truncated: before.truncated || after.truncated || views.some((v) => v.truncated),
+    },
+  };
+}
+
+/** X-ray for an attachment from the excerpt stored at scan time (never re-downloads the file). */
+async function attachmentDetail(
+  deps: PanelDeps,
+  issueId: string,
+  key: string,
+  state: SourceState,
+): Promise<PanelResult<SourceDetail>> {
+  const stored = await loadFindings(deps.store, issueId, key);
+  const excerpt = stored?.excerpt;
+  const base = {
+    sourceKey: key,
+    label: state.label,
+    verdict: state.verdict,
+    confirmed: state.confirmedBy !== undefined,
+    findings: stored?.findings ?? state.findingsDigest ?? [],
+    timeline: timelineFor(state),
+  };
+  if (!excerpt) {
+    return {
+      ok: true,
+      data: {
+        ...base,
+        peopleView: [],
+        aiView: [],
+        peopleViewAfter: [],
+        aiViewAfter: [],
+        truncated: false,
+        file: { kind: state.extra?.kind ?? 'file', partial: true },
+      },
+    };
+  }
+  const result = scanFile(
+    { ...excerpt, truncated: false, warnings: [] },
+    { sourceType: 'attachment', format: 'file', settings: toEngineSettings(deps.settings) },
+  );
+  const people = toXray(result.units, result.findings, { mode: 'people' });
+  const ai = toXray(result.units, result.findings, { mode: 'ai' });
+  const file: SourceDetail['file'] = { kind: excerpt.kind, partial: excerpt.partial };
+  if (excerpt.pages !== undefined) file.pages = excerpt.pages;
+  return {
+    ok: true,
+    data: {
+      ...base,
+      peopleView: people.segments,
+      aiView: ai.segments,
+      peopleViewAfter: people.segments,
+      aiViewAfter: ai.segments,
+      truncated: people.truncated || ai.truncated,
+      file,
     },
   };
 }

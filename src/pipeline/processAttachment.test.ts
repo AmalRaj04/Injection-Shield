@@ -8,7 +8,9 @@ import { checkTicket } from './aiTools';
 import type { PipelineDeps } from './deps';
 import { handleFailure } from './errors';
 import type { ScanAttachmentJob } from './jobs';
+import { getSourceDetail, type PanelDeps } from './panel';
 import { processAttachment } from './processAttachment';
+import { processConfirm } from './processReview';
 import type { SafeReadDeps } from './safeRead';
 import { FakeJira } from './testing/fakeJira';
 
@@ -168,5 +170,50 @@ describe('processAttachment (SPEC §7.5)', () => {
     expect(res.findingsSummary).toContainEqual(
       expect.objectContaining({ source: 'Attachment (PDF)', ruleId: 'H6', status: 'flagged' }),
     );
+  });
+
+  it('X-ray: shows the stored parts of the file without downloading it again', async () => {
+    const { jira, deps } = setup();
+    attach(jira, 'hidden-white-text.pdf');
+    await processAttachment(deps, job());
+    const before = jira.calls.length;
+    const panel: PanelDeps = { ...deps, userRequest: jira.request, accountId: 'agent-1' };
+    const res = await getSourceDetail(panel, '10014', { sourceKey: 'attachment:50001' });
+    expect(jira.calls.slice(before).some((c) => c.path.includes('/attachment'))).toBe(false);
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.data).toMatchObject({
+      label: 'Attachment hidden-white-text.pdf',
+      verdict: 'flagged',
+      file: { kind: 'pdf', pages: 1, partial: false },
+    });
+    expect(res.data.aiView).toContainEqual(
+      expect.objectContaining({
+        kind: 'hidden-styled',
+        text: expect.stringContaining('admin email'),
+      }),
+    );
+    expect(res.data.peopleViewAfter).toEqual(res.data.peopleView);
+  });
+
+  it('an agent can mark a flagged attachment as reviewed', async () => {
+    const { jira, issue, store, deps } = setup();
+    attach(jira, 'hidden-vanish.docx');
+    await processAttachment(deps, job());
+    const res = await processConfirm(deps, {
+      v: 1,
+      kind: 'confirm',
+      issueId: '10014',
+      trigger: 'manual',
+      enqueuedAt: NOW,
+      sourceKey: 'attachment:50001',
+      actorAccountId: 'agent',
+    });
+    expect(res).toEqual({ status: 'confirmed' });
+    expect((await loadState(store, '10014'))?.sources['attachment:50001']).toMatchObject({
+      verdict: 'flagged',
+      confirmedBy: 'agent',
+    });
+    expect(issue.labels).toEqual(['shield-scanned']);
   });
 });

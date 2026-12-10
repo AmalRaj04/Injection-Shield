@@ -19,6 +19,7 @@ import {
   type IssueState,
   type SourceState,
 } from '../storage/state';
+import type { FileExcerpt } from '../extractors/excerpt';
 import type { PipelineDeps } from './deps';
 import { applyGate } from './gate';
 import type { ScanTextJob } from './jobs';
@@ -52,6 +53,8 @@ export interface SourceOutcome {
   reason?: string;
   /** Attachment details (filename, kind, pages, truncated) for the panel. */
   extra?: SourceState['extra'];
+  /** Attachment parts for the X-ray, stored with the findings. */
+  excerpt?: FileExcerpt;
 }
 
 function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: string): SourceState {
@@ -90,7 +93,8 @@ export async function applyOutcome(deps: PipelineDeps, o: SourceOutcome): Promis
     emptyState({ issueId: o.issue.id, issueKey: o.issue.key, projectKey: o.issue.projectKey }, now);
   const next = withSource(state, o.sourceKey, sourceState(o, state.sources[o.sourceKey], now), now);
   await saveState(deps.store, next);
-  if (o.result) await saveFindings(deps.store, o.issue.id, o.sourceKey, o.result.findings);
+  if (o.result)
+    await saveFindings(deps.store, o.issue.id, o.sourceKey, o.result.findings, o.excerpt);
   await writeScanRecord(deps.store, {
     issueId: o.issue.id,
     issueKey: o.issue.key,

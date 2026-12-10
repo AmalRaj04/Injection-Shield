@@ -1,11 +1,19 @@
 import type { AdfDoc } from '../engine/index';
+import { orGone } from '../jira/client';
+import { getIssueForScan } from '../jira/issues';
 import { contentHash } from '../lib/hash';
 import { writeAuditEvent } from '../storage/audit';
 import { loadOriginal } from '../storage/originals';
 import { loadState } from '../storage/state';
 import { applySourcePatch } from './applyOutcome';
 import type { PipelineDeps } from './deps';
-import { parseSourceKey, type ConfirmJob, type RestoreJob, type ScanTextJob } from './jobs';
+import {
+  parseReviewKey,
+  parseSourceKey,
+  type ConfirmJob,
+  type RestoreJob,
+  type ScanTextJob,
+} from './jobs';
 import { loadSource, writeSource } from './sources';
 
 // Restore and confirm jobs (SPEC §7.7). Both run on the per-issue queue, so no scan of the same
@@ -71,10 +79,25 @@ export async function processRestore(deps: PipelineDeps, job: RestoreJob): Promi
 }
 
 export async function processConfirm(deps: PipelineDeps, job: ConfirmJob): Promise<ReviewResult> {
-  const scanJob = textJob(job);
+  const parsed = parseReviewKey(job.sourceKey);
   const prev = (await loadState(deps.store, job.issueId))?.sources[job.sourceKey];
-  if (!scanJob || !prev) return { status: 'skipped', reason: 'unknown-source' };
-  const current = await loadSource(deps.request, scanJob);
+  if (!parsed || !prev) return { status: 'skipped', reason: 'unknown-source' };
+  // Attachments are never changed, so only the issue must still exist.
+  const scanJob = textJob(job);
+  const current = scanJob
+    ? await loadSource(deps.request, scanJob)
+    : await orGone(getIssueForScan(deps.request, job.issueId)).then((issue) =>
+        issue
+          ? {
+              issue: {
+                id: issue.id,
+                key: issue.key,
+                projectKey: issue.projectKey,
+                labels: issue.labels,
+              },
+            }
+          : undefined,
+      );
   if (!current) return { status: 'gone' };
   const now = deps.clock();
   await writeAuditEvent(deps.store, {
@@ -87,8 +110,8 @@ export async function processConfirm(deps: PipelineDeps, job: ConfirmJob): Promi
   await applySourcePatch(deps, {
     issue: current.issue,
     sourceKey: job.sourceKey,
-    sourceType: scanJob.sourceType,
-    sourceId: scanJob.sourceId,
+    sourceType: parsed.sourceType,
+    sourceId: parsed.sourceId,
     trigger: job.trigger,
     action: 'confirmed',
     patch: { confirmedBy: job.actorAccountId, confirmedAt: now },

@@ -9,6 +9,21 @@ import { row, skeleton, small, split, stack } from '../../shared/src/styles';
 import { Timeline } from './Timeline';
 import { XrayColumn } from './Xray';
 
+const KINDS: Record<string, string> = {
+  pdf: 'PDF',
+  docx: 'Word file',
+  html: 'HTML file',
+  text: 'text file',
+};
+
+/** Plain words for the attachment X-ray header; files are never changed. */
+export function fileNote(file: NonNullable<SourceDetail['file']>): string {
+  const what = KINDS[file.kind] ?? 'file';
+  const pages = file.pages ? ` (${file.pages} page${file.pages === 1 ? '' : 's'})` : '';
+  const part = file.partial ? ' Showing the parts around what was found.' : '';
+  return `File not changed: Injection Shield never edits attachments. ${what}${pages}.${part}`;
+}
+
 export function SourcePanel(props: {
   source: SourceView;
   canEdit: boolean;
@@ -48,17 +63,21 @@ export function SourcePanel(props: {
       ) : (
         <>
           <Timeline steps={detail.data.timeline} />
-          <div style={row}>
-            <Toggle
-              id={`after-${source.sourceKey}`}
-              label="Show after cleaning"
-              isChecked={after}
-              onChange={() => setAfter(!after)}
-            />
-            <label htmlFor={`after-${source.sourceKey}`} style={small}>
-              {after ? 'After cleaning (current content)' : 'Before cleaning (as received)'}
-            </label>
-          </div>
+          {detail.data.file ? (
+            <span style={small}>{fileNote(detail.data.file)}</span>
+          ) : (
+            <div style={row}>
+              <Toggle
+                id={`after-${source.sourceKey}`}
+                label="Show after cleaning"
+                isChecked={after}
+                onChange={() => setAfter(!after)}
+              />
+              <label htmlFor={`after-${source.sourceKey}`} style={small}>
+                {after ? 'After cleaning (current content)' : 'Before cleaning (as received)'}
+              </label>
+            </div>
+          )}
           <div style={split}>
             <XrayColumn
               title="What people see"

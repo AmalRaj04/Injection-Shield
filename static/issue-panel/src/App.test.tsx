@@ -186,6 +186,65 @@ describe('issue panel states', () => {
     );
   });
 
+  it('attachment: file note instead of the cleaning toggle, no restore, axe clean', async () => {
+    const h6: Finding = {
+      ...finding,
+      id: 'H6:0:71:124',
+      ruleId: 'H6',
+      revealed: undefined,
+      neutralizable: false,
+    };
+    serve(
+      {
+        ok: true,
+        data: issueView({
+          issueVerdict: 'flagged',
+          sources: [
+            source({
+              sourceKey: 'attachment:50001',
+              label: 'Attachment invoice.pdf',
+              verdict: 'flagged',
+              ruleIds: ['H6'],
+              findings: [h6],
+              canRestore: false,
+              revealedPreview: undefined,
+            }),
+          ],
+        }),
+      },
+      {
+        ok: true,
+        data: {
+          ...detail,
+          sourceKey: 'attachment:50001',
+          label: 'Attachment invoice.pdf',
+          verdict: 'flagged',
+          findings: [h6],
+          peopleView: [{ kind: 'text', text: 'Signed invoice attached.' }],
+          aiView: [
+            { kind: 'text', text: 'Signed invoice attached.' },
+            { kind: 'hidden-styled', text: XSS, findingId: h6.id },
+          ],
+          peopleViewAfter: [{ kind: 'text', text: 'Signed invoice attached.' }],
+          aiViewAfter: [{ kind: 'text', text: 'Signed invoice attached.' }],
+          file: { kind: 'pdf', pages: 2, partial: true },
+        },
+      },
+    );
+    const c = await renderApp();
+    expect(screen.getByText('Attachment contains hidden text (file not changed)')).toBeTruthy();
+    expect(
+      screen.getByText(
+        /File not changed: Injection Shield never edits attachments\. PDF \(2 pages\)\./,
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByLabelText('Show after cleaning')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Restore original' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Mark reviewed' })).toBeTruthy();
+    expect(c.querySelector('script, img')).toBeNull();
+    expect(await serious(c)).toEqual([]);
+  });
+
   it('hides edit actions without edit permission', async () => {
     serve({ ok: true, data: issueView({ canEdit: false }) });
     await renderApp();
