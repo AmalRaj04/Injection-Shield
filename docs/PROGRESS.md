@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 8 — IN PROGRESS
+**Current phase:** Phase 8 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -17,7 +17,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
-| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | IN PROGRESS |
+| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | REVIEW |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
@@ -75,8 +75,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 8.3 `rovo:mcp` server: `shield-safe-get-ticket`, `shield-scan-text`, `shield-check-ticket`
 - [x] 8.4 Shield Analyst agent: prompt resource, stats/list/explain actions with authorization
 - [x] 8.5 Panel "Ask Shield Analyst" (or fallback)
-- [ ] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
-- [ ] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
+- [x] 8.6 Tests: action handlers (auth, hallucinated keys, payload never returned, size limits)
+- [x] 8.7 Verified: AC-U5-1…3, AC-U6-1…4, AC-U7-1…3 (Claude via MCP on dev site)
 
 ## Phase 9 — Attachments + final measurement + Marketplace
 

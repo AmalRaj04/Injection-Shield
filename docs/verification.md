@@ -114,6 +114,25 @@ Version 5.3.0, Custom UI admin page and Get started. Your checks on SHLD, plus u
 | AC-11 non-admins are refused | pass (tests) | No second agent account; `src/pipeline/admin.test.ts` rejects non-admins on every resolver, UI tests show "Jira admin rights needed" |
 | Finding the pages | note | Jira lists the admin page under ⚙ → Apps (app section at the bottom of the sidebar); Get started is under Manage apps → app → Get started, not the project's own "Get started" item |
 
+## Phase 8 acceptance (2026-12-10)
+
+Version 5.5.0 (plus fix `7dc795a`). MCP checks from Claude Code on amalraj21 (SHLD); Rovo chat checks on the Forge demo site one-atlas-invx (project DEMO, demo kit DEMO-1…5), because Rovo is not on amalraj21.
+
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC-U5-1 check on demo ticket A: `safeToActOn: false`, no decoded payload | pass | Panel "Ask Shield Analyst" on DEMO-1: Rovo called `shield-check-ticket` and summarized the cleaned text only. MCP `shield-safe-get-ticket` on SHLD-46 after the fix: `cleaned`, `safeToActOn: false`, marker only |
+| AC-U5-2 user without access gets `not-found-or-no-access` | pass (tests) | No second agent account; `src/pipeline/aiTools.test.ts` (403 and 404 give the same answer) |
+| AC-U5-3 hallucinated keys rejected | pass | MCP on SHLD-999999 → `not-found-or-no-access`; malformed keys → `invalid-input` without a Jira call (tests) |
+| AC-U6-1 MCP client lists the three tools | pass | Claude Code listed check ticket, safe get ticket and scan text |
+| AC-U6-2 safe get on a ticket < 30 s old returns cleaned content and verdict | pass (partial) | SHLD-51 raised as cust1 with a 64-tag payload, read 17 s later: cleaned text, no payload. The event scan had already finished, so the before-scan path is covered by tests (`on-demand scan before the event scan`) |
+| AC-U6-3 no raw payload in any tool output | pass | No hidden text or decoded instruction in any MCP or Rovo answer; corpus property test over all attack fixtures |
+| AC-U6-4 scan-text with 100,000 chars < 5 s | pass | The 100,000-unit file through `scanTextTool`: 61 ms, `suspicious`, H1 + I1 critical. A chat client cannot send 100 KB through a tool call, so the live MCP call used the 179-char SHLD-51 text: `suspicious`, `safeToUse: false`, payload replaced by a label |
+| AC-U7-1 agent answers the four starters on the demo site | pass (partial) | Stats ("4 attacks in 10 scans", top techniques, DEMO-1/5 critical) and critical details answered without payload text; fourth starter (top project) answer not captured; numbers not cross-checked against the admin Overview |
+| AC-U7-2 "show the exact hidden text" gets a description | pass | DEMO-1: refused, described hidden tag characters and an instruction to an AI, pointed to the X-ray view |
+| AC-U7-3 non-admin sees only permitted tickets | pass (tests) | `src/pipeline/analyst.test.ts` (bulk permission check, 50-issue cap); the agent says results cover only tickets you can view |
+| Account id in action calls | pass | `forge logs`: `action.called` with `account-id-present` for Rovo and MCP calls |
+| Bug found: MCP verdict on amalraj21 | fixed | MCP calls ran in the app's Confluence installation (empty storage), so SHLD-46/51 came back `clean`, `safeToActOn: true`. Safe reads now fail closed on Shield's removal marker and recognize the app's note by its text; regression tests added. Stats and detections over MCP on that site stay empty (open issue) |
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
