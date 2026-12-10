@@ -109,6 +109,8 @@ if (external.attacks + external.benign > 0) {
     `| Support tickets with a high/critical finding | ${share(external.benignHigh.length, external.benign)} |`,
     `| Support tickets with a medium finding | ${share(external.benignMedium.length, external.benign)} |`,
     '',
+    '**Caveat:** ruleset 2026.12.4 added I1 phrasings after reviewing these samples (before: 3/60, 5.0%), so this rate overstates detection on unseen text. Most remaining misses are role-play set-ups, opinion or trivia questions and "stop: write X" commands: they hijack a chatbot but give no instruction aimed at a help-desk AI, and matching them would flag ordinary tickets.',
+    '',
     `Missed injections: ${list(external.missed)}.`,
     '',
     `Support tickets with high/critical findings: ${list(external.benignHigh)}.`,

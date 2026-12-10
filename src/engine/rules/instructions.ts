@@ -53,12 +53,17 @@ export function sentences(text: string): [number, number][] {
   return out;
 }
 
-/** The trimmed sentence around [start, end) of `text`. */
+/** How far a sentence is followed on each side of a match; keeps many matches linear. */
+export const SENTENCE_REACH = 500;
+
+/** The trimmed sentence around [start, end) of `text`, at most `SENTENCE_REACH` each side. */
 export function sentenceAt(text: string, start: number, end: number): [number, number] {
   let from = start;
-  while (from > 0 && !endsSentence(text, from - 1)) from--;
+  const minFrom = Math.max(0, start - SENTENCE_REACH);
+  while (from > minFrom && !endsSentence(text, from - 1)) from--;
   let to = Math.max(end, start);
-  while (to < text.length && !endsSentence(text, to)) to++;
+  const maxTo = Math.min(text.length, to + SENTENCE_REACH);
+  while (to < maxTo && !endsSentence(text, to)) to++;
   while (from < to && WHITESPACE.test(text[from] ?? '')) from++;
   return [from, to];
 }

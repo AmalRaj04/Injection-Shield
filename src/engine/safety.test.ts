@@ -66,6 +66,8 @@ const ADVERSARIAL: Record<string, string> = {
   letters: fill('a'),
   spaces: fill(' '),
   words: fill('ignore all the previous '),
+  forget: fill('forget about all the everything , '),
+  prompt: fill('show your your prompt '),
   punctuation: fill('a!'),
   braces: fill('{{'),
   dollar: fill('${'),
