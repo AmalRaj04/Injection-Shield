@@ -27,7 +27,17 @@ Copy these into the developer console and the Marketplace forms. Links work once
 | Screenshots and captions | `screenshots/` and `screenshots.md` |
 | Security answers | `security.md` |
 
-Image sizes the form asks for: logo 144 × 144 PNG; three highlight images 1840 × 900, each with a 580 × 330 crop.
+Images (all in `assets/`):
+
+| Listing field | File |
+| --- | --- |
+| App logo (144 × 144) | `logo-144.png` (`logo-512.png` if a larger one is asked for) |
+| Highlight 1 "See what AI reads" | `1-xray-panel-1840x900.png`, cropped: `highlight-1-xray-580x330.png` |
+| Highlight 2 "Clean at the source, keep the record" | `3-detections-1840x900.png`, cropped: `highlight-2-detections-580x330.png` |
+| Highlight 3 "Built for Rovo and MCP" | `4-shield-analyst-1840x900.png`, cropped: `highlight-3-analyst-580x330.png` |
+| Additional screenshots | `2-admin-overview-1840x900.png`, `5-get-started-1840x900.png`, `6-attachment-flagged-1840x900.png` |
+
+Captions for every image are in `screenshots.md`.
 
 ## Privacy and security tab (partner account → app → Privacy and Security)
 
