@@ -86,6 +86,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.3 Verified: AC-8 (SHLD-52…55; 50-page PDF 6.5 s)
 - [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
 - [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
+- [x] 9.6 Panel UX pass: summary first, hidden text behind "Show", technical parts in collapsed Details (5.9.0 dev / 2.1.0 prod)
 - [ ] 9.5b Marketplace listing **submitted by Dec 16** (your step: partner account, screenshots, submit)
 
 ## Phase 10 — Contamination trace
@@ -237,6 +238,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | External samples (deepset/prompt-injections Apache-2.0, Bitext CDLA-Sharing-1.0) reported separately from the PRD targets; NC-licensed sets skipped | Honest numbers from text we did not write; the app may be listed commercially |
 | 2026-12-10 | Widened I1 (you chose): 16 bounded override phrasings, medium severity (flag only). External injections 3/60 → 33/60 with no new benign findings; the report says it was tuned on that set | Role-play, opinion and trivia prompts left unmatched: they would flag ordinary tickets |
 | 2026-12-10 | Ruleset frozen at 2026.12.4 for submission; further rule changes need a version bump and a re-run of `npm run measure` | AC-14 |
+| 2026-12-11 | Issue panel layout changed from U-3 (all sections visible) to: status card → what was found (decoded text behind "Show hidden text") → actions → collapsed Details (X-ray, findings, one-line timeline, Restore). Banner removed; AI view above people view | Your review: repeated text and timestamps cluttered the panel. AC-U3-1…3 still pass |
 
 ## Open issues
 

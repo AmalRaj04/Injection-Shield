@@ -15,9 +15,9 @@ Six screenshots, in upload order. Captions are the text for the listing.
 ## 1. X-ray issue panel on a cleaned ticket
 
 - **Page:** demo ticket A ("Password reset link not working"), agent view in the JSM queue, Injection Shield panel expanded in the right-hand column.
-- **State:** Clean mode; ticket A scanned and cleaned; source "Description" selected; toggle on **Before cleaning (as received)**.
-- **Must be visible:** threat card with headline "Hidden instruction removed from the description" and the Cleaned lozenge; the protection timeline (Received → Scanned → Threat found → Neutralized → Safe for AI); both X-ray columns, "What people see" and "What AI reads", with the hidden-character chip and decoded block in the AI column; the ticket description on the left showing the normal-looking request.
-- **Caption:** "The X-ray view shows what people see next to what AI reads. Hidden instructions are removed; the original is kept for review."
+- **State:** Clean mode; ticket A scanned and cleaned. Click **Show hidden text**, then open **Details** (source "Description", version switch on **As received**).
+- **Must be visible:** status card with headline "Hidden instruction removed from the description", the Cleaned lozenge and "Removed … · safe for AI now"; the "What was found" line with technique and intent; the actions (Mark reviewed, Ask Shield Analyst); in Details, "What AI reads" with the hidden-character chip and decoded block above "What people see", and the one-line timeline; the ticket description on the left showing the normal-looking request.
+- **Caption:** "The X-ray view shows what AI reads and what people see. Hidden instructions are removed; the original is kept for review."
 
 ## 2. Admin Overview
 
@@ -51,5 +51,5 @@ Six screenshots, in upload order. Captions are the text for the listing.
 
 - **Page:** a ticket created by a demo customer account, with `corpus/files/hidden-white-text.pdf` attached; Injection Shield panel expanded; the attachment source selected.
 - **State:** attachment scanned and flagged; not yet marked reviewed.
-- **Must be visible:** threat card headline "Attachment contains hidden text (file not changed)" with the Flagged lozenge; the attachment X-ray showing the hidden white text in the "What AI reads" column; the **Mark reviewed** button; the attachment in the ticket, unchanged.
+- **Must be visible:** status card headline "Attachment contains hidden text (file not changed)" with the Flagged lozenge; the **Mark reviewed** button; Details opened on the attachment, showing "File not changed" and the hidden white text in "What AI reads"; the attachment in the ticket, unchanged. Leave "Show hidden text" closed in this shot.
 - **Caption:** "Hidden text in PDF, Word and HTML attachments is flagged. Files are never changed."
