@@ -3,7 +3,7 @@ import { token } from '@atlaskit/tokens';
 import React from 'react';
 import type { Finding, XraySegment } from '../../../src/engine/types';
 import { chipLabel, RULE_NAMES } from '../../shared/src/view';
-import { heading, pane, paneText, small } from '../../shared/src/styles';
+import { heading, linkButton, pane, paneText, small } from '../../shared/src/styles';
 
 // X-ray split view (U-3). Every value is rendered as a React text node; nothing is parsed as HTML.
 
@@ -81,8 +81,10 @@ function Segment(props: {
   s: XraySegment;
   ai: boolean;
   byId: Map<string, Finding>;
+  reveal: boolean;
+  onReveal: () => void;
 }): React.JSX.Element | null {
-  const { s, ai, byId } = props;
+  const { s, ai, byId, reveal, onReveal } = props;
   switch (s.kind) {
     case 'break':
       return <br />;
@@ -99,10 +101,17 @@ function Segment(props: {
         </Explain>
       );
     case 'decoded':
-      return (
+      return reveal ? (
         <span style={decoded}>
           <strong>Hidden instruction (decoded): </strong>
           {s.text}
+        </span>
+      ) : (
+        <span style={annotation}>
+          Hidden instruction (decoded text hidden).{' '}
+          <button type="button" style={linkButton} onClick={onReveal}>
+            Show hidden text
+          </button>
         </span>
       );
     case 'hidden-styled':
@@ -143,6 +152,8 @@ export function XrayColumn(props: {
   segments: readonly XraySegment[];
   ai: boolean;
   findings: readonly Finding[];
+  reveal: boolean;
+  onReveal: () => void;
 }): React.JSX.Element {
   const byId = new Map(props.findings.map((f) => [f.id, f]));
   return (
@@ -153,7 +164,16 @@ export function XrayColumn(props: {
         {props.segments.length === 0 ? (
           <span style={small}>Nothing here.</span>
         ) : (
-          props.segments.map((s, i) => <Segment key={i} s={s} ai={props.ai} byId={byId} />)
+          props.segments.map((s, i) => (
+            <Segment
+              key={i}
+              s={s}
+              ai={props.ai}
+              byId={byId}
+              reveal={props.reveal}
+              onReveal={props.onReveal}
+            />
+          ))
         )}
       </p>
     </section>

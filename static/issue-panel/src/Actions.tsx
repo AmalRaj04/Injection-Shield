@@ -36,17 +36,13 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-/**
- * Review actions. The restore confirmation is inline: a modal inside the narrow panel iframe
- * only fills the panel with empty space (seen on the dev site).
- */
+/** Issue-level actions: mark every flagged or cleaned part reviewed, and ask an AI about it. */
 export function Actions(props: {
-  source: SourceView;
+  sources: readonly SourceView[];
   canEdit: boolean;
   onNotice: (text: string, refresh: boolean) => void;
 }): React.JSX.Element {
-  const { source, canEdit, onNotice } = props;
-  const [confirming, setConfirming] = useState(false);
+  const { sources, canEdit, onNotice } = props;
   const [busy, setBusy] = useState(false);
   const [question, setQuestion] = useState(false);
   const rovoOn = useRovo();
@@ -67,63 +63,34 @@ export function Actions(props: {
       })
       .catch(() => copyQuestion());
 
-  const act = async (name: 'restoreSource' | 'confirmSource', done: string) => {
+  const toConfirm = sources.filter(
+    (s) => !s.confirmed && (s.verdict === 'cleaned' || s.verdict === 'flagged'),
+  );
+  const confirmAll = async () => {
     setBusy(true);
-    const res = await call<{ queued: true }>(name, { sourceKey: source.sourceKey });
+    const results = await Promise.all(
+      toConfirm.map((s) => call<{ queued: true }>('confirmSource', { sourceKey: s.sourceKey })),
+    );
     setBusy(false);
-    setConfirming(false);
-    onNotice(res.ok ? done : res.error.message, res.ok);
+    const failed = results.find((r) => !r.ok);
+    onNotice(
+      failed && !failed.ok ? failed.error.message : 'Marked as reviewed. Updating…',
+      !failed,
+    );
   };
-
-  const canConfirm =
-    canEdit && !source.confirmed && (source.verdict === 'cleaned' || source.verdict === 'flagged');
 
   return (
     <div style={stack('space.100')}>
-      {confirming ? (
-        <SectionMessage appearance="error" title="Restore the original text?">
-          <div style={stack('space.100')}>
-            <span>
-              This puts the hidden content back where AI tools can read it. Restore only if you are
-              sure the content is safe.
-            </span>
-            <div style={row}>
-              <Button
-                appearance="danger"
-                isDisabled={busy}
-                onClick={() => void act('restoreSource', 'Restore queued. Updating…')}
-              >
-                Restore
-              </Button>
-              <Button appearance="subtle" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-            </div>
-          </div>
-        </SectionMessage>
-      ) : null}
       <div style={row}>
-        {canConfirm ? (
-          <Button
-            isDisabled={busy}
-            onClick={() => void act('confirmSource', 'Marked as reviewed. Updating…')}
-          >
+        {canEdit && toConfirm.length > 0 ? (
+          <Button appearance="primary" isDisabled={busy} onClick={() => void confirmAll()}>
             Mark reviewed
           </Button>
         ) : null}
-        {canEdit && source.canRestore && !confirming ? (
-          <Button isDisabled={busy} appearance="warning" onClick={() => setConfirming(true)}>
-            Restore original
-          </Button>
-        ) : null}
         {rovoOn ? (
-          <Button appearance="subtle" onClick={askAnalyst}>
-            Ask Shield Analyst
-          </Button>
+          <Button onClick={askAnalyst}>Ask Shield Analyst</Button>
         ) : (
-          <Button appearance="subtle" onClick={copyQuestion}>
-            Copy question for AI
-          </Button>
+          <Button onClick={copyQuestion}>Copy question for AI</Button>
         )}
       </div>
       {question ? (
@@ -131,6 +98,54 @@ export function Actions(props: {
           Copy this question into your AI assistant: <q>{SUGGESTED_QUESTION}</q>
         </p>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * Restore one part (inside Details: it puts the hidden content back). The confirmation is inline:
+ * a modal inside the narrow panel iframe only fills the panel with empty space.
+ */
+export function RestoreAction(props: {
+  source: SourceView;
+  canEdit: boolean;
+  onNotice: (text: string, refresh: boolean) => void;
+}): React.JSX.Element | null {
+  const { source, canEdit, onNotice } = props;
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!canEdit || !source.canRestore) return null;
+
+  const restore = async () => {
+    setBusy(true);
+    const res = await call<{ queued: true }>('restoreSource', { sourceKey: source.sourceKey });
+    setBusy(false);
+    setConfirming(false);
+    onNotice(res.ok ? 'Restore queued. Updating…' : res.error.message, res.ok);
+  };
+
+  return confirming ? (
+    <SectionMessage appearance="error" title="Restore the original text?">
+      <div style={stack('space.100')}>
+        <span>
+          This puts the hidden content back where AI tools can read it. Restore only if you are sure
+          the content is safe.
+        </span>
+        <div style={row}>
+          <Button appearance="danger" isDisabled={busy} onClick={() => void restore()}>
+            Restore
+          </Button>
+          <Button appearance="subtle" onClick={() => setConfirming(false)}>
+            Cancel
+          </Button>
+        </div>
+      </div>
+    </SectionMessage>
+  ) : (
+    <div style={row}>
+      <Button appearance="subtle" onClick={() => setConfirming(true)}>
+        Restore original…
+      </Button>
     </div>
   );
 }

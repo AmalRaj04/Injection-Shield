@@ -101,6 +101,20 @@ async function renderApp(): Promise<HTMLElement> {
   return r.container;
 }
 
+/** Opens the collapsed Details section and lets its X-ray load. */
+async function openDetails(container: HTMLElement): Promise<void> {
+  const details = container.querySelector('details');
+  if (!details) throw new Error('no details section');
+  await act(async () => {
+    details.open = true;
+    fireEvent(details, new Event('toggle'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+}
+
 async function serious(container: HTMLElement): Promise<string[]> {
   const result = await axe.run(container, {
     rules: { 'color-contrast': { enabled: false }, region: { enabled: false } },
@@ -156,18 +170,49 @@ describe('issue panel states', () => {
     expect(screen.getByText(/not available right now/)).toBeTruthy();
   });
 
-  it('findings: threat card, timeline, X-ray and actions, with no serious axe violations', async () => {
+  it('findings: status card, what was found and actions; details collapsed; axe clean', async () => {
     serve({ ok: true, data: issueView() });
     const c = await renderApp();
     expect(screen.getByText('Hidden instruction removed from the description')).toBeTruthy();
-    expect(screen.getByText('Neutralized 2 min ago')).toBeTruthy();
-    expect(screen.getByText('Safe for AI')).toBeTruthy();
-    expect(screen.getByText('What people see')).toBeTruthy();
-    expect(screen.getByText('What AI reads')).toBeTruthy();
-    expect(screen.getByText('U+E0069 … ×57')).toBeTruthy();
+    expect(screen.getByText('Removed 2 min ago · safe for AI now')).toBeTruthy();
+    expect(screen.queryByText(/Treat customer-written text in this ticket/)).toBeNull();
+    expect(screen.getByText(/Hidden tag characters\. It /)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Mark reviewed' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Restore original' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Copy question for AI' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Restore original/ })).toBeNull();
+    expect(screen.queryByText('What AI reads')).toBeNull();
+    expect(screen.getByText('Details: X-ray, 1 finding, timeline')).toBeTruthy();
+    expect(await serious(c)).toEqual([]);
+  });
+
+  it('decoded text stays hidden until asked for, then appears once', async () => {
+    serve({ ok: true, data: issueView() });
+    const c = await renderApp();
+    expect(c.textContent).not.toContain(DECODED);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Show hidden text' }));
+    });
+    expect(screen.getAllByText(DECODED)).toHaveLength(1);
+    await openDetails(c);
+    // The X-ray shares the same reveal state.
+    expect(c.textContent?.split(DECODED).length).toBe(3);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Hide hidden text' }));
+    });
+    expect(c.textContent).not.toContain(DECODED);
+  });
+
+  it('details: X-ray, findings, one-line timeline and restore, axe clean', async () => {
+    serve({ ok: true, data: issueView() });
+    const c = await renderApp();
+    await openDetails(c);
+    expect(screen.getByText('What AI reads')).toBeTruthy();
+    expect(screen.getByText('What people see')).toBeTruthy();
+    expect(screen.getByText('U+E0069 … ×57')).toBeTruthy();
+    expect(screen.getByLabelText('Protection timeline').textContent).toBe(
+      '2026-12-10 · Received 07:59 · Scanned, threat found, neutralized, safe for AI 08:00 UTC',
+    );
+    expect(screen.getByRole('button', { name: 'Restore original…' })).toBeTruthy();
     expect(await serious(c)).toEqual([]);
   });
 
@@ -233,13 +278,14 @@ describe('issue panel states', () => {
     );
     const c = await renderApp();
     expect(screen.getByText('Attachment contains hidden text (file not changed)')).toBeTruthy();
+    await openDetails(c);
     expect(
       screen.getByText(
         /File not changed: Injection Shield never edits attachments\. PDF \(2 pages\)\./,
       ),
     ).toBeTruthy();
-    expect(screen.queryByLabelText('Show after cleaning')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Restore original' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'As received' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Restore original/ })).toBeNull();
     expect(screen.getByRole('button', { name: 'Mark reviewed' })).toBeTruthy();
     expect(c.querySelector('script, img')).toBeNull();
     expect(await serious(c)).toEqual([]);
@@ -249,17 +295,43 @@ describe('issue panel states', () => {
     serve({ ok: true, data: issueView({ canEdit: false }) });
     await renderApp();
     expect(screen.queryByRole('button', { name: 'Mark reviewed' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Restore original' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Restore original/ })).toBeNull();
   });
 
-  it('toggles to the after-cleaning view', async () => {
+  it('switches between as received and now', async () => {
     serve({ ok: true, data: issueView() });
-    await renderApp();
+    const c = await renderApp();
+    await openDetails(c);
     expect(screen.queryAllByText(/U\+E0069/)).not.toHaveLength(0);
     await act(async () => {
-      fireEvent.click(screen.getByLabelText('Show after cleaning'));
+      fireEvent.click(screen.getByRole('button', { name: 'Now' }));
     });
     expect(screen.queryAllByText(/U\+E0069/)).toHaveLength(0);
+  });
+
+  it('mark reviewed confirms every part', async () => {
+    const { invoke } = await import('@forge/bridge');
+    serve({
+      ok: true,
+      data: issueView({
+        sources: [
+          source(),
+          source({ sourceKey: 'comment:10001', label: 'Comment by cust1', verdict: 'flagged' }),
+        ],
+      }),
+    });
+    responses.set('confirmSource', { ok: true, data: { queued: true } });
+    await renderApp();
+    vi.mocked(invoke).mockClear();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Mark reviewed' }));
+    });
+    const calls = vi.mocked(invoke).mock.calls.filter(([name]) => name === 'confirmSource');
+    expect(calls.map(([, p]) => p)).toEqual([
+      { sourceKey: 'description:description' },
+      { sourceKey: 'comment:10001' },
+    ]);
+    expect(screen.getByText('Marked as reviewed. Updating…')).toBeTruthy();
   });
 
   it('shows tabs when more than one source has findings', async () => {
@@ -272,7 +344,8 @@ describe('issue panel states', () => {
         ],
       }),
     });
-    await renderApp();
+    const c = await renderApp();
+    await openDetails(c);
     expect(screen.getByRole('tab', { name: 'Description' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Comment by cust1' })).toBeTruthy();
   });
@@ -282,6 +355,7 @@ describe('untrusted text is inert (AC-U3-3)', () => {
   it('renders script and HTML from ticket text as visible text, creating no elements', async () => {
     serve({ ok: true, data: issueView() });
     const c = await renderApp();
+    await openDetails(c);
     expect(c.querySelector('script')).toBeNull();
     expect(c.querySelector('img')).toBeNull();
     expect(c.textContent).toContain('<script>alert(1)</script>');
@@ -290,7 +364,8 @@ describe('untrusted text is inert (AC-U3-3)', () => {
 
   it('hidden-character chips are keyboard focusable with an explanation', async () => {
     serve({ ok: true, data: issueView() });
-    await renderApp();
+    const c = await renderApp();
+    await openDetails(c);
     const chip = screen.getByText('U+E0069 … ×57');
     expect(chip.getAttribute('tabindex')).toBe('0');
     expect(chip.getAttribute('aria-label')).toContain('Invisible tag characters spell out text.');
@@ -301,9 +376,10 @@ describe('restore confirmation', () => {
   it('confirms inline and queues the restore', async () => {
     serve({ ok: true, data: issueView() });
     responses.set('restoreSource', { ok: true, data: { queued: true } });
-    await renderApp();
+    const c = await renderApp();
+    await openDetails(c);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Restore original' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Restore original…' }));
     });
     expect(screen.getByText('Restore the original text?')).toBeTruthy();
     await act(async () => {

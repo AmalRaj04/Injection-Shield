@@ -16,7 +16,7 @@ export {
   DEFAULT_THRESHOLDS,
   defaultEngineSettings,
 } from './settings';
-export { RULE_NAMES } from './rules/names';
+export { HIDDEN_INTENT, RULE_INTENT, RULE_NAMES } from './rules/names';
 export { RULES } from './rules/registry';
 export { summarizeFindings, toSafeText, type FindingSummary, type SafeText } from './safeText';
 export { ENGINE_VERSION, RULESET_VERSION } from './version';
