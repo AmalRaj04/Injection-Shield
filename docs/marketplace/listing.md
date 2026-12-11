@@ -18,11 +18,11 @@ Injection Shield checks customer requests, comments and attachments in Jira Serv
 
 ### 1. See what AI reads
 
-The X-ray view in the issue panel shows two columns: what people see, and what an AI tool reads. Hidden characters, hidden styling and leak links show up as labelled blocks, so an agent can judge a ticket in seconds.
+The issue panel says what was hidden and what it tries to do. Its X-ray shows what an AI tool reads above what people see, with hidden text as labelled blocks, so an agent can judge a ticket in seconds.
 
 ### 2. Clean at the source, keep the record
 
-In Clean mode, hidden content is removed from the ticket and outside images become plain text. Visible text is never rewritten. The original is stored first, and an agent can restore it with one click.
+In Clean mode, hidden content is removed from the ticket and outside images become plain text. Visible text is never rewritten. The original is stored first, and an agent can restore it from the panel.
 
 ### 3. Built for Rovo and MCP
 
