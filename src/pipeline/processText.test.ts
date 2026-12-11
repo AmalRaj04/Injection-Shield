@@ -102,7 +102,7 @@ describe('processText (SPEC §7.4)', () => {
     expect(issue.comments.get('10001')?.body).toEqual(body);
     expect(issue.properties.get('injection-shield')).toMatchObject({ tiers: ['I'] });
     expect(JSON.stringify([...issue.comments.values()].find((c) => !c.jsdPublic)?.body)).toContain(
-      'Comment by cust1: instruction-like text found (not changed)',
+      'Comment: instruction-like text found (not changed)',
     );
   });
 

@@ -27,7 +27,7 @@ Content written by licensed agents is not scanned. Projects that are not protect
 | Data | What it holds | Why |
 | --- | --- | --- |
 | Originals | The exact content of a field or comment before the app rewrote it | So an agent can review and restore it. Stored before any rewrite; if storing fails, nothing is rewritten. |
-| Ticket scan state | Per ticket: verdict per source, content hashes, finding counts, rule ids, source labels (for example "Comment by" and the author's display name, or the attachment file name) | To show the issue panel and to avoid scanning the same content twice |
+| Ticket scan state | Per ticket: verdict per source, content hashes, finding counts, rule ids, source labels ("Description", "Comment", or the attachment file name) and the author's account id. Display names are never stored; the issue panel looks them up when it is shown | To show the issue panel and to avoid scanning the same content twice |
 | Findings | Per source: rule, severity, position, the hidden characters as escaped code points, and the decoded text of a hidden instruction (up to 200 KB of findings per source) | To show the X-ray view to agents |
 | Attachment excerpts | For flagged files: up to 5 short regions around findings (about 300 characters of each hidden part) | To show the attachment X-ray without opening the file again. The file itself is never changed or copied. |
 | Scan records | Issue id and key, project key, verdict, action, severity, rule ids, finding count, author trust level, trigger, engine and ruleset versions, duration, time. No ticket text. | Admin dashboard, detection log and Shield Analyst statistics |

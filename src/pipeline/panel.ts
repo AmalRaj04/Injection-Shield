@@ -15,6 +15,7 @@ import {
 import { GET, jiraJson, type JiraRequest } from '../jira/client';
 import { getIssueBasics } from '../jira/issues';
 import { userHasPermission } from '../jira/permissions';
+import { getDisplayName } from '../jira/users';
 import { loadFindings } from '../storage/findings';
 import { loadOriginal } from '../storage/originals';
 import { toEngineSettings, type Settings } from '../storage/settings';
@@ -107,6 +108,17 @@ export async function canEditIssue(userRequest: JiraRequest, issueId: string): P
   }
 }
 
+/** Comment labels get the author's current display name, read as the viewing user. */
+async function shownLabel(deps: PanelDeps, s: SourceState): Promise<string> {
+  if (s.label !== 'Comment' || !s.author) return s.label;
+  try {
+    const name = await getDisplayName(deps.userRequest, s.author.accountId);
+    return name ? `Comment by ${name}` : s.label;
+  } catch {
+    return s.label;
+  }
+}
+
 export function sourceView(sourceKey: string, s: SourceState): SourceView {
   const findings = s.findingsDigest ?? [];
   const revealed = findings.find((f) => f.revealed)?.revealed;
@@ -148,7 +160,12 @@ export async function getIssueView(
         : onlySkipped(state)
           ? 'team-written'
           : 'not-scanned',
-    sources: sources.map(([key, s]) => sourceView(key, s)),
+    sources: await Promise.all(
+      sources.map(async ([key, s]) => ({
+        ...sourceView(key, s),
+        label: await shownLabel(deps, s),
+      })),
+    ),
     canEdit: await canEditIssue(deps.userRequest, issueId),
   };
   if (lastScanAt) view.lastScanAt = lastScanAt;
@@ -237,7 +254,7 @@ export async function getSourceDetail(
     ok: true,
     data: {
       sourceKey: key,
-      label: state.label,
+      label: await shownLabel(deps, state),
       verdict: state.verdict,
       confirmed: state.confirmedBy !== undefined,
       findings: stored?.findings ?? state.findingsDigest ?? [],
@@ -262,7 +279,7 @@ async function attachmentDetail(
   const excerpt = stored?.excerpt;
   const base = {
     sourceKey: key,
-    label: state.label,
+    label: await shownLabel(deps, state),
     verdict: state.verdict,
     confirmed: state.confirmedBy !== undefined,
     findings: stored?.findings ?? state.findingsDigest ?? [],

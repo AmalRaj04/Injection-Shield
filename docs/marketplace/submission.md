@@ -11,7 +11,7 @@ Copy these into the developer console and the Marketplace forms. Links work once
 | Customer support contact | injectionshield.support@gmail.com |
 | Privacy policy | https://github.com/AmalRaj04/Injection-Shield/blob/main/docs/marketplace/privacy.md |
 | Terms of Service | https://www.atlassian.com/licensing/marketplace/end-user-agreement-v1 (Atlassian's standard end-user agreement) |
-| Stores personal data? | Yes: Atlassian account IDs (content authors, who marked reviewed or restored, audit log, 24-hour trust cache). No names or emails. |
+| Stores personal data? | No: the app stores Atlassian account IDs only (content authors, who marked reviewed or restored, audit log, 24-hour trust cache). Atlassian's form says to answer No when only account IDs are stored. No names or emails. |
 
 ## Marketplace listing
 

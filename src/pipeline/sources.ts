@@ -58,7 +58,8 @@ export async function loadSource(
     issue: ref,
     format: 'adf',
     content: asDoc(comment.body),
-    label: comment.authorDisplayName ? `Comment by ${comment.authorDisplayName}` : 'Comment',
+    // Only the account id is stored; the panel looks up the display name when it is shown.
+    label: 'Comment',
   };
   if (comment.authorAccountId) source.authorAccountId = comment.authorAccountId;
   return source;

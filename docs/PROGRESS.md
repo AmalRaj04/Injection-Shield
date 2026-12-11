@@ -243,6 +243,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-11 | A ticket whose content all came from trusted authors (skipped, SPEC §7.4) shows "Team-written" (lozenge and panel) instead of Scanning / not scanned | Found on DEMO-8: the lozenge said Scanning forever; the gate already treated it as clean |
 | 2026-12-11 | Two Forge apps from one codebase: app A (`6fd514a5…`, today's app) is never submitted and keeps the Codegeist installation link; app B is a registered copy submitted to Marketplace. `forge-apps.json` holds both ids; `npm run deploy:marketplace` switches the manifest to B, deploys production, and switches back | Submitting an app turns off its installation link (Forge "Distribute your apps"); Codegeist requires one, and Devpost staff confirmed a listing link is not accepted |
 | 2026-12-11 | Jira only: Phase 10 drops Confluence search (V-21 path) | Your call; free Marketplace listings are not allowed for apps that require a second Atlassian app |
+| 2026-12-11 | Display names are no longer stored: comment sources are labelled "Comment" and the panel looks up "Comment by <name>" as the viewing user. The internal note now says "Comment" | Marketplace form: storing only account IDs is "no personal data", so no Personal Data Reporting API is needed |
 
 ## Open issues
 

@@ -7,7 +7,7 @@ import { FakeStore } from '../storage/testing/fakeStore';
 import { parseSourceKey, type QueuedJob, type ScanTextJob } from './jobs';
 import { getIssueView, getSourceDetail, requestAction, timelineFor, type PanelDeps } from './panel';
 import { processText } from './processText';
-import type { SourceState } from '../storage/state';
+import { loadState, type SourceState } from '../storage/state';
 import { FakeJira } from './testing/fakeJira';
 
 const NOW = '2026-12-10T08:00:00.000Z';
@@ -19,6 +19,11 @@ function userJira(access: { browse: boolean; edit: boolean }) {
   const paths: string[] = [];
   const request: JiraRequest = async (route: Route): Promise<APIResponse> => {
     paths.push(route.value);
+    if (route.value.startsWith('/rest/api/3/user?accountId=cust1')) {
+      return new Response(JSON.stringify({ accountId: 'cust1', displayName: 'Ann Customer' }), {
+        status: 200,
+      });
+    }
     if (route.value.startsWith('/rest/api/3/mypermissions')) {
       return new Response(
         JSON.stringify({ permissions: { EDIT_ISSUES: { havePermission: access.edit } } }),
@@ -115,7 +120,12 @@ describe('getIssueView (SPEC §11.1)', () => {
   it('shows a ticket with only agent-written content as team-written, not scanning', async () => {
     const { deps, jira } = await setup();
     jira.users.set('agent-9', { accountType: 'atlassian', agentIn: ['SHLD'] });
-    jira.addIssue({ id: '10020', key: 'SHLD-20', reporter: 'agent-9', description: doc(p(t(VPN))) });
+    jira.addIssue({
+      id: '10020',
+      key: 'SHLD-20',
+      reporter: 'agent-9',
+      description: doc(p(t(VPN))),
+    });
     const res = await processText(deps, {
       v: 1,
       kind: 'scan-text',
@@ -131,6 +141,20 @@ describe('getIssueView (SPEC §11.1)', () => {
       ok: true,
       data: { issueVerdict: 'team-written', sources: [] },
     });
+  });
+});
+
+describe('display names (not stored)', () => {
+  it('stores only "Comment" and shows the current name as the viewing user', async () => {
+    const { deps } = await setup();
+    const state = await loadState(deps.store, '10014');
+    expect(state?.sources['comment:10001']?.label).toBe('Comment');
+    expect(JSON.stringify(state)).not.toContain('Ann Customer');
+    const res = await getIssueView(deps, '10014');
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.data.sources.find((s) => s.sourceKey === 'comment:10001')?.label).toBe(
+      'Comment by Ann Customer',
+    );
   });
 });
 
