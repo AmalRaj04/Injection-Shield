@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 9 — IN PROGRESS
+**Current phase:** Phase 9 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -18,7 +18,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
-| 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | IN PROGRESS |
+| 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | REVIEW |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
@@ -88,7 +88,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
 - [x] 9.6 Panel UX pass: summary first, hidden text behind "Show", technical parts in collapsed Details (5.9.0 dev / 2.1.0 prod)
 - [x] 9.5c Marketplace copy (app B, `3fe3f52d…`) registered and deployed with `npm run deploy:marketplace` (production 2.0.0)
-- [ ] 9.5b Marketplace listing of app B **submitted by Dec 16** (your step: partner account, submit); keep the review ticket link
+- [x] 9.5b Marketplace listing of app B submitted 2026-12-11 (Marketplace app 2686102330, key `com.injectionshield.jira`, version 2.0.0, review ticket ECOHELP-196447); Privacy & Security tab and security questionnaire completed; all ids in `docs/marketplace/submission.md`
 
 ## Phase 10 — Contamination trace
 
@@ -249,6 +249,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
+| 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
+| 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
+| 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
+| 2026-12-12 | If U-9 AI second opinion (`@forge/llm`) ships, update the Marketplace security questionnaire (Partner - Extended Q13/Q14) and the Privacy & Security tab: they currently say no AI models are used | 11 |
 | 2026-12-05 | ~~V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB~~ Addressed in 9.1: 50-page cap, 500 k-char PDF cap, time budget; worker already has `timeoutSeconds: 900` | 9 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 9 (final measurement) |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 7 (demo kit) / 12 (README) |
