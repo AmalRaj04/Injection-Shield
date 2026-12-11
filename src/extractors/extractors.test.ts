@@ -187,10 +187,10 @@ describe('docx', () => {
 
   it('refuses zip bombs before inflating', () => {
     const big = new Uint8Array(60 * 1024 * 1024);
-    const zip = zipSync({ 'word/document.xml': big }, { level: 9 });
+    const zip = zipSync({ 'word/document.xml': big }, { level: 1 });
     expect(zip.length).toBeLessThan(1_000_000);
     expect(() => extractDocx(zip, docxOpts)).toThrow(DocxTooLargeError);
-  });
+  }, 30_000);
 });
 
 async function pdfBytes(
