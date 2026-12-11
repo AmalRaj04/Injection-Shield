@@ -5,7 +5,7 @@ import { log } from '../lib/log';
 import { loadState } from '../storage/state';
 import { applyOutcome } from './applyOutcome';
 import type { PipelineDeps } from './deps';
-import type { ConfirmJob, RestoreJob, ScanTextJob } from './jobs';
+import type { ConfirmJob, RestoreJob, ScanAttachmentJob, ScanTextJob } from './jobs';
 
 // Errors and retries (SPEC §7.8, NFR-4, FR-GATE-5).
 
@@ -33,28 +33,33 @@ export function decideFailure(err: unknown, retryCount: number): FailureAction {
   return { kind: 'error', reason: 'failed' };
 }
 
-const LABELS: Record<ScanTextJob['sourceType'], string> = {
+const LABELS: Record<ScanTextJob['sourceType'] | 'attachment', string> = {
   summary: 'Summary',
   description: 'Description',
   comment: 'Comment',
+  attachment: 'Attachment',
 };
 
 /** Mark the source `error` so gated automations stop (FR-GATE-5). Content is never touched. */
 export async function markSourceError(
   deps: PipelineDeps,
-  job: ScanTextJob,
+  job: ScanTextJob | ScanAttachmentJob,
   reason: string,
 ): Promise<void> {
   const issue = await orGone(getIssueForScan(deps.request, job.issueId));
   if (!issue) return;
-  const sourceKey = `${job.sourceType}:${job.sourceId}`;
+  const { sourceType, sourceId } =
+    job.kind === 'scan-text'
+      ? job
+      : { sourceType: 'attachment' as const, sourceId: job.attachmentId };
+  const sourceKey = `${sourceType}:${sourceId}`;
   const prev = (await loadState(deps.store, issue.id))?.sources[sourceKey];
   await applyOutcome(deps, {
     issue: { id: issue.id, key: issue.key, projectKey: issue.projectKey, labels: issue.labels },
-    sourceType: job.sourceType,
-    sourceId: job.sourceId,
+    sourceType,
+    sourceId,
     sourceKey,
-    label: prev?.label ?? LABELS[job.sourceType],
+    label: prev?.label ?? LABELS[sourceType],
     verdict: 'error',
     action: 'none',
     contentHash: prev?.contentHash ?? '',
@@ -66,7 +71,7 @@ export async function markSourceError(
   });
 }
 
-export type WorkerJob = ScanTextJob | RestoreJob | ConfirmJob;
+export type WorkerJob = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob;
 
 /**
  * Turn a failed job into a Forge retry, a silent drop, or an `error` outcome. Failed restore and
@@ -79,7 +84,12 @@ export async function handleFailure(
   retryCount: number,
 ): Promise<InvocationError | undefined> {
   const action = decideFailure(err, retryCount);
-  const sourceKey = job.kind === 'scan-text' ? `${job.sourceType}:${job.sourceId}` : job.sourceKey;
+  const sourceKey =
+    job.kind === 'scan-text'
+      ? `${job.sourceType}:${job.sourceId}`
+      : job.kind === 'scan-attachment'
+        ? `attachment:${job.attachmentId}`
+        : job.sourceKey;
   if (action.kind === 'retry') {
     log.warn('scan.retry', {
       issueId: job.issueId,
@@ -106,7 +116,7 @@ export async function handleFailure(
     attempt: retryCount,
     kind: job.kind,
   });
-  if (job.kind !== 'scan-text') return undefined;
+  if (job.kind !== 'scan-text' && job.kind !== 'scan-attachment') return undefined;
   try {
     await markSourceError(deps, job, action.reason);
   } catch {

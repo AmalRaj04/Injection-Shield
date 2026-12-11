@@ -90,6 +90,23 @@ describe('Get started', () => {
     expect(screen.getByText(/https:\/\/mcp\.atlassian\.com\/forge\/6fd514a5/)).toBeTruthy();
   });
 
+  it('separates the last demo run tickets', async () => {
+    responses.set(
+      'getCapabilities',
+      caps({
+        protectedProjects: ['SHLD'],
+        demoLast: {
+          projectKey: 'SHLD',
+          keys: ['SHLD-1', 'SHLD-2'],
+          at: '2026-12-11T13:03:00.000Z',
+        },
+      }),
+    );
+    render(<App rovoEnabled={async () => false} />);
+    await settle();
+    expect(screen.getByText('SHLD-1').parentElement?.textContent).toContain('SHLD-1, SHLD-2');
+  });
+
   it('forbidden for non-admins', async () => {
     responses.set('getCapabilities', { ok: false, error: { code: 'forbidden', message: 'x' } });
     render(<App rovoEnabled={async () => false} />);

@@ -139,8 +139,11 @@ function Demo(props: { caps: Capabilities; onDone: () => void }): React.JSX.Elem
         {props.caps.demoLast ? (
           <span style={small}>
             Last run:{' '}
-            {props.caps.demoLast.keys.map((k) => (
-              <IssueLink key={k} issueKey={k} />
+            {props.caps.demoLast.keys.map((k, i) => (
+              <React.Fragment key={k}>
+                {i > 0 ? ', ' : null}
+                <IssueLink issueKey={k} />
+              </React.Fragment>
             ))}
           </span>
         ) : null}

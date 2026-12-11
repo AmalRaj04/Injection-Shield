@@ -19,6 +19,7 @@ import {
   type IssueState,
   type SourceState,
 } from '../storage/state';
+import type { FileExcerpt } from '../extractors/excerpt';
 import type { PipelineDeps } from './deps';
 import { applyGate } from './gate';
 import type { ScanTextJob } from './jobs';
@@ -50,6 +51,10 @@ export interface SourceOutcome {
   receivedAt?: string;
   durationMs: number;
   reason?: string;
+  /** Attachment details (filename, kind, pages, truncated) for the panel. */
+  extra?: SourceState['extra'];
+  /** Attachment parts for the X-ray, stored with the findings. */
+  excerpt?: FileExcerpt;
 }
 
 function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: string): SourceState {
@@ -71,7 +76,7 @@ function sourceState(o: SourceOutcome, prev: SourceState | undefined, now: strin
   if (o.origKey) s.origKey = o.origKey;
   else if (!r && prev?.origKey) s.origKey = prev.origKey;
   if (o.authorAccountId) s.author = { accountId: o.authorAccountId, trust: o.trust };
-  if (o.reason) s.extra = { skipped: o.reason };
+  if (o.extra || o.reason) s.extra = { ...o.extra, ...(o.reason ? { skipped: o.reason } : {}) };
   const receivedAt = prev?.receivedAt ?? o.receivedAt;
   if (receivedAt) s.receivedAt = receivedAt;
   return s;
@@ -88,7 +93,8 @@ export async function applyOutcome(deps: PipelineDeps, o: SourceOutcome): Promis
     emptyState({ issueId: o.issue.id, issueKey: o.issue.key, projectKey: o.issue.projectKey }, now);
   const next = withSource(state, o.sourceKey, sourceState(o, state.sources[o.sourceKey], now), now);
   await saveState(deps.store, next);
-  if (o.result) await saveFindings(deps.store, o.issue.id, o.sourceKey, o.result.findings);
+  if (o.result)
+    await saveFindings(deps.store, o.issue.id, o.sourceKey, o.result.findings, o.excerpt);
   await writeScanRecord(deps.store, {
     issueId: o.issue.id,
     issueKey: o.issue.key,

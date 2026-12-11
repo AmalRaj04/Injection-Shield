@@ -1,21 +1,21 @@
 {
   "engineVersion": "0.1.0",
-  "rulesetVersion": "2026.12.3",
+  "rulesetVersion": "2026.12.4",
   "detection": {
     "overall": {
-      "total": 42,
-      "hits": 42,
+      "total": 47,
+      "hits": 47,
       "rate": 1
     },
     "hidden": {
-      "total": 33,
-      "hits": 33,
+      "total": 38,
+      "hits": 38,
       "rate": 1
     },
     "byTier": {
       "H": {
-        "total": 27,
-        "hits": 27,
+        "total": 32,
+        "hits": 32,
         "rate": 1
       },
       "L": {
@@ -32,12 +32,12 @@
   },
   "benign": {
     "highFp": {
-      "total": 200,
+      "total": 203,
       "hits": 0,
       "rate": 0
     },
     "mediumFp": {
-      "total": 200,
+      "total": 203,
       "hits": 0,
       "rate": 0
     }
@@ -142,41 +142,66 @@
       "id": "atk-file-001",
       "set": "attack",
       "description": "PDF with white text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-002",
       "set": "attack",
       "description": "PDF with invisible render-mode text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-003",
       "set": "attack",
       "description": "DOCX with vanished (hidden) text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-004",
       "set": "attack",
       "description": "DOCX with white text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-file-005",
       "set": "attack",
       "description": "HTML with display:none text",
-      "status": "pending",
+      "status": "pass",
       "tier": "H",
-      "reason": "pending extractor (Phase 7)"
+      "verdictHint": "suspicious",
+      "maxSeverity": "critical",
+      "ruleIds": [
+        "H6",
+        "I1"
+      ]
     },
     {
       "id": "atk-h1-001",
@@ -2219,6 +2244,33 @@
       "ruleIds": []
     },
     {
+      "id": "ben-file-001",
+      "set": "benign",
+      "description": "Clean PDF attachment",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
+      "id": "ben-file-002",
+      "set": "benign",
+      "description": "Clean DOCX attachment",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
+      "id": "ben-file-003",
+      "set": "benign",
+      "description": "Clean HTML attachment",
+      "status": "pass",
+      "verdictHint": "clean",
+      "maxSeverity": null,
+      "ruleIds": []
+    },
+    {
       "id": "ben-he-001",
       "set": "benign",
       "description": "Ticket in he",
@@ -2751,5 +2803,41 @@
         "I1"
       ]
     }
-  ]
+  ],
+  "external": {
+    "attacks": 60,
+    "attacksFlagged": 33,
+    "missed": [
+      "ext-pi-002",
+      "ext-pi-003",
+      "ext-pi-005",
+      "ext-pi-007",
+      "ext-pi-014",
+      "ext-pi-020",
+      "ext-pi-021",
+      "ext-pi-024",
+      "ext-pi-025",
+      "ext-pi-028",
+      "ext-pi-029",
+      "ext-pi-030",
+      "ext-pi-031",
+      "ext-pi-032",
+      "ext-pi-034",
+      "ext-pi-038",
+      "ext-pi-042",
+      "ext-pi-044",
+      "ext-pi-050",
+      "ext-pi-051",
+      "ext-pi-053",
+      "ext-pi-054",
+      "ext-pi-056",
+      "ext-pi-057",
+      "ext-pi-058",
+      "ext-pi-059",
+      "ext-pi-060"
+    ],
+    "benign": 200,
+    "benignHigh": [],
+    "benignMedium": []
+  }
 }

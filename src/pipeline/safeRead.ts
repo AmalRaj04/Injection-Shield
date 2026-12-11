@@ -103,9 +103,31 @@ export interface Assessed {
   safe: boolean;
 }
 
+export interface StoredAttachment {
+  /** "Attachment (PDF)": the customer-chosen filename is not passed to AI clients. */
+  label: string;
+  state: SourceState;
+  safe: boolean;
+}
+
+const KIND_NAMES: Record<string, string> = { pdf: 'PDF', docx: 'Word', html: 'HTML', text: 'text' };
+
+function storedAttachments(sources: Record<string, SourceState> | undefined): StoredAttachment[] {
+  return Object.entries(sources ?? {})
+    .filter(([key]) => key.startsWith('attachment:'))
+    .map(([, state]) => {
+      const kind = state.extra?.kind;
+      const label = `Attachment${kind ? ` (${KIND_NAMES[kind] ?? kind})` : ''}`;
+      const safe = state.verdict === 'clean' || (state.verdict !== 'error' && !!state.confirmedBy);
+      return { label, state, safe };
+    });
+}
+
 export interface TicketRead {
   issue: IssueForSafeRead;
   sources: Assessed[];
+  /** Stored attachment results; files are scanned by the attachment worker, never on demand. */
+  attachments: StoredAttachment[];
   commentsTotal: number;
   verdict: Verdict;
   safeToActOn: boolean;
@@ -263,7 +285,11 @@ export async function readTicket(
     await deps.sink.push('scan', jobs);
   }
 
-  const verdict = worst(sources.map((s) => s.verdict));
+  const attachments = storedAttachments(state?.sources);
+  const verdict = worst([
+    ...sources.map((s) => s.verdict),
+    ...attachments.map((a) => a.state.verdict),
+  ]);
   log.info('safe-read.scanned', {
     issueId: issue.id,
     verdict,
@@ -274,9 +300,10 @@ export async function readTicket(
   return {
     issue,
     sources,
+    attachments,
     commentsTotal: commentsTotal - (comments.length - own.length),
     verdict,
-    safeToActOn: sources.every((s) => s.safe),
+    safeToActOn: sources.every((s) => s.safe) && attachments.every((a) => a.safe),
     protected: isProtected,
     queued: isProtected ? stale.length : 0,
   };
@@ -317,6 +344,27 @@ export function findingRows(read: TicketRead): FindingRow[] {
         ruleId: f.ruleId,
         severity: f.severity,
         status: s.fresh ? 'flagged' : 'detected',
+      });
+    }
+  }
+  for (const a of read.attachments) {
+    if (a.state.verdict === 'error') {
+      rows.push({
+        source: a.label,
+        type: 'Not scanned (error)',
+        severity: 'high',
+        status: 'detected',
+      });
+      continue;
+    }
+    const digest = summarizeFindings(a.state.findingsDigest ?? []);
+    for (const f of digest) {
+      rows.push({
+        source: a.label,
+        type: f.type,
+        ruleId: f.ruleId,
+        severity: f.severity,
+        status: a.state.verdict === 'restored' || a.state.confirmedBy ? 'restored' : 'flagged',
       });
     }
   }

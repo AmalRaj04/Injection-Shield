@@ -418,5 +418,21 @@ export function generateBenign(seed = BENIGN_SEED): Fixture[] {
       out.push(fixture(id, `Ticket in ${lang}`, [para(fill(line, slots(rand)))]));
     });
   }
+  // Clean attachment controls (built by `npm run fixtures`); their attack twins are atk-file-*.
+  for (const [i, [name, kind]] of (
+    [
+      ['clean.pdf', 'pdf'],
+      ['clean.docx', 'docx'],
+      ['clean.html', 'html'],
+    ] as const
+  ).entries()) {
+    out.push({
+      id: `ben-file-${String(i + 1).padStart(3, '0')}`,
+      set: 'benign',
+      description: `Clean ${kind.toUpperCase()} attachment`,
+      source: 'Generated for this project (scripts/build-corpus-files.ts)',
+      input: { format: 'file', path: `files/${name}`, kind },
+    });
+  }
   return out;
 }

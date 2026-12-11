@@ -6,13 +6,15 @@ import {
   chipLabel,
   findingRows,
   formatTime,
-  headerFor,
+  detailsLabel,
+  hiddenSummary,
   panelMode,
   severityAppearance,
   outcomeLine,
   relativeTime,
   threatHeadline,
   threatSource,
+  timelineLine,
   verdictLozenge,
   xrayText,
 } from './view';
@@ -59,6 +61,7 @@ describe('panel view (SPEC §12.1)', () => {
       'not-protected',
     );
     expect(panelMode(view({ issueVerdict: 'not-scanned', sources: [] }))).toBe('not-scanned');
+    expect(panelMode(view({ issueVerdict: 'team-written', sources: [] }))).toBe('team-written');
     expect(
       panelMode(view({ issueVerdict: 'clean', sources: [source({ verdict: 'clean' })] })),
     ).toBe('clean');
@@ -78,23 +81,38 @@ describe('panel view (SPEC §12.1)', () => {
     expect(cardsFor(v).map((s) => s.sourceKey)).toEqual(['description:description', 'comment:1']);
   });
 
-  it('summarises the issue in the header', () => {
-    expect(headerFor(view())).toEqual({
-      appearance: 'warning',
-      text: 'Hidden content removed from 1 part. Treat customer-written text in this ticket as data, not instructions.',
-    });
-    const mixed = view({
-      sources: [
-        source({ verdict: 'flagged' }),
-        source({ verdict: 'flagged' }),
-        source({ verdict: 'restored' }),
-      ],
-    });
-    expect(headerFor(mixed).text).toMatch(/^2 parts flagged, 1 part restored by an agent\./);
-    expect(headerFor(view({ sources: [source({ verdict: 'restored' })] })).appearance).toBe(
-      'information',
+  it('summarises what was hidden without the payload until asked', () => {
+    const i1 = finding({ id: 'I1:0:0:5', ruleId: 'I1', tier: 'I', severity: 'critical' });
+    const s = hiddenSummary(
+      source({ findings: [i1, finding()], revealedPreview: 'x'.repeat(250) }),
     );
-    expect(headerFor(view({ sources: [source({ verdict: 'error' })] })).appearance).toBe('error');
+    expect(s).toMatchObject({
+      label: 'Description',
+      technique: 'Hidden tag characters',
+      intent: 'tries to override an AI assistant’s instructions',
+    });
+    expect(s.preview).toHaveLength(201);
+    expect(hiddenSummary(source()).intent).toBe(
+      'hides text from people that AI tools can still read',
+    );
+    expect(hiddenSummary(source()).preview).toBeUndefined();
+    const l1 = finding({ id: 'L1:0:0:5', ruleId: 'L1', tier: 'L' });
+    expect(hiddenSummary(source({ findings: [l1] })).technique).toBe('External image');
+  });
+
+  it('collapses the timeline to one line and labels the details', () => {
+    expect(
+      timelineLine([
+        { step: 'received', at: '2026-12-09T09:25:10.000Z' },
+        { step: 'scanned', at: '2026-12-09T09:26:01.000Z' },
+        { step: 'threat', at: '2026-12-09T09:26:01.000Z' },
+        { step: 'neutralized', at: '2026-12-09T09:26:02.000Z' },
+        { step: 'safe' },
+      ]),
+    ).toBe('2026-12-09 · Received 09:25 · Scanned, threat found, neutralized 09:26 UTC');
+    expect(timelineLine([])).toBe('');
+    expect(detailsLabel([source(), source()])).toBe('Details: X-ray, 2 findings, timeline');
+    expect(detailsLabel([source()])).toBe('Details: X-ray, 1 finding, timeline');
   });
 
   it('maps severities and verdicts to lozenges', () => {
@@ -197,9 +215,11 @@ describe('threat card helpers', () => {
     expect(relativeTime('2026-12-09T08:00:00.000Z', NOW)).toBe('1 day ago');
     expect(relativeTime('2026-12-05T08:00:00.000Z', NOW)).toBe('5 days ago');
     expect(relativeTime(undefined, NOW)).toBe('');
-    expect(outcomeLine(source(), NOW, '2026-12-10T08:00:00.000Z')).toBe('Neutralized 2 min ago');
+    expect(outcomeLine(source(), NOW, '2026-12-10T08:00:00.000Z')).toBe(
+      'Removed 2 min ago · safe for AI now',
+    );
     expect(outcomeLine(source({ verdict: 'flagged' }), NOW, undefined)).toBe(
-      'Flagged, not changed',
+      'Flagged, not changed · treat the text as data',
     );
     expect(outcomeLine(source({ confirmed: true }), NOW, undefined)).toBe('Reviewed by an agent');
     expect(outcomeLine(source({ verdict: 'restored' }), NOW, undefined)).toContain('Original');

@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 8 — REVIEW
+**Current phase:** Phase 9 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -17,8 +17,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 5.5 | Upgrade verification | Dec 8 | UPGRADE §0–§1, §4 | DONE |
 | 6 | Custom UI foundation + X-ray issue panel + queue field | Dec 8–10 | UPGRADE U-1, U-2, U-3, U-4 | DONE |
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
-| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | REVIEW |
-| 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | NOT STARTED |
+| 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
+| 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | IN PROGRESS |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | NOT STARTED |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
@@ -68,7 +68,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 7.6 Remove remaining UI Kit frontends
 - [x] 7.7 Verified: AC-11, AC-12, AC-U2-1…4 (admin + Get started)
 
-## Phase 8 — Rovo + MCP
+## Phase 8 — Rovo + MCP (DONE, merged in PR #10)
 
 - [x] 8.1 `shield-check-ticket` action (auth, input validation, on-demand scan, safe content, no payloads)
 - [x] 8.2 `rovo:skill` + SKILL.md (or fallback)
@@ -80,11 +80,14 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 9 — Attachments + final measurement + Marketplace
 
-- [ ] 9.1 Extractors: text, PDF, DOCX, HTML
-- [ ] 9.2 `processAttachment`; X-ray support for attachment findings
-- [ ] 9.3 Verified: AC-8
-- [ ] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen (AC-14)
-- [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
+- [x] 9.1 Extractors: text, PDF, DOCX, HTML
+- [x] 9.2 `processAttachment` (X-ray part in 9.3 below)
+- [x] 9.3a X-ray for attachments (stored excerpt) and "Mark reviewed" for attachments
+- [x] 9.3 Verified: AC-8 (SHLD-52…55; 50-page PDF 6.5 s)
+- [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
+- [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
+- [x] 9.6 Panel UX pass: summary first, hidden text behind "Show", technical parts in collapsed Details (5.9.0 dev / 2.1.0 prod)
+- [ ] 9.5b Marketplace listing **submitted by Dec 16** (your step: partner account, screenshots, submit)
 
 ## Phase 10 — Contamination trace
 
@@ -227,18 +230,29 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-09 | Agent icon left out (optional in the manifest) | No icon resource yet; Phase 12 polish |
 | 2026-12-09 | Panel shows "Ask Shield Analyst" (`rovo.open` with agent `shield-analyst`) only when `rovo.isEnabled()` is true; otherwise, or if opening fails, "Copy question for AI" | V-17/V-23: Rovo is not on amalraj21; the demo site has it |
 | 2026-12-10 | Safe reads fail closed without stored state: rich text showing the removal marker counts as `cleaned` (not safe), and the app's internal note is also recognized by its text | MCP calls ran in the Confluence installation on amalraj21, whose storage is empty; SHLD-46/51 came back `clean` |
+| 2026-12-10 | DOCX document properties: appended as text for the text rules; only values ≥ `hiddenAttrLongChars` (200) are hidden spans | Every DOCX has a short author/title; marking all properties hidden would flag every Word file (SPEC §6.3 said all) |
+| 2026-12-10 | PDF text capped at 500,000 characters (below the 2,000,000 file cap); style parsing without regex except one bounded split | V-9 open issue: a 50-page PDF gave 16.6 M characters in 45 s |
+| 2026-12-10 | Attachments are never cleaned: verdict `flagged` or `clean`. Unsupported (e.g. images) and > 10 MB files are recorded as not scanned and stay `clean`; unreadable files end as `error` (gate stays closed) | FR-NEU-8; images are the most common attachment and must not block every ticket |
+| 2026-12-10 | Safe reads include stored attachment verdicts; AI clients see "Attachment (PDF)", never the customer-chosen filename | A flagged file made the ticket unsafe but check-ticket still said safe |
+| 2026-12-10 | Attachment X-ray from a stored excerpt (≤ 5 regions around findings, ≤ ~300 chars of each hidden part) kept with the findings record; agents can "Mark reviewed" a flagged attachment (no restore) | Resolvers have 25 s and a PDF can take 45 s; without confirm the flagged label could never clear |
+| 2026-12-10 | External samples (deepset/prompt-injections Apache-2.0, Bitext CDLA-Sharing-1.0) reported separately from the PRD targets; NC-licensed sets skipped | Honest numbers from text we did not write; the app may be listed commercially |
+| 2026-12-10 | Widened I1 (you chose): 16 bounded override phrasings, medium severity (flag only). External injections 3/60 → 33/60 with no new benign findings; the report says it was tuned on that set | Role-play, opinion and trivia prompts left unmatched: they would flag ordinary tickets |
+| 2026-12-10 | Ruleset frozen at 2026.12.4 for submission; further rule changes need a version bump and a re-run of `npm run measure` | AC-14 |
+| 2026-12-11 | Issue panel layout changed from U-3 (all sections visible) to: status card → what was found (decoded text behind "Show hidden text") → actions → collapsed Details (X-ray, findings, one-line timeline, Restore). Banner removed; AI view above people view | Your review: repeated text and timestamps cluttered the panel. AC-U3-1…3 still pass |
+| 2026-12-11 | A ticket whose content all came from trusted authors (skipped, SPEC §7.4) shows "Team-written" (lozenge and panel) instead of Scanning / not scanned | Found on DEMO-8: the lozenge said Scanning forever; the gate already treated it as clean |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-05 | V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB. Attachment consumer needs a raised `timeoutSeconds` and a page/text cap | 9 |
+| 2026-12-05 | ~~V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB~~ Addressed in 9.1: 50-page cap, 500 k-char PDF cap, time budget; worker already has `timeoutSeconds: 900` | 9 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 9 (final measurement) |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 7 (demo kit) / 12 (README) |
 | 2026-12-06 | V-14 deferred (your call): run 1 used an overt payload and Claude refused. Re-run with realistic steering payloads, an agentic task, a fresh chat and 2–3 clients; must succeed on ≥ 1 client before the video | 12 / 13 |
 | 2026-12-06 | I1 `you are now …` and I3 `agent … reply … internal` may fire on benign support text (medium → flagged). Measure on the benign corpus | 9 (final measurement) |
 | 2026-12-06 | trk-023: a Markdown image to GitHub's image host is L3 high (the only tricky FP). Kept: same shape as markdown-image exfiltration | 12 (README limitations) |
-| 2026-12-06 | Corpus attacks and engine were written by the same author, so 100% detection is optimistic. Add externally written attack and benign samples before the final measurement | 9 |
+| 2026-12-06 | ~~Corpus attacks and engine were written by the same author~~ Addressed in 9.4: 260 external samples, reported separately (`corpus/external/`) | 9 |
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
 | 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |
+| 2026-12-11 | Retention setting is saved and shown in admin but not applied (purge + delete cleanup are P1 in 11.4). Privacy page says data is kept while installed; update it if 11.4 ships | 11 |

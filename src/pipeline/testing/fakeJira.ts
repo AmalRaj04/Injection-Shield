@@ -27,6 +27,15 @@ export interface FakeIssue {
   properties: Map<string, unknown>;
 }
 
+export interface FakeAttachment {
+  id: string;
+  issueId: string;
+  filename: string;
+  mimeType: string;
+  bytes: Uint8Array;
+  author?: string;
+}
+
 interface Failure {
   method: string;
   pathPrefix: string;
@@ -51,6 +60,7 @@ export class FakeJira {
   readonly fieldValues = new Map<string, unknown>();
   /** Issue links created through `POST /issueLink`: [inwardKey, outwardKey, type]. */
   readonly links: [string, string, string][] = [];
+  readonly attachments = new Map<string, FakeAttachment>();
   private nextIssue = 30000;
   /** Runs after each successful GET of an issue or comment (to simulate concurrent edits). */
   onRead: ((issue: FakeIssue) => void) | undefined;
@@ -72,6 +82,10 @@ export class FakeJira {
 
   addComment(issueId: string, c: Omit<FakeComment, 'jsdPublic'> & { jsdPublic?: boolean }): void {
     this.issues.get(issueId)?.comments.set(c.id, { jsdPublic: true, ...c });
+  }
+
+  addAttachment(a: FakeAttachment): void {
+    this.attachments.set(a.id, a);
   }
 
   /** The next `times` calls whose method and path prefix match fail with `status`. */
@@ -176,10 +190,27 @@ export class FakeJira {
       });
       return json({ id, key }, 201);
     }
+    if (parts[0] === 'attachment' && method === 'GET') {
+      const id = parts[1] === 'content' ? parts[2] : parts[1];
+      const a = this.attachments.get(id ?? '');
+      if (!a) return empty(404);
+      if (parts[1] === 'content') {
+        return new Response(a.bytes.slice(), {
+          status: 200,
+          headers: { 'Content-Length': String(a.bytes.byteLength) },
+        });
+      }
+      return json({
+        id: a.id,
+        filename: a.filename,
+        mimeType: a.mimeType,
+        size: a.bytes.byteLength,
+        ...(a.author ? { author: { accountId: a.author } } : {}),
+      });
+    }
     if (parts[0] !== 'issue') return empty(404);
     const issue =
-      this.issues.get(parts[1] ?? '') ??
-      [...this.issues.values()].find((i) => i.key === parts[1]);
+      this.issues.get(parts[1] ?? '') ?? [...this.issues.values()].find((i) => i.key === parts[1]);
     if (!issue) return empty(404);
     const sub = parts[2];
     if (sub === undefined) return this.issueRoute(method, issue, body);

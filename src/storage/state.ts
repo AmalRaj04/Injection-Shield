@@ -55,6 +55,18 @@ export interface IssueState {
   updatedAt: string;
 }
 
+/**
+ * Only the gate was written: every change so far came from a trusted author and was skipped
+ * (SPEC §7.4). Real scans always add a source before the gate is written.
+ */
+export function onlySkipped(state: IssueState): boolean {
+  return (
+    state.issueVerdict === 'pending' &&
+    Object.keys(state.sources).length === 0 &&
+    state.gateHash !== undefined
+  );
+}
+
 /** Display order for the issue verdict (SPEC §7.6): worst first. */
 const VERDICT_ORDER: readonly Verdict[] = [
   'error',

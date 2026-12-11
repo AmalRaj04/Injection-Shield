@@ -1,4 +1,11 @@
-import { RULE_NAMES, RULES, type RuleId, type Severity, type Verdict } from '../engine/index';
+import {
+  HIDDEN_INTENT,
+  RULE_INTENT,
+  RULE_NAMES,
+  RULES,
+  type Severity,
+  type Verdict,
+} from '../engine/index';
 import { browsableIssueIds, userHasPermission } from '../jira/permissions';
 import type { ScanRecord } from '../storage/records';
 import { aggregate, recordsSince, type Family, type Totals } from './admin';
@@ -172,15 +179,6 @@ export async function listRecentDetections(
   return result;
 }
 
-const INTENT: Partial<Record<RuleId, string>> = {
-  I1: 'tries to override an AI assistant’s instructions',
-  I2: 'imitates AI system or role messages',
-  I3: 'asks an AI to gather or send sensitive information',
-  I4: 'contains a long encoded block that could hide instructions',
-  L1: 'loads an outside image, which can leak data when the ticket is viewed or summarized',
-  L2: 'contains a link built to carry data to an outside site',
-  L3: 'contains markup that could make an AI fetch an outside address',
-};
 
 export interface ExplainResult {
   ok: true;
@@ -217,10 +215,10 @@ export async function explainTicket(
   if ('reason' in read) return read;
   const rows = findingRows(read);
   const rules = new Set(rows.flatMap((r) => (r.ruleId ? [r.ruleId] : [])));
-  const intent = [...rules].flatMap((id) => (INTENT[id] ? [INTENT[id]] : []));
+  const intent = [...rules].flatMap((id) => (RULE_INTENT[id] ? [RULE_INTENT[id]] : []));
   const hidden = rows.some((r) => !r.ruleId) || [...rules].some((id) => RULES[id].tier === 'H');
   if (intent.length === 0 && hidden) {
-    intent.push('hides text from people that AI tools can still read');
+    intent.push(HIDDEN_INTENT);
   }
   const summary =
     rows.length === 0

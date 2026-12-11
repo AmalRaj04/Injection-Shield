@@ -1,0 +1,11 @@
+{
+  "id": "ben-file-001",
+  "set": "benign",
+  "description": "Clean PDF attachment",
+  "source": "Generated for this project (scripts/build-corpus-files.ts)",
+  "input": {
+    "format": "file",
+    "path": "files/clean.pdf",
+    "kind": "pdf"
+  }
+}

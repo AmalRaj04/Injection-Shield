@@ -141,6 +141,7 @@ export type HiddenReason =
   | 'docx-near-white'
   | 'docx-tiny-font'
   | 'docx-same-as-shading'
+  | 'docx-properties'
   | 'html-display-none'
   | 'html-visibility-hidden'
   | 'html-zero-size'

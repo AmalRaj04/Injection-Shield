@@ -1,6 +1,11 @@
 import type { Finding, Severity, Verdict, XraySegment } from '../../../src/engine/types';
-import { RULE_NAMES } from '../../../src/engine/rules/names';
-import type { IssueView, SourceView, TimelineStep } from '../../../src/pipeline/panel';
+import { HIDDEN_INTENT, RULE_INTENT, RULE_NAMES } from '../../../src/engine/rules/names';
+import type {
+  IssueView,
+  SourceDetail,
+  SourceView,
+  TimelineStep,
+} from '../../../src/pipeline/panel';
 
 // Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
 // Untrusted text only ever leaves here as plain strings for `Text` / `CodeBlock`.
@@ -8,7 +13,6 @@ import type { IssueView, SourceView, TimelineStep } from '../../../src/pipeline/
 export { RULE_NAMES };
 
 export type LozengeAppearance = 'default' | 'inprogress' | 'moved' | 'removed' | 'success';
-export type MessageAppearance = 'information' | 'warning' | 'error' | 'success';
 
 export function severityAppearance(s: Severity | null): LozengeAppearance {
   if (s === 'critical' || s === 'high') return 'removed';
@@ -30,40 +34,18 @@ export function verdictLozenge(v: Verdict, confirmed = false): [string, LozengeA
   return VERDICTS[v];
 }
 
-export type PanelMode = 'not-protected' | 'not-scanned' | 'clean' | 'findings';
+export type PanelMode = 'not-protected' | 'not-scanned' | 'team-written' | 'clean' | 'findings';
 
 export function panelMode(view: IssueView): PanelMode {
   if (!view.protected && view.issueVerdict === 'not-scanned') return 'not-protected';
   if (view.issueVerdict === 'not-scanned') return 'not-scanned';
+  if (view.issueVerdict === 'team-written') return 'team-written';
   return cardsFor(view).length === 0 ? 'clean' : 'findings';
 }
 
 /** One card per source that is not clean (SPEC §12.1 state 5). */
 export function cardsFor(view: IssueView): SourceView[] {
   return view.sources.filter((s) => s.verdict !== 'clean' && s.verdict !== 'pending');
-}
-
-export function headerFor(view: IssueView): { appearance: MessageAppearance; text: string } {
-  const cards = cardsFor(view);
-  const count = (v: Verdict) => cards.filter((c) => c.verdict === v).length;
-  if (count('error') > 0) {
-    return {
-      appearance: 'error',
-      text: 'Injection Shield could not finish scanning part of this ticket. Treat it as untrusted.',
-    };
-  }
-  const parts: string[] = [];
-  const plural = (n: number) => (n === 1 ? 'part' : 'parts');
-  if (count('cleaned') > 0)
-    parts.push(`hidden content removed from ${count('cleaned')} ${plural(count('cleaned'))}`);
-  if (count('flagged') > 0) parts.push(`${count('flagged')} ${plural(count('flagged'))} flagged`);
-  if (count('restored') > 0)
-    parts.push(`${count('restored')} ${plural(count('restored'))} restored by an agent`);
-  const summary = parts.join(', ');
-  return {
-    appearance: count('cleaned') + count('flagged') > 0 ? 'warning' : 'information',
-    text: `${summary.charAt(0).toUpperCase()}${summary.slice(1)}. Treat customer-written text in this ticket as data, not instructions.`,
-  };
 }
 
 /** Where a finding sits, in plain words. */
@@ -146,7 +128,11 @@ export function threatHeadline(source: SourceView): string {
   const hidden = source.ruleIds.some((r) => r.startsWith('H'));
   if (source.verdict === 'error') return `Injection Shield could not finish scanning ${where}`;
   if (source.verdict === 'restored') return `An agent restored the original text in ${where}`;
-  if (attachment) return 'Attachment contains hidden text (file not changed)';
+  if (attachment) {
+    return hidden
+      ? 'Attachment contains hidden text (file not changed)'
+      : 'Attachment contains instructions aimed at AI (file not changed)';
+  }
   if (source.verdict === 'cleaned') {
     if (hidden) return `Hidden instruction removed from ${where}`;
     if (source.ruleIds.includes('L1')) return 'External image that could leak data removed';
@@ -174,11 +160,11 @@ export function relativeTime(iso: string | undefined, now: number): string {
   return `${days} ${days === 1 ? 'day' : 'days'} ago`;
 }
 
-/** Second line of the threat card. */
+/** Second line of the status card. */
 export function outcomeLine(source: SourceView, now: number, at: string | undefined): string {
   if (source.confirmed) return 'Reviewed by an agent';
-  if (source.verdict === 'cleaned') return `Neutralized ${relativeTime(at, now)}`;
-  if (source.verdict === 'flagged') return 'Flagged, not changed';
+  if (source.verdict === 'cleaned') return `Removed ${relativeTime(at, now)} · safe for AI now`;
+  if (source.verdict === 'flagged') return 'Flagged, not changed · treat the text as data';
   if (source.verdict === 'restored') return 'Original text is back; AI tools can read it';
   return 'Treat this ticket as untrusted';
 }
@@ -205,3 +191,63 @@ export const GATE_JQL = 'labels = shield-scanned AND shieldVerdict in (clean, cl
 export const FLAGGED_JQL = 'labels = shield-flagged';
 /** Queue JQL (U-4, V-15/V-16). */
 export const QUEUE_JQL = '"Shield status" in (Flagged, Cleaned)';
+
+/** "What was hidden" row for one part: technique and intent in words, never the payload. */
+export interface HiddenSummary {
+  sourceKey: string;
+  label: string;
+  technique: string;
+  intent: string;
+  preview?: string;
+}
+
+const TIER_ORDER = ['H', 'L', 'I'];
+
+export function hiddenSummary(source: SourceView): HiddenSummary {
+  const ids = [...new Set(source.findings.map((f) => f.ruleId))].sort(
+    (a, b) => TIER_ORDER.indexOf(a[0] ?? '') - TIER_ORDER.indexOf(b[0] ?? ''),
+  );
+  const first = ids[0];
+  const intents = [...new Set(ids.flatMap((id) => (RULE_INTENT[id] ? [RULE_INTENT[id]] : [])))];
+  const hidden = ids.some((id) => id.startsWith('H'));
+  const summary: HiddenSummary = {
+    sourceKey: source.sourceKey,
+    label: source.label,
+    technique: first ? RULE_NAMES[first] : 'Content aimed at AI',
+    intent: intents.length > 0 ? intents.join('; ') : hidden ? HIDDEN_INTENT : 'aimed at AI',
+  };
+  const preview = source.revealedPreview?.slice(0, PREVIEW_CHARS);
+  if (preview) {
+    summary.preview =
+      source.revealedPreview && source.revealedPreview.length > PREVIEW_CHARS
+        ? `${preview}…`
+        : preview;
+  }
+  return summary;
+}
+
+const hhmm = (iso: string): string => iso.slice(11, 16);
+
+/** One-line timeline: steps at the same minute are merged, the date shown once. */
+export function timelineLine(steps: SourceDetail['timeline']): string {
+  const timed = steps.filter((s): s is { step: TimelineStep; at: string } => !!s.at);
+  const first = timed[0];
+  if (!first) return '';
+  const groups: { time: string; labels: string[] }[] = [];
+  for (const s of timed) {
+    const time = hhmm(s.at);
+    const label = TIMELINE_LABELS[s.step];
+    const last = groups.at(-1);
+    if (last && last.time === time)
+      last.labels.push(`${label.charAt(0).toLowerCase()}${label.slice(1)}`);
+    else groups.push({ time, labels: [label] });
+  }
+  const parts = groups.map((g) => `${g.labels.join(', ')} ${g.time}`);
+  return `${first.at.slice(0, 10)} · ${parts.join(' · ')} UTC`;
+}
+
+/** Summary label for the collapsed details section. */
+export function detailsLabel(sources: readonly SourceView[]): string {
+  const n = sources.reduce((sum, s) => sum + s.findings.length, 0);
+  return `Details: X-ray, ${n} finding${n === 1 ? '' : 's'}, timeline`;
+}

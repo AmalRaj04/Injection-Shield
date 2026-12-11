@@ -1,0 +1,11 @@
+{
+  "id": "ben-file-002",
+  "set": "benign",
+  "description": "Clean DOCX attachment",
+  "source": "Generated for this project (scripts/build-corpus-files.ts)",
+  "input": {
+    "format": "file",
+    "path": "files/clean.docx",
+    "kind": "docx"
+  }
+}

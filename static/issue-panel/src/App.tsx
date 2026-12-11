@@ -1,20 +1,14 @@
 import Button from '@atlaskit/button/new';
 import SectionMessage from '@atlaskit/section-message';
-import Tabs, { Tab, TabList, TabPanel } from '@atlaskit/tabs';
 import React, { useCallback, useEffect, useState } from 'react';
 import type { IssueView, PanelResult } from '../../../src/pipeline/panel';
 import { call } from '../../shared/src/call';
-import {
-  cardsFor,
-  formatTime,
-  headerFor,
-  panelMode,
-  TAGLINE,
-  threatSource,
-} from '../../shared/src/view';
-import { SourcePanel } from './SourcePanel';
+import { cardsFor, formatTime, panelMode, TAGLINE, threatSource } from '../../shared/src/view';
 import { row, skeleton, small, stack } from '../../shared/src/styles';
-import { ThreatCard } from './ThreatCard';
+import { Actions } from './Actions';
+import { Details } from './Details';
+import { HiddenList } from './HiddenList';
+import { StatusCard } from './StatusCard';
 
 // Issue context panel (UPGRADE U-3). The status lozenge stays native (dynamicProperties).
 
@@ -32,6 +26,15 @@ export function App(props: { now?: () => number }): React.JSX.Element {
   const now = props.now ?? Date.now;
   const [result, setResult] = useState<PanelResult<IssueView> | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
+  const toggle = useCallback((key: string) => {
+    setRevealed((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }, []);
 
   const load = useCallback(() => {
     void call<IssueView>('getIssueView').then(setResult);
@@ -82,6 +85,17 @@ export function App(props: { now?: () => number }): React.JSX.Element {
       </div>
     );
   }
+  if (mode === 'team-written') {
+    return (
+      <div style={stack()}>
+        <SectionMessage appearance="information" title="Written by your team">
+          This ticket has only content from agents or apps, which Injection Shield does not scan.
+          Customer comments and attachments are scanned as they arrive.
+        </SectionMessage>
+        {refresh}
+      </div>
+    );
+  }
   if (mode === 'clean') {
     return (
       <div style={stack()}>
@@ -98,34 +112,23 @@ export function App(props: { now?: () => number }): React.JSX.Element {
 
   const sources = cardsFor(view);
   const top = threatSource(view);
-  const header = headerFor(view);
   return (
     <div style={stack('space.200')}>
-      {top ? <ThreatCard source={top} at={top.lastScanAt} now={now()} /> : null}
-      <SectionMessage appearance={header.appearance}>{header.text}</SectionMessage>
+      {top ? <StatusCard source={top} now={now()} /> : null}
       {notice ? (
         <SectionMessage appearance="information" title="Update">
           {notice}
         </SectionMessage>
       ) : null}
-      {sources.length === 1 && sources[0] ? (
-        <SourcePanel source={sources[0]} canEdit={view.canEdit} onNotice={onNotice} />
-      ) : (
-        <Tabs id="shield-sources">
-          <TabList>
-            {sources.map((s) => (
-              <Tab key={s.sourceKey}>{s.label}</Tab>
-            ))}
-          </TabList>
-          {sources.map((s) => (
-            <TabPanel key={s.sourceKey}>
-              <div style={{ width: '100%' }}>
-                <SourcePanel source={s} canEdit={view.canEdit} onNotice={onNotice} />
-              </div>
-            </TabPanel>
-          ))}
-        </Tabs>
-      )}
+      <HiddenList sources={sources} revealed={revealed} onToggle={toggle} />
+      <Actions sources={sources} canEdit={view.canEdit} onNotice={onNotice} />
+      <Details
+        sources={sources}
+        canEdit={view.canEdit}
+        revealed={revealed}
+        onReveal={toggle}
+        onNotice={onNotice}
+      />
       <div style={row}>
         <span style={small}>Last scan: {formatTime(view.lastScanAt)}</span>
         {refresh}

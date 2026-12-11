@@ -1,7 +1,7 @@
 import type { Verdict } from '../engine/index';
 import { getIssueBasics } from '../jira/issues';
 import { hoursBetween } from '../lib/time';
-import { loadState, type IssueState } from '../storage/state';
+import { loadState, onlySkipped, type IssueState } from '../storage/state';
 import type { PipelineDeps } from './deps';
 
 // Collapsed-panel lozenge (SPEC §11.2; shape confirmed by V-11).
@@ -42,6 +42,7 @@ export interface StatusInput {
 export function statusFor({ state, isProtected, createdAt, now }: StatusInput): PanelStatus {
   if (state && state.issueVerdict !== 'pending') return lozenge(BY_VERDICT[state.issueVerdict]);
   if (!isProtected) return lozenge(['Off', 'default']);
+  if (state && onlySkipped(state)) return lozenge(['Team-written', 'default']);
   if (state || (createdAt && hoursBetween(isoOffset(createdAt), now) < SCANNING_HOURS)) {
     return lozenge(['Scanning', 'inprogress']);
   }
