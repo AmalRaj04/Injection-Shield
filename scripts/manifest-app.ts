@@ -6,7 +6,7 @@ import { join } from 'node:path';
 // for listing. `npm run deploy:marketplace` switches to the copy and always switches back.
 
 const ID = /^ari:cloud:ecosystem::app\/[0-9a-f-]{36}$/;
-const LINE = /^(  id: )ari:cloud:ecosystem::app\/[0-9a-f-]{36}$/m;
+const LINE = /^( {2}id: )ari:cloud:ecosystem::app\/[0-9a-f-]{36}$/m;
 
 export type Target = 'judges' | 'marketplace';
 
