@@ -239,6 +239,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | Widened I1 (you chose): 16 bounded override phrasings, medium severity (flag only). External injections 3/60 → 33/60 with no new benign findings; the report says it was tuned on that set | Role-play, opinion and trivia prompts left unmatched: they would flag ordinary tickets |
 | 2026-12-10 | Ruleset frozen at 2026.12.4 for submission; further rule changes need a version bump and a re-run of `npm run measure` | AC-14 |
 | 2026-12-11 | Issue panel layout changed from U-3 (all sections visible) to: status card → what was found (decoded text behind "Show hidden text") → actions → collapsed Details (X-ray, findings, one-line timeline, Restore). Banner removed; AI view above people view | Your review: repeated text and timestamps cluttered the panel. AC-U3-1…3 still pass |
+| 2026-12-11 | A ticket whose content all came from trusted authors (skipped, SPEC §7.4) shows "Team-written" (lozenge and panel) instead of Scanning / not scanned | Found on DEMO-8: the lozenge said Scanning forever; the gate already treated it as clean |
 
 ## Open issues
 
