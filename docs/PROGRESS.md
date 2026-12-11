@@ -83,8 +83,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.1 Extractors: text, PDF, DOCX, HTML
 - [x] 9.2 `processAttachment` (X-ray part in 9.3 below)
 - [x] 9.3a X-ray for attachments (stored excerpt) and "Mark reviewed" for attachments
-- [ ] 9.3 Verified: AC-8
-- [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14). Attachment p95 timing on the dev site still to read (with 9.3 site checks)
+- [x] 9.3 Verified: AC-8 (SHLD-52…55; 50-page PDF 6.5 s)
+- [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
 - [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
 
 ## Phase 10 — Contamination trace

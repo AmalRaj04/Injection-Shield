@@ -133,6 +133,18 @@ Version 5.5.0 (plus fix `7dc795a`). MCP checks from Claude Code on amalraj21 (SH
 | Account id in action calls | pass | `forge logs`: `action.called` with `account-id-present` for Rovo and MCP calls |
 | Bug found: MCP verdict on amalraj21 | fixed | MCP calls ran in the app's Confluence installation (empty storage), so SHLD-46/51 came back `clean`, `safeToActOn: true`. Safe reads now fail closed on Shield's removal marker and recognize the app's note by its text; regression tests added. Stats and detections over MCP on that site stay empty (open issue) |
 
+## Phase 9 acceptance (2026-12-11)
+
+Version 5.7.0/5.8.0 on amalraj21 (SHLD). You raised portal requests as cust1 with corpus attachments; timings from `forge logs` (`attachment.done`).
+
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC-8 PDF with invisible text: flagged, file unchanged, panel lists file and finding | pass | SHLD-52 (`hidden-render-mode.pdf`): "Attachment contains hidden text (file not changed)", X-ray shows the hidden sentence in "What AI reads", findings H6 + I1 critical. No write call to attachments exists in the code; `processAttachment.test.ts` asserts no attachment writes. Logged size 1,272 bytes = the corpus file |
+| Hidden Word and HTML attachments | pass | SHLD-53 (`hidden-vanish.docx`, Word excerpt with document properties), SHLD-54 (`display-none.html`): flagged, H6 + I1 |
+| Clean attachment | pass | SHLD-55 (`clean.pdf`): "No hidden or AI-directed content found" |
+| Attachment scan time (PRD §3.3: p95 ≤ 60 s) | pass | 2.3–4.1 s for the four corpus files; `v9-50-pages.pdf` (5.2 MB, 50 pages) 6.5 s, stopped at the 500 k-character PDF cap (`truncated`), still flagged |
+| AC-14 corpus meets PRD §3.3, reproducible | pass | `npm run measure`, ruleset 2026.12.4: hidden 100% (38/38), benign high FP 0/203, tricky 1/30 (explained). External samples reported separately: injections 33/60 (tuned on that set; 3/60 before), support tickets 0/200 flagged |
+
 ## Notes
 
 - 2026-12-05: app-created issues SHLD-1…14, the app's internal note and the app's description edit produced **0** `spike.event` lines → `ignoreSelf: true` suppresses the app's own writes (supports the no-loop design in SPEC §7.1). V-1 (customer events do fire) still to check.
