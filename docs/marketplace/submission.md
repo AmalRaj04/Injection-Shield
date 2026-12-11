@@ -1,6 +1,22 @@
 # Submission values — Injection Shield
 
-Copy these into the developer console and the Marketplace forms. Links work once `phase-9-attachments` is merged to `main`.
+Copy these into the developer console and the Marketplace forms. Links point at `main`.
+
+## Submission record
+
+| Item | Value |
+| --- | --- |
+| Submitted | 2026-12-11, pending Atlassian approval |
+| Marketplace app (listing) id | 2686102330 (manage: https://marketplace.atlassian.com/manage/apps/2686102330) |
+| Marketplace app key | `com.injectionshield.jira` (the key suggested for the form; check it under Details if a different one was entered) |
+| Version under review | 2.0.0 (build 2000000); later deploys 2.1.0 and 2.2.0 are private until approval |
+| Review ticket (Codegeist bonus-prize link) | ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 |
+| Partner verification ticket | ECOHELP-196448 |
+| Privacy & Security tab | Completed 2026-12-11 (answers below) |
+| Security questionnaire | Partner, Partner - Extended, Forge, Vulnerabilities and Contacts tabs completed and submitted for review 2026-12-11 |
+| App B (Marketplace copy) | Forge app `ari:cloud:ecosystem::app/3fe3f52d-e80c-4c36-8434-547c446beb8a`, deploy with `npm run deploy:marketplace` |
+| App A (judges, "Injection Shield (Codegeist)") | Forge app `ari:cloud:ecosystem::app/6fd514a5-47f1-4e98-b281-4a39fe02d31d`; sharing on, installation link kept by you (not committed: it contains a signature); never submit to Marketplace |
+| Vendor | Amal Raj |
 
 ## Developer console → Distribution → Edit
 
