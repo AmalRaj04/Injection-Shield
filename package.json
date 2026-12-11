@@ -16,6 +16,7 @@
     "fixtures": "tsx scripts/build-corpus-files.ts",
     "deploy:dev": "npm run build:ui && forge deploy -e development",
     "deploy:prod": "npm run build:ui && forge deploy -e production",
+    "deploy:marketplace": "npm run build:ui && tsx scripts/manifest-app.ts marketplace && forge deploy -e production; s=$?; tsx scripts/manifest-app.ts judges && exit $s",
     "format": "prettier --write .",
     "corpus:write": "tsx scripts/write-corpus.ts",
     "build:ui": "tsx scripts/build-ui.ts",

@@ -87,12 +87,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
 - [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
 - [x] 9.6 Panel UX pass: summary first, hidden text behind "Show", technical parts in collapsed Details (5.9.0 dev / 2.1.0 prod)
-- [ ] 9.5b Marketplace listing **submitted by Dec 16** (your step: partner account, screenshots, submit)
+- [ ] 9.5c Marketplace copy (app B) registered and deployed with `npm run deploy:marketplace`
+- [ ] 9.5b Marketplace listing of app B **submitted by Dec 16** (your step: partner account, submit); keep the review ticket link
 
 ## Phase 10 — Contamination trace
 
 - [ ] 10.1 Engine fingerprints + tests
-- [ ] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL, CQL (if V-21)
+- [ ] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL (Jira only; no Confluence/CQL)
 - [ ] 10.3 Verification + `contamination-link` entity
 - [ ] 10.4 Clean copy (propagation trust) / flag-only paths
 - [ ] 10.5 Panel spread map + threat card count
@@ -108,7 +109,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 12 — Release
 
-- [ ] 12.1 Production deploy; install link tested on a fresh site (AC-15)
+- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15)
 - [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script
 - [ ] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy
 - [ ] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP, Teamwork Graph
@@ -240,6 +241,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-10 | Ruleset frozen at 2026.12.4 for submission; further rule changes need a version bump and a re-run of `npm run measure` | AC-14 |
 | 2026-12-11 | Issue panel layout changed from U-3 (all sections visible) to: status card → what was found (decoded text behind "Show hidden text") → actions → collapsed Details (X-ray, findings, one-line timeline, Restore). Banner removed; AI view above people view | Your review: repeated text and timestamps cluttered the panel. AC-U3-1…3 still pass |
 | 2026-12-11 | A ticket whose content all came from trusted authors (skipped, SPEC §7.4) shows "Team-written" (lozenge and panel) instead of Scanning / not scanned | Found on DEMO-8: the lozenge said Scanning forever; the gate already treated it as clean |
+| 2026-12-11 | Two Forge apps from one codebase: app A (`6fd514a5…`, today's app) is never submitted and keeps the Codegeist installation link; app B is a registered copy submitted to Marketplace. `forge-apps.json` holds both ids; `npm run deploy:marketplace` switches the manifest to B, deploys production, and switches back | Submitting an app turns off its installation link (Forge "Distribute your apps"); Codegeist requires one, and Devpost staff confirmed a listing link is not accepted |
+| 2026-12-11 | Jira only: Phase 10 drops Confluence search (V-21 path) | Your call; free Marketplace listings are not allowed for apps that require a second Atlassian app |
 
 ## Open issues
 
