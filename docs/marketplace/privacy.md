@@ -1,7 +1,5 @@
 # Privacy policy and data handling — Injection Shield
 
-Placeholder to fill before publishing: `SUPPORT_EMAIL`.
-
 If automatic retention ships (Phase 11, P1), update the Retention section.
 
 Effective date: 2026-12-11
@@ -55,7 +53,7 @@ These stay in Jira like any other ticket data.
 
 - In this version, data in Forge storage (originals, scan state, findings, excerpts, scan records, audit events) is kept while the app is installed.
 - The Data retention setting is saved but not yet applied. Automatic removal of originals after that many days, and cleanup when a ticket is deleted, are planned for a later version.
-- To remove stored data now, uninstall the app (see below) or contact `SUPPORT_EMAIL`.
+- To remove stored data now, uninstall the app (see below) or contact injectionshield.support@gmail.com.
 
 ## No egress
 
@@ -83,8 +81,8 @@ App logs contain only ids, rule ids, counts, verdicts and timings. They never co
 - Data in Forge storage is deleted by Atlassian under its Forge data lifecycle: after uninstall it is soft-deleted and can be recovered for 28 days, then removed under Atlassian's data retention policy ([Forge hosted storage data lifecycle](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/)).
 - Labels, the issue property, internal notes and cleaned text already written to tickets stay in Jira. Admins can remove them with normal Jira tools.
 - To restore a ticket's original text, use Restore original in the issue panel before uninstalling.
-- To ask for deletion of your data sooner, contact `SUPPORT_EMAIL`.
+- To ask for deletion of your data sooner, contact injectionshield.support@gmail.com.
 
 ## Contact
 
-Privacy questions: `SUPPORT_EMAIL`
+Privacy questions: injectionshield.support@gmail.com

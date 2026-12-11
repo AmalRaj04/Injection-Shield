@@ -1,6 +1,6 @@
 # Security self-assessment answers — Injection Shield
 
-Draft answers for Atlassian's Marketplace security self-assessment. Sources: SPEC §15, CLAUDE.md security rules, `manifest.yml`, `.github/workflows/ci.yml`. Placeholder: `SUPPORT_EMAIL`.
+Draft answers for Atlassian's Marketplace security self-assessment. Sources: SPEC §15, CLAUDE.md security rules, `manifest.yml`, `.github/workflows/ci.yml`.
 
 ## Platform and hosting
 
@@ -103,4 +103,4 @@ Pinned with `package-lock.json`, installed with `npm ci`. `npm audit` must show 
 
 ## Vulnerability reporting
 
-Report security issues to `SUPPORT_EMAIL`. Please do not include real customer data in reports.
+Report security issues to injectionshield.support@gmail.com. Please do not include real customer data in reports.

@@ -1,10 +1,8 @@
 # Support and documentation — Injection Shield
 
-Placeholder to fill before submitting: `SUPPORT_EMAIL`.
-
 ## Getting help
 
-- Email: `SUPPORT_EMAIL`
+- Email: injectionshield.support@gmail.com
 - Documentation: https://github.com/AmalRaj04/Injection-Shield/blob/main/docs/marketplace/support.md
 - We aim to reply within 2 business days.
 
