@@ -87,7 +87,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
 - [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
 - [x] 9.6 Panel UX pass: summary first, hidden text behind "Show", technical parts in collapsed Details (5.9.0 dev / 2.1.0 prod)
-- [ ] 9.5c Marketplace copy (app B) registered and deployed with `npm run deploy:marketplace`
+- [x] 9.5c Marketplace copy (app B, `3fe3f52d…`) registered and deployed with `npm run deploy:marketplace` (production 2.0.0)
 - [ ] 9.5b Marketplace listing of app B **submitted by Dec 16** (your step: partner account, submit); keep the review ticket link
 
 ## Phase 10 — Contamination trace
