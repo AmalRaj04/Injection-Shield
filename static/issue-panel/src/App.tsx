@@ -85,6 +85,17 @@ export function App(props: { now?: () => number }): React.JSX.Element {
       </div>
     );
   }
+  if (mode === 'team-written') {
+    return (
+      <div style={stack()}>
+        <SectionMessage appearance="information" title="Written by your team">
+          This ticket has only content from agents or apps, which Injection Shield does not scan.
+          Customer comments and attachments are scanned as they arrive.
+        </SectionMessage>
+        {refresh}
+      </div>
+    );
+  }
   if (mode === 'clean') {
     return (
       <div style={stack()}>

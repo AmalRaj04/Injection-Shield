@@ -34,11 +34,12 @@ export function verdictLozenge(v: Verdict, confirmed = false): [string, LozengeA
   return VERDICTS[v];
 }
 
-export type PanelMode = 'not-protected' | 'not-scanned' | 'clean' | 'findings';
+export type PanelMode = 'not-protected' | 'not-scanned' | 'team-written' | 'clean' | 'findings';
 
 export function panelMode(view: IssueView): PanelMode {
   if (!view.protected && view.issueVerdict === 'not-scanned') return 'not-protected';
   if (view.issueVerdict === 'not-scanned') return 'not-scanned';
+  if (view.issueVerdict === 'team-written') return 'team-written';
   return cardsFor(view).length === 0 ? 'clean' : 'findings';
 }
 

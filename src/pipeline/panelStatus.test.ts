@@ -49,6 +49,15 @@ describe('statusFor (SPEC §11.2)', () => {
     ]);
   });
 
+  it('shows Team-written when only trusted content was skipped, however old', () => {
+    const skipped = { ...state('pending'), gateHash: 'g' };
+    expect(label(statusFor({ ...base, state: skipped }))).toEqual(['Team-written', 'default']);
+    expect(label(statusFor({ ...base, state: skipped, isProtected: false }))).toEqual([
+      'Off',
+      'default',
+    ]);
+  });
+
   it('normalises Jira time offsets', () => {
     expect(isoOffset('2026-12-07T12:46:43.887+0530')).toBe('2026-12-07T12:46:43.887+05:30');
     expect(isoOffset(NOW)).toBe(NOW);

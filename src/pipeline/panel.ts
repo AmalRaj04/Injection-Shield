@@ -18,7 +18,7 @@ import { userHasPermission } from '../jira/permissions';
 import { loadFindings } from '../storage/findings';
 import { loadOriginal } from '../storage/originals';
 import { toEngineSettings, type Settings } from '../storage/settings';
-import { loadState, type SourceState } from '../storage/state';
+import { loadState, onlySkipped, type SourceState } from '../storage/state';
 import type { PipelineDeps } from './deps';
 import { parseReviewKey, type ScanTextJob, type TextSourceType } from './jobs';
 import { loadSource } from './sources';
@@ -54,7 +54,7 @@ export interface SourceView {
 
 export interface IssueView {
   protected: boolean;
-  issueVerdict: Verdict | 'not-scanned';
+  issueVerdict: Verdict | 'not-scanned' | 'team-written';
   lastScanAt?: string;
   engineVersion?: string;
   sources: SourceView[];
@@ -141,7 +141,13 @@ export async function getIssueView(
     .at(-1);
   const view: IssueView = {
     protected: deps.settings.projects.includes(projectKey),
-    issueVerdict: state && state.issueVerdict !== 'pending' ? state.issueVerdict : 'not-scanned',
+    issueVerdict: !state
+      ? 'not-scanned'
+      : state.issueVerdict !== 'pending'
+        ? state.issueVerdict
+        : onlySkipped(state)
+          ? 'team-written'
+          : 'not-scanned',
     sources: sources.map(([key, s]) => sourceView(key, s)),
     canEdit: await canEditIssue(deps.userRequest, issueId),
   };

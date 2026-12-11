@@ -150,6 +150,13 @@ describe('issue panel states', () => {
     expect(screen.getByText(/has not scanned this ticket yet/)).toBeTruthy();
   });
 
+  it('team-written explains that agent content is not scanned', async () => {
+    serve({ ok: true, data: issueView({ issueVerdict: 'team-written', sources: [] }) });
+    await renderApp();
+    expect(screen.getByText('Written by your team')).toBeTruthy();
+    expect(screen.queryByText(/has not scanned this ticket yet/)).toBeNull();
+  });
+
   it('clean shows the tagline', async () => {
     serve({
       ok: true,

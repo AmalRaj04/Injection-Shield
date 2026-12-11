@@ -61,6 +61,7 @@ describe('panel view (SPEC §12.1)', () => {
       'not-protected',
     );
     expect(panelMode(view({ issueVerdict: 'not-scanned', sources: [] }))).toBe('not-scanned');
+    expect(panelMode(view({ issueVerdict: 'team-written', sources: [] }))).toBe('team-written');
     expect(
       panelMode(view({ issueVerdict: 'clean', sources: [source({ verdict: 'clean' })] })),
     ).toBe('clean');

@@ -111,6 +111,27 @@ describe('getIssueView (SPEC §11.1)', () => {
       data: { protected: false, issueVerdict: 'not-scanned', sources: [], canEdit: false },
     });
   });
+
+  it('shows a ticket with only agent-written content as team-written, not scanning', async () => {
+    const { deps, jira } = await setup();
+    jira.users.set('agent-9', { accountType: 'atlassian', agentIn: ['SHLD'] });
+    jira.addIssue({ id: '10020', key: 'SHLD-20', reporter: 'agent-9', description: doc(p(t(VPN))) });
+    const res = await processText(deps, {
+      v: 1,
+      kind: 'scan-text',
+      issueId: '10020',
+      trigger: 'event',
+      enqueuedAt: NOW,
+      sourceType: 'description',
+      sourceId: 'description',
+      actorAccountId: 'agent-9',
+    });
+    expect(res).toEqual({ status: 'skipped', reason: 'trusted' });
+    expect(await getIssueView(deps, '10020')).toMatchObject({
+      ok: true,
+      data: { issueVerdict: 'team-written', sources: [] },
+    });
+  });
 });
 
 describe('getSourceDetail', () => {
