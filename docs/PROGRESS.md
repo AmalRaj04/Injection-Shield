@@ -85,7 +85,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 9.3a X-ray for attachments (stored excerpt) and "Mark reviewed" for attachments
 - [x] 9.3 Verified: AC-8 (SHLD-52…55; 50-page PDF 6.5 s)
 - [x] 9.4 Final measurement meets PRD §3.3; RULESET_VERSION frozen at 2026.12.4 (AC-14); attachment timing well under 60 s
-- [ ] 9.5 Production deploy + Marketplace listing **submitted by Dec 16** (screenshots from Custom UI)
+- [x] 9.5a Production deploy (2.0.0, 2026-12-11) + listing docs in `docs/marketplace/`
+- [ ] 9.5b Marketplace listing **submitted by Dec 16** (your step: partner account, screenshots, submit)
 
 ## Phase 10 — Contamination trace
 
@@ -251,3 +252,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
 | 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |
+| 2026-12-11 | Retention setting is saved and shown in admin but not applied (purge + delete cleanup are P1 in 11.4). Privacy page says data is kept while installed; update it if 11.4 ships | 11 |
