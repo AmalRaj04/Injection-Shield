@@ -2,6 +2,8 @@
 
 Six screenshots, in upload order. Captions are the text for the listing.
 
+Final files: `docs/marketplace/screenshots/1-…6-*.png`, 2940 × 1666 each.
+
 ## Rules for every shot
 
 - Size: 1840 × 900 px or larger (same size for all six). Use a browser window at least 1840 px wide; crop, do not scale up.
@@ -35,9 +37,9 @@ Six screenshots, in upload order. Captions are the text for the listing.
 ## 3. Detections
 
 - **Page:** ⚙ Settings → Apps → Injection Shield → **Detections** tab.
-- **State:** no filters except the date range; at least 6 rows covering cleaned and flagged verdicts and an attachment row; one row expanded.
-- **Must be visible:** filter bar (project, verdict, tier, dates); table columns with issue key, verdict, severity and technique; the expanded row's summary.
-- **Caption:** "Every scan is logged with verdict, severity and technique. Filter by project, verdict, tier or date."
+- **State:** no filters; rows covering cleaned, flagged and clean results, including the DEMO-14 attachment row.
+- **Must be visible:** filter bar (project, result, dates); table columns with time, ticket, source, result, severity, rules and trigger.
+- **Caption:** "Every scan is logged with verdict, severity and technique. Filter by project, result or date."
 
 ## 4. Shield Analyst in Rovo chat
 
