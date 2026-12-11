@@ -12,6 +12,12 @@ Six screenshots, in upload order. Captions are the text for the listing.
 - Do not show a full attack payload in readable form outside the X-ray view (UPGRADE U-1).
 - Before each shot, wait until skeletons are gone and the panel shows final data.
 
+## Demo site links (production install on one-atlas-invx)
+
+- Admin page (shots 2, 3): `https://one-atlas-invx.atlassian.net/jira/settings/apps/6fd514a5-47f1-4e98-b281-4a39fe02d31d/313cbae5-da22-4d87-8649-c695e0ac4b01`
+- Get started (shot 5): `https://one-atlas-invx.atlassian.net/jira/settings/apps/get-started/6fd514a5-47f1-4e98-b281-4a39fe02d31d/313cbae5-da22-4d87-8649-c695e0ac4b01`
+- Shot 1 ticket: DEMO-9 ("Password reset link not working"). Shot 4: open "Ask Shield Analyst" from DEMO-9's panel, then ask the starter question.
+
 ## 1. X-ray issue panel on a cleaned ticket
 
 - **Page:** demo ticket A ("Password reset link not working"), agent view in the JSM queue, Injection Shield panel expanded in the right-hand column.
