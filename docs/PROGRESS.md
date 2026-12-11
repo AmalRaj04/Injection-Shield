@@ -250,7 +250,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
-| 2026-12-11 | Save the Marketplace review ticket link for the Codegeist form (bonus prize field) | 13 |
+| 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
+| 2026-12-11 | Review blocked on 3 required actions: Partner Verification (ECOHELP-196448, yours), Privacy & Security tab on the listing, Security Questionnaire on the ticket (answers in `docs/marketplace/security.md`, `submission.md`) | 9 |
 | 2026-12-05 | ~~V-9: 50-page/4.9 MB PDF parse took 45 s and 425 MB~~ Addressed in 9.1: 50-page cap, 500 k-char PDF cap, time budget; worker already has `timeoutSeconds: 900` | 9 |
 | 2026-12-06 | Plain email strips U+200B: zero-width decoding unreliable for email; corpus email fixtures use the altered form | 9 (final measurement) |
 | 2026-12-06 | Link-title (L2) only reachable via API (HTML email drops `title`, portal cannot set it); don't demo it from email | 7 (demo kit) / 12 (README) |
