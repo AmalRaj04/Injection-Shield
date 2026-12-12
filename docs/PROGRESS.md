@@ -110,7 +110,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 12 — Release
 
-- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15). Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Deploys waiting for you (auto mode blocks production deploys)
+- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15). Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Deployed 2026-12-13: app A production 2.5.0, app B production 2.4.0 (2.3.0 also deployed by a retry after a transient failure); both minor and Runs on Atlassian eligible. Waiting: one-atlas-invx update + production log check, install link test
 - [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script. `docs/demo-site.md` written (tour, MCP, reset via Demo kit); setup on one-atlas-invx waiting for you
 - [x] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy (no violations; only short technical examples in threat-model/detection docs)
 - [x] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP (`docs/submission/`); Teamwork Graph left out
