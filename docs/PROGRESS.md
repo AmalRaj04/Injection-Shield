@@ -97,7 +97,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 10.3 Verification + trace record (`trace:<issueId>`)
 - [x] 10.4 Clean copy (propagation trust) / flag-only paths
 - [x] 10.5 Panel spread map + threat card count (panel 206 KB gzipped)
-- [ ] 10.6 Verified: AC-U8-1…3
+- [ ] 10.6 Verified: AC-U8-1…3 — gate green (672 tests, forge lint clean), dev 5.13.0 deployed (minor, no new scopes); site check on amalraj21 (dev) waiting for you; AC-U8-3 covered by unit tests
 
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion
 
