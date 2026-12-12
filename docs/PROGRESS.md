@@ -104,7 +104,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
-- [ ] 11.4 P1: retention + cleanup ✓, backfill ✓, CSV export ✓, custom fields + agent scanning (EML left out)
+- [x] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning, copy notice (EML left out)
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
@@ -255,12 +255,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Retention removes, after the retention days: originals (and the state's `origKey`, so Restore disappears), finding details and decoded previews, copy traces, scan records. Audit events are kept 365 days; the purge writes one `retention-purge` audit event with counts. A deleted issue queues a `cleanup` job (any project) that removes all its data except audit events | SPEC §7.10; ticket text never outlives the setting |
 | 2026-12-12 | Backfill: admin Settings card "Scan recent tickets" (protected project, 1–30 days, ≤ 500 tickets, flag only unless "Clean hidden content too"); pages of 50 on the backfill queue (concurrency key `issue-backfill`, one run at a time), normal scan/attachment jobs per ticket; run status in `backfill:<runId>` and `backfill:last`; start/stop audited. Replaces the "Coming later" card | SPEC §7.9; judges see results on existing tickets after a fresh install |
 | 2026-12-12 | CSV export (Custom UI): Detections "Export CSV" pages the current filters (≤ 1,000 rows), starts a blob download and always offers "Copy CSV" in case the app frame blocks downloads; formula-start cells prefixed with `'` | V-12 was UI Kit only; the download is unverified in the Custom UI sandbox until the site check |
+| 2026-12-12 | Custom fields: admin picks text custom fields (paragraph / short text, from `GET /field`) in Settings "More to scan"; source key `customfield:<id>`, read with `expand=names` (label "Field: <name>"), ADF or plain text, written back like the description; scanned on create, on change and by backfill. Not part of safe reads (AI tools get summary, description and comments only) | SPEC §7.4 table; field names are configuration, not personal data |
+| 2026-12-12 | "Also scan content written by agents" toggle in "More to scan" (`scanAgentContent`, flag only, never cleaned). Unprotected-project panel shows "Copied hidden content found" with the origin when the `injection-shield-copy` property is set | Phase 10 follow-up from the ENG-1 site check |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-12 | In an unprotected project the panel only says "not protected"; a found copy (e.g. ENG-1) shows only as label `shield-copy-found`. Consider a panel line "Copy of SHLD-57 found" | 11 |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |

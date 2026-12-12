@@ -11,6 +11,7 @@ import {
   isAdmin,
   listDetections,
   listServiceDeskProjects,
+  listTextFields,
   updateSettings,
   type AdminDeps,
   type AdminResult,
@@ -67,6 +68,10 @@ resolver.define(
 );
 resolver.define('setRecipeDone', run('setRecipeDone', setRecipeDone));
 
+resolver.define(
+  'listTextFields',
+  run('listTextFields', (deps) => listTextFields(deps)),
+);
 resolver.define(
   'getBackfill',
   run('getBackfill', (deps) => getBackfill(deps)),

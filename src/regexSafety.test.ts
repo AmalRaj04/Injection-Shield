@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIST_SEPARATOR } from './extractors/css';
 import { SECONDS } from './jira/client';
-import { BROWSE_KEY } from './jira/links';
+import { BROWSE_KEY, ORIGIN_KEY } from './jira/links';
 import { CURSOR, ISO_DATE, PROJECT_KEY as ADMIN_PROJECT_KEY } from './pipeline/admin';
 import { PROJECT_KEY as ANALYST_PROJECT_KEY } from './pipeline/analyst';
 import { NON_DIGIT } from './pipeline/backfill';
@@ -28,6 +28,7 @@ const REGEXES: Record<string, RegExp> = {
   LIST_SEPARATOR,
   SECONDS,
   BROWSE_KEY,
+  ORIGIN_KEY,
   CURSOR,
   ISO_DATE,
   ADMIN_PROJECT_KEY,

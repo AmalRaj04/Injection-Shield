@@ -2,7 +2,8 @@ import { Queue, type PushEvent } from '@forge/events';
 
 // Job types and queues (SPEC §4, §7.1).
 
-export type TextSourceType = 'summary' | 'description' | 'comment';
+/** `customfield`: an admin-chosen text custom field; its source id is the field id. */
+export type TextSourceType = 'summary' | 'description' | 'comment' | 'customfield';
 
 interface BaseJob {
   v: 1;
@@ -69,7 +70,13 @@ export type Job =
   | CleanupJob
   | BackfillPageJob;
 
-const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
+const TEXT_SOURCES: ReadonlySet<string> = new Set([
+  'summary',
+  'description',
+  'comment',
+  'customfield',
+]);
+const CUSTOM_FIELD_ID = /^customfield_\d{5,20}$/;
 
 /** A source the panel may show or confirm: a text source key or `attachment:<id>`. */
 export function parseReviewKey(
@@ -91,6 +98,7 @@ export function parseSourceKey(
   const sourceType = key.slice(0, sep);
   const sourceId = key.slice(sep + 1);
   if (sep < 1 || !TEXT_SOURCES.has(sourceType) || sourceId.length === 0) return undefined;
+  if (sourceType === 'customfield' && !CUSTOM_FIELD_ID.test(sourceId)) return undefined;
   return { sourceType: sourceType as TextSourceType, sourceId };
 }
 

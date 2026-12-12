@@ -145,6 +145,23 @@ describe('issue panel states', () => {
     expect(await serious(c)).toEqual([]);
   });
 
+  it('not protected, but a flagged copy: warns and links the origin', async () => {
+    serve({
+      ok: true,
+      data: issueView({
+        protected: false,
+        issueVerdict: 'not-scanned',
+        sources: [],
+        copyOf: 'SHLD-57',
+      }),
+    });
+    const c = await renderApp();
+    expect(screen.getByText('Copied hidden content found')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'SHLD-57' })).toBeTruthy();
+    expect(screen.getByText('This project is not protected')).toBeTruthy();
+    expect(await serious(c)).toEqual([]);
+  });
+
   it('not scanned yet', async () => {
     serve({ ok: true, data: issueView({ issueVerdict: 'not-scanned', sources: [] }) });
     await renderApp();

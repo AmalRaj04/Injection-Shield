@@ -3,7 +3,12 @@ import SectionMessage from '@atlaskit/section-message';
 import Toggle from '@atlaskit/toggle';
 import React, { useEffect, useState } from 'react';
 import type { RuleId, Tier } from '../../../src/engine/types';
-import type { DetectionInfo, ProjectRef, SettingsView } from '../../../src/pipeline/admin';
+import type {
+  DetectionInfo,
+  ProjectRef,
+  SettingsView,
+  TextField,
+} from '../../../src/pipeline/admin';
 import { call } from '../../shared/src/call';
 import { card, grid, heading, input, row, small, stack } from '../../shared/src/styles';
 import { Failure, Loading, useResolver } from '../../shared/src/ui';
@@ -15,7 +20,14 @@ import { Backfill } from './Backfill';
 type Patch = Partial<
   Pick<
     SettingsView,
-    'projects' | 'mode' | 'enabledRules' | 'allowedDomains' | 'markerText' | 'retentionDays'
+    | 'projects'
+    | 'mode'
+    | 'enabledRules'
+    | 'allowedDomains'
+    | 'markerText'
+    | 'retentionDays'
+    | 'customFieldIds'
+    | 'scanAgentContent'
   >
 >;
 
@@ -70,6 +82,8 @@ function SaveCard(props: {
 export function Settings(props: { projects: ProjectRef[] }): React.JSX.Element {
   const [res] = useResolver<SettingsView>('getSettings', {});
   const [info] = useResolver<DetectionInfo>('getDetectionInfo', {});
+  const [fieldsRes] = useResolver<TextField[]>('listTextFields', {});
+  const textFields = fieldsRes?.ok ? fieldsRes.data : [];
   const [s, setS] = useState<SettingsView | null>(null);
   const [domains, setDomains] = useState('');
   useEffect(() => {
@@ -231,6 +245,42 @@ export function Settings(props: { projects: ProjectRef[] }): React.JSX.Element {
           value={s.retentionDays}
           onChange={(e) => setS({ ...s, retentionDays: Number(e.target.value) })}
         />
+      </SaveCard>
+
+      <SaveCard
+        title="More to scan"
+        onSaved={onSaved}
+        patch={() => ({ customFieldIds: s.customFieldIds, scanAgentContent: s.scanAgentContent })}
+      >
+        <fieldset style={{ border: 'none', margin: 0, padding: 0, ...stack('space.050') }}>
+          <legend style={small}>Text custom fields customers can fill in</legend>
+          {textFields.length === 0 ? <span style={small}>No text custom fields found.</span> : null}
+          {textFields.map((f) => (
+            <label key={f.id} style={row}>
+              <input
+                type="checkbox"
+                checked={s.customFieldIds.includes(f.id)}
+                onChange={() =>
+                  setS({
+                    ...s,
+                    customFieldIds: s.customFieldIds.includes(f.id)
+                      ? s.customFieldIds.filter((id) => id !== f.id)
+                      : [...s.customFieldIds, f.id],
+                  })
+                }
+              />
+              {f.name}
+            </label>
+          ))}
+        </fieldset>
+        <label style={row}>
+          <input
+            type="checkbox"
+            checked={s.scanAgentContent}
+            onChange={(e) => setS({ ...s, scanAgentContent: e.target.checked })}
+          />
+          Also scan content written by agents (flag only; never cleaned)
+        </label>
       </SaveCard>
 
       <Backfill projects={s.projects} />

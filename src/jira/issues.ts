@@ -39,6 +39,33 @@ export async function getIssueForScan(
   return issue;
 }
 
+/** One custom field of an issue with its display name (`expand=names`), plus the scan basics. */
+export async function getIssueCustomField(
+  request: JiraRequest,
+  issueId: string,
+  fieldId: string,
+): Promise<{ issue: IssueForScan; value: unknown; name?: string }> {
+  const body = await jiraJson(
+    request,
+    route`/rest/api/3/issue/${issueId}?fields=${`${SCAN_FIELDS},${fieldId}`}&expand=names`,
+    GET,
+  );
+  const labels = at(body, 'fields', 'labels');
+  const issue: IssueForScan = {
+    id: str(at(body, 'id')) ?? issueId,
+    key: str(at(body, 'key')) ?? '',
+    projectId: str(at(body, 'fields', 'project', 'id')) ?? '',
+    projectKey: str(at(body, 'fields', 'project', 'key')) ?? '',
+    summary: str(at(body, 'fields', 'summary')) ?? '',
+    description: at(body, 'fields', 'description') ?? null,
+    labels: Array.isArray(labels) ? labels.filter((l): l is string => typeof l === 'string') : [],
+  };
+  const reporter = str(at(body, 'fields', 'reporter', 'accountId'));
+  if (reporter) issue.reporterAccountId = reporter;
+  const name = str(at(body, 'names', fieldId));
+  return { issue, value: at(body, 'fields', fieldId) ?? null, ...(name ? { name } : {}) };
+}
+
 export interface IssueForSafeRead extends IssueForScan {
   status?: string;
   created?: string;
@@ -83,7 +110,7 @@ export async function getIssueForSafeRead(
 export async function updateIssueFields(
   request: JiraRequest,
   issueId: string,
-  fields: { summary?: string; description?: unknown },
+  fields: Record<string, unknown>,
 ): Promise<void> {
   await jiraJson(
     request,

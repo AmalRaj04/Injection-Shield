@@ -25,6 +25,8 @@ export interface FakeIssue {
   created?: string;
   comments: Map<string, FakeComment>;
   properties: Map<string, unknown>;
+  /** Custom field values by field id. */
+  custom?: Record<string, unknown>;
 }
 
 export interface FakeAttachment {
@@ -61,6 +63,8 @@ export class FakeJira {
   /** Issue links created through `POST /issueLink`: [inwardKey, outwardKey, type]. */
   readonly links: [string, string, string][] = [];
   readonly attachments = new Map<string, FakeAttachment>();
+  /** Custom field id → display name (for `expand=names` and `GET /field`). */
+  readonly fieldNames = new Map<string, string>();
   /** issueId → remote link URLs. */
   readonly remoteLinks = new Map<string, string[]>();
   /** JQL queries received by `POST /search/jql`. */
@@ -134,6 +138,15 @@ export class FakeJira {
               },
             ]
           : []),
+        ...[...this.fieldNames].map(([id, name]) => ({
+          id,
+          name,
+          custom: true,
+          schema: {
+            type: 'string',
+            custom: 'com.atlassian.jira.plugin.system.customfieldtypes:textarea',
+          },
+        })),
       ]);
     }
     if (parts[0] === 'app' && parts[1] === 'field' && method === 'PUT') {
@@ -320,17 +333,24 @@ export class FakeJira {
           project: { id: issue.projectId, key: issue.projectKey },
           issuelinks: this.issueLinksOf(issue.key),
           ...(issue.created ? { created: issue.created } : {}),
+          ...(issue.custom ?? {}),
         },
+        names: Object.fromEntries(
+          Object.keys(issue.custom ?? {}).map((id) => [id, this.fieldNames.get(id) ?? id]),
+        ),
       });
       this.onRead?.(issue);
       return res;
     }
     const b = body as {
-      fields?: { summary?: string; description?: unknown };
+      fields?: { summary?: string; description?: unknown } & Record<string, unknown>;
       update?: { labels?: { add?: string; remove?: string }[] };
     };
     if (b.fields?.summary !== undefined) issue.summary = b.fields.summary;
     if (b.fields?.description !== undefined) issue.description = b.fields.description;
+    for (const [id, value] of Object.entries(b.fields ?? {})) {
+      if (id.startsWith('customfield_')) issue.custom = { ...issue.custom, [id]: value };
+    }
     for (const op of b.update?.labels ?? []) {
       if (op.add && !issue.labels.includes(op.add)) issue.labels.push(op.add);
       if (op.remove) issue.labels = issue.labels.filter((l) => l !== op.remove);

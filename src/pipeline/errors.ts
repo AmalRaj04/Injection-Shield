@@ -37,6 +37,7 @@ const LABELS: Record<ScanTextJob['sourceType'] | 'attachment', string> = {
   summary: 'Summary',
   description: 'Description',
   comment: 'Comment',
+  customfield: 'Custom field',
   attachment: 'Attachment',
 };
 

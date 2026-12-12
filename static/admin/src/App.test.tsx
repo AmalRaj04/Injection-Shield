@@ -234,6 +234,21 @@ describe('admin page', () => {
     };
     responses.set('getBackfill', ok(null));
     responses.set('startBackfill', ok(running));
+    responses.set('listTextFields', ok([{ id: 'customfield_10050', name: 'Steps to reproduce' }]));
+    responses.set(
+      'saveSettings',
+      ok({
+        version: 1,
+        mode: 'clean',
+        projects: ['SHLD'],
+        enabledRules: { H1: true },
+        allowedDomains: [],
+        markerText: 'm',
+        scanAgentContent: true,
+        customFieldIds: ['customfield_10050'],
+        retentionDays: 90,
+      }),
+    );
     const { container } = render(<App />);
     await settle();
     await openTab('Settings');
@@ -253,6 +268,17 @@ describe('admin page', () => {
     });
     expect(card.textContent).toContain('Scanning SHLD: 50 tickets, 120 parts queued so far…');
     expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+
+    const more = screen.getByRole('region', { name: 'More to scan' });
+    fireEvent.click(screen.getByLabelText('Steps to reproduce'));
+    fireEvent.click(screen.getByLabelText(/Also scan content written by agents/));
+    await act(async () => {
+      fireEvent.click(more.querySelector('button') as HTMLButtonElement);
+    });
+    expect(calls.find((c) => c.name === 'saveSettings')).toEqual({
+      name: 'saveSettings',
+      payload: { customFieldIds: ['customfield_10050'], scanAgentContent: true },
+    });
     expect(await serious(container)).toEqual([]);
   });
 

@@ -120,6 +120,7 @@ function issueJobs(
   fields: unknown,
   run: BackfillRun,
   now: string,
+  customFieldIds: readonly string[],
 ): { scan: QueuedJob[]; attachment: QueuedJob[] } {
   const base = { v: 1 as const, issueId, trigger: 'backfill' as const, enqueuedAt: now };
   const mode = run.clean ? { forceClean: true } : { flagOnly: true };
@@ -135,6 +136,11 @@ function issueJobs(
       },
     },
   ];
+  for (const fieldId of customFieldIds) {
+    scan.push({
+      job: { ...base, kind: 'scan-text', sourceType: 'customfield', sourceId: fieldId, ...mode },
+    });
+  }
   const comments = at(fields, 'comment', 'comments');
   for (const c of Array.isArray(comments) ? comments : []) {
     const id = str(at(c, 'id'));
@@ -174,7 +180,7 @@ export async function processBackfillPage(
   const scan: QueuedJob[] = [];
   const attachment: QueuedJob[] = [];
   for (const issue of issues) {
-    const jobs = issueJobs(issue.id, issue.fields, run, now);
+    const jobs = issueJobs(issue.id, issue.fields, run, now, deps.settings.customFieldIds);
     scan.push(...jobs.scan);
     attachment.push(...jobs.attachment);
   }
