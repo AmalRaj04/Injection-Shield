@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 11 — IN PROGRESS
+**Current phase:** Phase 11 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -20,7 +20,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
-| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | IN PROGRESS |
+| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | REVIEW |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
@@ -105,7 +105,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
 - [x] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning, copy notice (EML left out)
-- [ ] 11.6 Gate + site check — gate green (718 tests, coverage 94%, forge lint, knip, bundles ≤ 273 KB, measure unchanged); dev 5.14.0 deployed (minor, Runs on Atlassian kept); site check on amalraj21 waiting for you
+- [x] 11.6 Gate + site check — gate green (718 tests, coverage 94%, forge lint, knip, bundles ≤ 273 KB, measure unchanged); dev 5.14.0 deployed (minor, Runs on Atlassian kept). Site check on amalraj21: delete cleanup ok (7 items removed), backfill ok after the audit fix (2 pages, 61 tickets), CSV export ok, ENG-1 copy notice ok. Custom-field live test skipped (the portal request never reached Jira); covered by unit tests
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
@@ -258,11 +258,13 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | CSV export (Custom UI): Detections "Export CSV" pages the current filters (≤ 1,000 rows), starts a blob download and always offers "Copy CSV" in case the app frame blocks downloads; formula-start cells prefixed with `'` | V-12 was UI Kit only; the download is unverified in the Custom UI sandbox until the site check |
 | 2026-12-12 | Custom fields: admin picks text custom fields (paragraph / short text, from `GET /field`) in Settings "More to scan"; source key `customfield:<id>`, read with `expand=names` (label "Field: <name>"), ADF or plain text, written back like the description; scanned on create, on change and by backfill. Not part of safe reads (AI tools get summary, description and comments only) | SPEC §7.4 table; field names are configuration, not personal data |
 | 2026-12-12 | "Also scan content written by agents" toggle in "More to scan" (`scanAgentContent`, flag only, never cleaned). Unprotected-project panel shows "Copied hidden content found" with the origin when the `injection-shield-copy` property is set | Phase 10 follow-up from the ENG-1 site check |
+| 2026-12-12 | Audit events not about one issue use `issueId: '-'` (`NO_ISSUE`); the test store rejects empty indexed attributes | Forge rejects an empty indexed attribute: backfill start/cancel failed on amalraj21 and the retention purge would have too |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
+| 2026-12-12 | Live check of custom-field scanning not done on amalraj21 (portal request never reached Jira); unit tests only | Phase 12 site check |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
