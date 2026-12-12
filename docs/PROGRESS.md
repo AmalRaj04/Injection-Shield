@@ -121,11 +121,11 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 Category: Apps for Business Teams. Bonus prizes: Marketplace, Rovo, MCP. No "before" attack shot.
 
-- [ ] 13.1 Testing instructions for judges (`docs/submission/testing-instructions.md`)
-- [ ] 13.2 Paste-ready Devpost text (`docs/submission/devpost.md`)
-- [ ] 13.3 Video script (`docs/submission/video-script.md`)
+- [x] 13.1 Testing instructions for judges (`docs/submission/testing-instructions.md`)
+- [x] 13.2 Paste-ready Devpost text (`docs/submission/devpost.md`)
+- [x] 13.3 Video script (`docs/submission/video-script.md`)
 - [ ] 13.4 Pre-recording checks: fresh-site install (yours), Shield Analyst `action.called` and MCP safe-get in production logs
-- [ ] 13.5 Submission checklist (`docs/submission/checklist.md`)
+- [x] 13.5 Submission checklist (`docs/submission/checklist.md`)
 - [ ] 13.6 Video recorded and public on YouTube; Devpost submitted (yours)
 
 ---
@@ -277,6 +277,8 @@ Category: Apps for Business Teams. Bonus prizes: Marketplace, Rovo, MCP. No "bef
 | 2026-12-13 | Bonus write-ups for Marketplace, Rovo and MCP only | The trace uses Jira links and search, no Teamwork Graph API (Phase 10), so a TWG claim would be weak |
 | 2026-12-13 | MCP across products: install the app on Jira only (README, demo guide) | MCP calls on a Jira + Confluence site run in the Confluence install, which has no data |
 | 2026-12-13 | No license badge | The repo has no LICENSE file |
+| 2026-12-13 | Video has no "before" attack shot; it opens on the X-ray view and narration explains the risk | Your choice; V-14 stays deferred, no claim that an AI obeyed hidden text |
+| 2026-12-13 | Codegeist rules read in full (Devpost): installation link must work in a judge's environment, detailed testing instructions required, one grand + one bonus prize per entry, judging Jan 5 – Feb 3 2027 | Shapes `docs/submission/` and the keep-running list in `checklist.md` |
 
 ## Open issues
 
