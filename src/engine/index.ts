@@ -9,6 +9,13 @@ export {
   neutralizeAdf,
   neutralizeText,
 } from './neutralize';
+export {
+  fingerprints,
+  matchesCopy,
+  mergeFingerprints,
+  type CopyMatch,
+  type Fingerprints,
+} from './fingerprint';
 export { scanAdf, scanFile, scanText } from './scan';
 export {
   ALL_RULES,
