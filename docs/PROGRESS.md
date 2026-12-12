@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 10 — REVIEW
+**Current phase:** Phase 11 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -19,8 +19,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
-| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | REVIEW |
-| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
+| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
+| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | IN PROGRESS |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
@@ -101,11 +101,11 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion
 
-- [ ] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
+- [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
 - [ ] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [ ] 11.3 Security checklist SPEC §15 complete
-- [ ] 11.4 P1: backfill, CSV export, retention + cleanup, custom fields, agent scanning, EML (in this order; stop when time runs out)
-- [ ] 11.5 U-9 AI second opinion (if V-22 passed) + measurement with/without
+- [ ] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning (EML left out)
+- [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
 
@@ -250,6 +250,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Copies in protected projects are scanned at once as untrusted (`trigger: 'propagation'`) using the project's mode; copies elsewhere get `shield-copy-found` + property `injection-shield-copy`. Propagation scans never start a trace | An agent-pasted copy would otherwise show Team-written and pass the AI gate; no loops |
 | 2026-12-12 | Remote links count only when the URL names an issue key (`/browse/KEY-1`); traces run as the app, 30 s after the scan, at most once a minute per issue unless started by hand | Jira only; lets every source of a new ticket finish first |
 | 2026-12-12 | Panel actions: "Check for copies" needs EDIT_ISSUES on the origin; "Clean copy" takes only a copy id from the stored trace, protected projects only, and needs EDIT_ISSUES on the copy. A forced clean may rewrite a source an earlier scan only flagged | CLAUDE.md resolver rules; flag-only projects would otherwise never clean a copy |
+| 2026-12-12 | U-9 (Forge LLM second opinion) not built | Your call: the `llm` module is a major version for both apps, loses Runs on Atlassian (V-22), changes the Marketplace AI answers and re-triggers review; hidden content is already handled by rules |
 
 ## Open issues
 
