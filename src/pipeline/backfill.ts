@@ -1,6 +1,6 @@
 import { at, isRecord, str } from '../jira/client';
 import { searchJql } from '../jira/search';
-import { writeAuditEvent } from '../storage/audit';
+import { NO_ISSUE, writeAuditEvent } from '../storage/audit';
 import { keys } from '../storage/keys';
 import type { Store } from '../storage/store';
 import { fail, PROJECT_KEY, type AdminDeps, type AdminResult } from './admin';
@@ -78,7 +78,7 @@ export async function startBackfill(
   await writeAuditEvent(deps.store, {
     type: 'backfill-start',
     actorAccountId: deps.accountId ?? '',
-    issueId: '',
+    issueId: NO_ISSUE,
     details: { projectKey, days, clean: run.clean },
     createdAt: now,
   });
@@ -94,7 +94,7 @@ export async function cancelBackfill(deps: AdminDeps): Promise<AdminResult<Backf
   await writeAuditEvent(deps.store, {
     type: 'backfill-cancel',
     actorAccountId: deps.accountId ?? '',
-    issueId: '',
+    issueId: NO_ISSUE,
     details: { projectKey: run.projectKey, issues: run.issues },
     createdAt: run.finishedAt ?? deps.clock(),
   });

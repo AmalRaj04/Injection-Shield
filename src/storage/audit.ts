@@ -11,6 +11,9 @@ export type AuditType =
   | 'demo-run'
   | 'retention-purge';
 
+/** `issueId` for events not about one issue: Forge rejects an empty indexed attribute. */
+export const NO_ISSUE = '-';
+
 /** Entity `audit-event` (manifest). `details` never holds ticket text. */
 export interface AuditEvent {
   type: AuditType;

@@ -8,7 +8,7 @@ import {
   type Thresholds,
 } from '../engine/index';
 import type { Clock } from '../lib/time';
-import { writeAuditEvent } from './audit';
+import { NO_ISSUE, writeAuditEvent } from './audit';
 import { keys } from './keys';
 import type { Store } from './store';
 
@@ -207,7 +207,7 @@ export async function saveSettings(
   await writeAuditEvent(deps.store, {
     type: 'settings-change',
     actorAccountId,
-    issueId: '-',
+    issueId: NO_ISSUE,
     details: settingsDiff(current, saved),
     createdAt: now,
   });

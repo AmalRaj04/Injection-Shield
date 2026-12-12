@@ -1,4 +1,4 @@
-import { writeAuditEvent } from '../storage/audit';
+import { NO_ISSUE, writeAuditEvent } from '../storage/audit';
 import { keys } from '../storage/keys';
 import { listOriginalRefs, type OriginalRef } from '../storage/originals';
 import { listScanRecords } from '../storage/records';
@@ -134,7 +134,7 @@ export async function purgeExpired(deps: PipelineDeps): Promise<PurgeCounts> {
     await writeAuditEvent(deps.store, {
       type: 'retention-purge',
       actorAccountId: 'app',
-      issueId: '',
+      issueId: NO_ISSUE,
       details: { ...counts, retentionDays: deps.settings.retentionDays },
       createdAt: now,
     });

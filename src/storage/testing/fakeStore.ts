@@ -25,6 +25,13 @@ class FakeEntity<T> implements EntityStore<T> {
   }
 
   async set(key: string, value: T): Promise<void> {
+    // Like Forge: an indexed attribute must not be empty.
+    for (const def of Object.values(ENTITY_INDEXES[this.name])) {
+      for (const f of [...def.partition, def.range]) {
+        const v = (value as Record<string, unknown>)[f];
+        if (typeof v !== 'string' || v === '') throw new Error(`empty indexed attribute ${f}`);
+      }
+    }
     this.rows.set(key, clone(value));
   }
 
