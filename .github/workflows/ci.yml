@@ -13,6 +13,9 @@ jobs:
       - run: npm run typecheck
       - run: npx eslint .
       - run: npm run test:cov
+      - name: Coverage badge is current
+        run: npm run coverage:badge -- --check
+      - run: npm run knip
       - run: npm run build:ui && npm run check:bundle
       - name: Corpus fixtures and measurement
         run: npm run fixtures && npm run measure

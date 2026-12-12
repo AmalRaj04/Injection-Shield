@@ -102,7 +102,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion
 
 - [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
-- [ ] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
+- [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [ ] 11.3 Security checklist SPEC §15 complete
 - [ ] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning (EML left out)
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
@@ -251,6 +251,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Remote links count only when the URL names an issue key (`/browse/KEY-1`); traces run as the app, 30 s after the scan, at most once a minute per issue unless started by hand | Jira only; lets every source of a new ticket finish first |
 | 2026-12-12 | Panel actions: "Check for copies" needs EDIT_ISSUES on the origin; "Clean copy" takes only a copy id from the stored trace, protected projects only, and needs EDIT_ISSUES on the copy. A forced clean may rewrite a source an earlier scan only flagged | CLAUDE.md resolver rules; flag-only projects would otherwise never clean a copy |
 | 2026-12-12 | U-9 (Forge LLM second opinion) not built | Your call: the `llm` module is a major version for both apps, loses Runs on Atlassian (V-22), changes the Marketplace AI answers and re-triggers review; hidden content is already handled by rules |
+| 2026-12-12 | knip checks files, dependencies and binaries (not exports: many are used only by tests); removed unused `@atlaskit/primitives` and `@atlaskit/spinner`. Coverage badge `docs/badges/coverage.json` (shields endpoint), CI fails when it is > 1 point off | Dead code signal without test churn |
 
 ## Open issues
 
