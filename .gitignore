@@ -7,3 +7,6 @@ dist/
 *.log
 .DS_Store
 spike-out/
+
+# Personal screenshots (never commit)
+docs/screenshots/

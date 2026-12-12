@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 11 — REVIEW
+**Current phase:** Phase 12 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -20,8 +20,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
-| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | REVIEW |
-| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
+| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | DONE |
+| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | REVIEW |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
 ---
@@ -99,7 +99,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 10.5 Panel spread map + threat card count (panel 206 KB gzipped)
 - [x] 10.6 Verified: AC-U8-1…3 — amalraj21 (dev 5.13.0, flag-only mode): "Check for copies" on SHLD-57 found SHLD-61, SHLD-62 (agent paste, first skipped as trusted, then flagged H1+I1) and ENG-1 via links; Clean copy cleaned SHLD-62; ENG-1 got `shield-copy-found` + property. AC-U8-2 dropped (Jira only); AC-U8-3 by unit tests
 
-## Phase 11 — Engineering signals, hardening, P1, AI second opinion
+## Phase 11 — Engineering signals, hardening, P1, AI second opinion (DONE, merged in PR #15)
 
 - [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
@@ -110,10 +110,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 12 — Release
 
-- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15)
-- [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script
-- [ ] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy
-- [ ] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP, Teamwork Graph
+- [x] 12.1 Production deploy: app A 2.5.0, app B 2.4.0 (2.3.0 also deployed by a retry after a transient failure); both minor, Runs on Atlassian eligible. Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Install link opens the install screen; not installed on a fresh site (AC-15 only partly checked)
+- [x] 12.2 Hosted demo site one-atlas-invx: app updated, DEMO protected in Clean mode, old demo tickets deleted (14 cleanups in production logs), demo kit re-run (3 cleaned, 1 flagged, 1 clean, traces done), flagged queue made, Jira-only install checked. Shield Analyst asked (you); production logs show no `action.called` for it. Guide `docs/demo-site.md`; reset via Demo kit. Custom-field live check skipped (unit tests only)
+- [x] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy (no violations; only short technical examples in threat-model/detection docs)
+- [x] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP (`docs/submission/`); Teamwork Graph left out
 
 ---
 
@@ -259,12 +259,18 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Custom fields: admin picks text custom fields (paragraph / short text, from `GET /field`) in Settings "More to scan"; source key `customfield:<id>`, read with `expand=names` (label "Field: <name>"), ADF or plain text, written back like the description; scanned on create, on change and by backfill. Not part of safe reads (AI tools get summary, description and comments only) | SPEC §7.4 table; field names are configuration, not personal data |
 | 2026-12-12 | "Also scan content written by agents" toggle in "More to scan" (`scanAgentContent`, flag only, never cleaned). Unprotected-project panel shows "Copied hidden content found" with the origin when the `injection-shield-copy` property is set | Phase 10 follow-up from the ENG-1 site check |
 | 2026-12-12 | Audit events not about one issue use `issueId: '-'` (`NO_ISSUE`); the test store rejects empty indexed attributes | Forge rejects an empty indexed attribute: backfill start/cancel failed on amalraj21 and the retention purge would have too |
+| 2026-12-13 | Hosted demo site is one-atlas-invx (Rovo, project DEMO, app A production) | Only site with Rovo, so Shield Analyst and the action can be shown live |
+| 2026-12-13 | Demo reset uses the in-app Demo kit after deleting `shield-demo` tickets, not `scripts/reset-demo.ts` | A local script would need your API token; delete cleanup and the demo kit already do the job |
+| 2026-12-13 | Bonus write-ups for Marketplace, Rovo and MCP only | The trace uses Jira links and search, no Teamwork Graph API (Phase 10), so a TWG claim would be weak |
+| 2026-12-13 | MCP across products: install the app on Jira only (README, demo guide) | MCP calls on a Jira + Confluence site run in the Confluence install, which has no data |
+| 2026-12-13 | No license badge | The repo has no LICENSE file |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-12 | Live check of custom-field scanning not done on amalraj21 (portal request never reached Jira); unit tests only | Phase 12 site check |
+| 2026-12-13 | Custom-field scanning never checked live (skipped in Phases 11 and 12); unit tests only | Accepted |
+| 2026-12-13 | AC-15: install link opens but was not installed on a fresh site; Shield Analyst on one-atlas-invx left no `action.called` log. Check both before or while recording the video | 13 |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
