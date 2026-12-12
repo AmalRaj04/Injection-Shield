@@ -52,6 +52,7 @@ const view = (over: Partial<IssueView> = {}): IssueView => ({
   issueVerdict: 'cleaned',
   sources: [source()],
   canEdit: true,
+  copies: { copies: [] },
   ...over,
 });
 

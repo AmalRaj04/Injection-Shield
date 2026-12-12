@@ -116,7 +116,13 @@ describe('getIssueView (SPEC §11.1)', () => {
       ),
     ).toEqual({
       ok: true,
-      data: { protected: false, issueVerdict: 'not-scanned', sources: [], canEdit: false },
+      data: {
+        protected: false,
+        issueVerdict: 'not-scanned',
+        sources: [],
+        canEdit: false,
+        copies: { copies: [] },
+      },
     });
   });
 

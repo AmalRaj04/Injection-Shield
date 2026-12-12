@@ -10,6 +10,7 @@ import {
   type PanelResult,
 } from '../pipeline/panel';
 import { forgeDeps } from '../pipeline/runtime';
+import { checkCopies, cleanCopy } from '../pipeline/copies';
 
 // Issue panel resolver (thin). The issue id comes only from the extension context, never the payload.
 
@@ -49,5 +50,11 @@ resolver.define(
   'confirmSource',
   run('confirmSource', (deps, id, p) => requestAction(deps, id, p, 'confirm')),
 );
+
+resolver.define(
+  'checkCopies',
+  run('checkCopies', (deps, id) => checkCopies(deps, id)),
+);
+resolver.define('cleanCopy', run('cleanCopy', cleanCopy));
 
 export const handler = resolver.getDefinitions();

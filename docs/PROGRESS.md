@@ -95,7 +95,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 10.1 Engine fingerprints + tests
 - [x] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL (Jira only; no Confluence/CQL)
 - [x] 10.3 Verification + trace record (`trace:<issueId>`)
-- [ ] 10.4 Clean copy (propagation trust) / flag-only paths
+- [x] 10.4 Clean copy (propagation trust) / flag-only paths
 - [ ] 10.5 Panel spread map + threat card count
 - [ ] 10.6 Verified: AC-U8-1…3
 
@@ -249,6 +249,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Trace result is one KVS record `trace:<originIssueId>` (≤ 50 copy links) instead of a `contamination-link` entity | The panel reads it in one call; nothing queries by target; no manifest storage change |
 | 2026-12-12 | Copies in protected projects are scanned at once as untrusted (`trigger: 'propagation'`) using the project's mode; copies elsewhere get `shield-copy-found` + property `injection-shield-copy`. Propagation scans never start a trace | An agent-pasted copy would otherwise show Team-written and pass the AI gate; no loops |
 | 2026-12-12 | Remote links count only when the URL names an issue key (`/browse/KEY-1`); traces run as the app, 30 s after the scan, at most once a minute per issue unless started by hand | Jira only; lets every source of a new ticket finish first |
+| 2026-12-12 | Panel actions: "Check for copies" needs EDIT_ISSUES on the origin; "Clean copy" takes only a copy id from the stored trace, protected projects only, and needs EDIT_ISSUES on the copy. A forced clean may rewrite a source an earlier scan only flagged | CLAUDE.md resolver rules; flag-only projects would otherwise never clean a copy |
 
 ## Open issues
 

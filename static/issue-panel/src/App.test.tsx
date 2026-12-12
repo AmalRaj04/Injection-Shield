@@ -55,6 +55,7 @@ const issueView = (over: Partial<IssueView> = {}): IssueView => ({
   lastScanAt: '2026-12-10T08:00:00.000Z',
   sources: [source()],
   canEdit: true,
+  copies: { copies: [] },
   ...over,
 });
 
