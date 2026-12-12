@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 10 — IN PROGRESS
+**Current phase:** Phase 10 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -19,7 +19,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
-| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | IN PROGRESS |
+| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | REVIEW |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
@@ -97,7 +97,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 10.3 Verification + trace record (`trace:<issueId>`)
 - [x] 10.4 Clean copy (propagation trust) / flag-only paths
 - [x] 10.5 Panel spread map + threat card count (panel 206 KB gzipped)
-- [ ] 10.6 Verified: AC-U8-1…3 — gate green (672 tests, forge lint clean), dev 5.13.0 deployed (minor, no new scopes); site check on amalraj21 (dev) waiting for you; AC-U8-3 covered by unit tests
+- [x] 10.6 Verified: AC-U8-1…3 — amalraj21 (dev 5.13.0, flag-only mode): "Check for copies" on SHLD-57 found SHLD-61, SHLD-62 (agent paste, first skipped as trusted, then flagged H1+I1) and ENG-1 via links; Clean copy cleaned SHLD-62; ENG-1 got `shield-copy-found` + property. AC-U8-2 dropped (Jira only); AC-U8-3 by unit tests
 
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion
 
@@ -255,6 +255,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
+| 2026-12-12 | In an unprotected project the panel only says "not protected"; a found copy (e.g. ENG-1) shows only as label `shield-copy-found`. Consider a panel line "Copy of SHLD-57 found" | 11 |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
