@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 12 — REVIEW
+**Current phase:** Phase 13 — IN PROGRESS
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -21,8 +21,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | DONE |
-| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | REVIEW |
-| 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
+| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | DONE |
+| 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | IN PROGRESS |
 
 ---
 
@@ -108,12 +108,25 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 11.6 Gate + site check — gate green (718 tests, coverage 94%, forge lint, knip, bundles ≤ 273 KB, measure unchanged); dev 5.14.0 deployed (minor, Runs on Atlassian kept). Site check on amalraj21: delete cleanup ok (7 items removed), backfill ok after the audit fix (2 pages, 61 tickets), CSV export ok, ENG-1 copy notice ok. Custom-field live test skipped (the portal request never reached Jira); covered by unit tests
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
-## Phase 12 — Release
+## Phase 12 — Release (DONE, merged in PR #16)
 
 - [x] 12.1 Production deploy: app A 2.5.0, app B 2.4.0 (2.3.0 also deployed by a retry after a transient failure); both minor, Runs on Atlassian eligible. Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Install link opens the install screen; not installed on a fresh site (AC-15 only partly checked)
 - [x] 12.2 Hosted demo site one-atlas-invx: app updated, DEMO protected in Clean mode, old demo tickets deleted (14 cleanups in production logs), demo kit re-run (3 cleaned, 1 flagged, 1 clean, traces done), flagged queue made, Jira-only install checked. Shield Analyst asked (you); production logs show no `action.called` for it. Guide `docs/demo-site.md`; reset via Demo kit. Custom-field live check skipped (unit tests only)
 - [x] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy (no violations; only short technical examples in threat-model/detection docs)
 - [x] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP (`docs/submission/`); Teamwork Graph left out
+
+---
+
+## Phase 13 — Video + Devpost submission
+
+Category: Apps for Business Teams. Bonus prizes: Marketplace, Rovo, MCP. No "before" attack shot.
+
+- [ ] 13.1 Testing instructions for judges (`docs/submission/testing-instructions.md`)
+- [ ] 13.2 Paste-ready Devpost text (`docs/submission/devpost.md`)
+- [ ] 13.3 Video script (`docs/submission/video-script.md`)
+- [ ] 13.4 Pre-recording checks: fresh-site install (yours), Shield Analyst `action.called` and MCP safe-get in production logs
+- [ ] 13.5 Submission checklist (`docs/submission/checklist.md`)
+- [ ] 13.6 Video recorded and public on YouTube; Devpost submitted (yours)
 
 ---
 
