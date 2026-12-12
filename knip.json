@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/handlers/*.ts",
+    "static/*/src/main.tsx",
+    "static/*/vite.config.ts",
+    "scripts/*.ts"
+  ],
+  "project": ["src/**/*.ts", "static/**/*.{ts,tsx}", "scripts/**/*.ts"],
+  "ignoreBinaries": ["forge"]
+}

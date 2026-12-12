@@ -50,7 +50,7 @@ export function splitUtf8(text: string, maxBytes: number): string[] {
   return out;
 }
 
-const MANIFEST_SUFFIX = /:(\d{1,10})$/;
+export const MANIFEST_SUFFIX = /:(\d{1,10})$/;
 
 async function nextSeq(store: Store, issueId: string, sourceKey: string): Promise<number> {
   const prefix = keys.originalPrefix(issueId, sourceKey);

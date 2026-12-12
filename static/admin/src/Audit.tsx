@@ -12,6 +12,7 @@ const TYPES: Record<AuditEvent['type'], string> = {
   'backfill-start': 'Backfill started',
   'backfill-cancel': 'Backfill cancelled',
   'demo-run': 'Demo kit run',
+  'retention-purge': 'Old data removed',
 };
 
 /** Audit details hold keys, counts and issue keys only; shown as compact text. */

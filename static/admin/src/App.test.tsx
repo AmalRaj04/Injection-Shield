@@ -146,6 +146,18 @@ describe('admin page', () => {
     });
     expect(screen.getByText('Instruction to an AI (I1)')).toBeTruthy();
     expect(await serious(container)).toEqual([]);
+
+    calls.length = 0;
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+    });
+    await settle();
+    const exports = calls.filter((c) => c.name === 'listDetections');
+    expect(exports).toHaveLength(20);
+    expect(exports[0]?.payload).toEqual({ verdict: 'flagged' });
+    expect(exports[1]?.payload).toEqual({ verdict: 'flagged', cursor: 'c1' });
+    expect(screen.getByText(/20 rows \(first 1,000/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copy CSV' })).toBeTruthy();
   });
 
   it('settings: saves a card and shows validation errors', async () => {
@@ -184,6 +196,88 @@ describe('admin page', () => {
     expect(calls.at(-1)).toEqual({
       name: 'saveSettings',
       payload: { allowedDomains: ['not a domain'] },
+    });
+    expect(await serious(container)).toEqual([]);
+  });
+
+  it('settings: scan recent tickets starts a backfill and shows its progress', async () => {
+    serveAll();
+    responses.set(
+      'getSettings',
+      ok({
+        version: 1,
+        mode: 'clean',
+        projects: ['SHLD'],
+        enabledRules: { H1: true },
+        allowedDomains: [],
+        markerText: 'm',
+        scanAgentContent: false,
+        customFieldIds: [],
+        retentionDays: 90,
+      }),
+    );
+    responses.set(
+      'getDetectionInfo',
+      ok({ engineVersion: '0.1.0', rulesetVersion: 'r', rules: [], capped: false }),
+    );
+    const running = {
+      runId: '1',
+      projectKey: 'SHLD',
+      days: 14,
+      clean: true,
+      status: 'running',
+      startedAt: NOW,
+      pages: 1,
+      issues: 50,
+      jobsQueued: 120,
+      capped: false,
+    };
+    responses.set('getBackfill', ok(null));
+    responses.set('startBackfill', ok(running));
+    responses.set('listTextFields', ok([{ id: 'customfield_10050', name: 'Steps to reproduce' }]));
+    responses.set(
+      'saveSettings',
+      ok({
+        version: 1,
+        mode: 'clean',
+        projects: ['SHLD'],
+        enabledRules: { H1: true },
+        allowedDomains: [],
+        markerText: 'm',
+        scanAgentContent: true,
+        customFieldIds: ['customfield_10050'],
+        retentionDays: 90,
+      }),
+    );
+    const { container } = render(<App />);
+    await settle();
+    await openTab('Settings');
+    const card = screen.getByRole('region', { name: 'Scan recent tickets' });
+    fireEvent.change(screen.getByLabelText(/Updated in the last days/), {
+      target: { value: '14' },
+    });
+    fireEvent.click(screen.getByLabelText(/Clean hidden content too/));
+    responses.set('getBackfill', ok(running));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Scan recent tickets' }));
+    });
+    await settle();
+    expect(calls.find((c) => c.name === 'startBackfill')).toEqual({
+      name: 'startBackfill',
+      payload: { projectKey: 'SHLD', days: 14, clean: true },
+    });
+    expect(card.textContent).toContain('Scanning SHLD: 50 tickets, 120 parts queued so far…');
+    expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+
+    const more = screen.getByRole('region', { name: 'More to scan' });
+    fireEvent.click(screen.getByLabelText('Steps to reproduce'));
+    fireEvent.click(screen.getByLabelText(/Also scan content written by agents/));
+    await act(async () => {
+      fireEvent.click(more.querySelector('button') as HTMLButtonElement);
+    });
+    expect(calls.find((c) => c.name === 'saveSettings')).toEqual({
+      name: 'saveSettings',
+      payload: { customFieldIds: ['customfield_10050'], scanAgentContent: true },
     });
     expect(await serious(container)).toEqual([]);
   });

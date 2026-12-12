@@ -2,7 +2,8 @@ import { Queue, type PushEvent } from '@forge/events';
 
 // Job types and queues (SPEC §4, §7.1).
 
-export type TextSourceType = 'summary' | 'description' | 'comment';
+/** `customfield`: an admin-chosen text custom field; its source id is the field id. */
+export type TextSourceType = 'summary' | 'description' | 'comment' | 'customfield';
 
 interface BaseJob {
   v: 1;
@@ -48,9 +49,34 @@ export interface TraceJob extends BaseJob {
   kind: 'trace';
 }
 
-export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob | TraceJob;
+/** The issue was deleted in Jira: remove what the app stored for it (SPEC §7.10). */
+export interface CleanupJob extends BaseJob {
+  kind: 'cleanup';
+}
 
-const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
+/** One page of a backfill run (SPEC §7.9), on the backfill queue. */
+export interface BackfillPageJob extends BaseJob {
+  kind: 'backfill-page';
+  runId: string;
+  nextPageToken?: string;
+}
+
+export type Job =
+  | ScanTextJob
+  | ScanAttachmentJob
+  | RestoreJob
+  | ConfirmJob
+  | TraceJob
+  | CleanupJob
+  | BackfillPageJob;
+
+const TEXT_SOURCES: ReadonlySet<string> = new Set([
+  'summary',
+  'description',
+  'comment',
+  'customfield',
+]);
+const CUSTOM_FIELD_ID = /^customfield_\d{5,20}$/;
 
 /** A source the panel may show or confirm: a text source key or `attachment:<id>`. */
 export function parseReviewKey(
@@ -72,10 +98,11 @@ export function parseSourceKey(
   const sourceType = key.slice(0, sep);
   const sourceId = key.slice(sep + 1);
   if (sep < 1 || !TEXT_SOURCES.has(sourceType) || sourceId.length === 0) return undefined;
+  if (sourceType === 'customfield' && !CUSTOM_FIELD_ID.test(sourceId)) return undefined;
   return { sourceType: sourceType as TextSourceType, sourceId };
 }
 
-export type QueueName = 'scan' | 'attachment';
+export type QueueName = 'scan' | 'attachment' | 'backfill';
 
 export interface QueuedJob {
   job: Job;
@@ -118,6 +145,7 @@ export function batches<T>(events: readonly T[], size: (e: T) => number): T[][] 
 const queues: Record<QueueName, Queue> = {
   scan: new Queue({ key: 'scan-queue' }),
   attachment: new Queue({ key: 'attachment-queue' }),
+  backfill: new Queue({ key: 'backfill-queue' }),
 };
 
 export function toPushEvent(q: QueuedJob): PushEvent {

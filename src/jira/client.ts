@@ -32,7 +32,7 @@ export class JiraError extends Error {
   }
 }
 
-const SECONDS = /^\d{1,6}$/;
+export const SECONDS = /^\d{1,6}$/;
 
 function retryAfter(res: APIResponse): number | undefined {
   const raw = res.headers.get('Retry-After')?.trim();

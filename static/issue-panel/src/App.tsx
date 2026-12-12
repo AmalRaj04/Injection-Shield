@@ -3,6 +3,7 @@ import SectionMessage from '@atlaskit/section-message';
 import React, { useCallback, useEffect, useState } from 'react';
 import type { IssueView, PanelResult } from '../../../src/pipeline/panel';
 import { call } from '../../shared/src/call';
+import { IssueLink } from '../../shared/src/ui';
 import { cardsFor, formatTime, panelMode, TAGLINE, threatSource } from '../../shared/src/view';
 import { row, skeleton, small, stack } from '../../shared/src/styles';
 import { Actions } from './Actions';
@@ -70,9 +71,19 @@ export function App(props: { now?: () => number }): React.JSX.Element {
 
   if (mode === 'not-protected') {
     return (
-      <SectionMessage appearance="information" title="This project is not protected">
-        A Jira admin can turn on Injection Shield for this project in the app settings.
-      </SectionMessage>
+      <div style={stack()}>
+        {view.copyOf ? (
+          <SectionMessage appearance="warning" title="Copied hidden content found">
+            <span>
+              This ticket contains hidden content copied from <IssueLink issueKey={view.copyOf} />.
+              Do not let AI tools read it until the copied text is removed.
+            </span>
+          </SectionMessage>
+        ) : null}
+        <SectionMessage appearance="information" title="This project is not protected">
+          A Jira admin can turn on Injection Shield for this project in the app settings.
+        </SectionMessage>
+      </div>
     );
   }
   if (mode === 'not-scanned') {

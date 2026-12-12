@@ -1,7 +1,7 @@
 import type { AdfDoc } from '../engine/index';
 import { orGone, type JiraRequest } from '../jira/client';
 import { getComment, updateComment } from '../jira/comments';
-import { getIssueForScan, updateIssueFields } from '../jira/issues';
+import { getIssueCustomField, getIssueForScan, updateIssueFields } from '../jira/issues';
 import type { IssueRef } from './applyOutcome';
 import type { ScanTextJob, TextSourceType } from './jobs';
 
@@ -29,6 +29,7 @@ export async function loadSource(
   request: JiraRequest,
   job: ScanTextJob,
 ): Promise<LoadedSource | undefined> {
+  if (job.sourceType === 'customfield') return loadCustomField(request, job);
   const issue = await orGone(getIssueForScan(request, job.issueId));
   if (!issue) return undefined;
   const ref = {
@@ -65,6 +66,33 @@ export async function loadSource(
   return source;
 }
 
+/** A text custom field: rich text (ADF) or plain text; empty fields scan as empty text. */
+async function loadCustomField(
+  request: JiraRequest,
+  job: ScanTextJob,
+): Promise<LoadedSource | undefined> {
+  const found = await orGone(getIssueCustomField(request, job.issueId, job.sourceId));
+  if (!found) return undefined;
+  const { issue, value, name } = found;
+  const actor = job.actorAccountId ?? issue.reporterAccountId;
+  const isDoc =
+    typeof value === 'object' && value !== null && (value as { type?: unknown }).type === 'doc';
+  return {
+    issue: {
+      id: issue.id,
+      key: issue.key,
+      projectKey: issue.projectKey,
+      projectId: issue.projectId,
+      labels: issue.labels,
+    },
+    format: isDoc ? 'adf' : 'text',
+    content: isDoc ? (value as AdfDoc) : typeof value === 'string' ? value : '',
+    // Field names are configuration, not personal data.
+    label: name ? `Field: ${name}` : 'Custom field',
+    ...(actor ? { authorAccountId: actor } : {}),
+  };
+}
+
 /** Write cleaned content back as the app, without notifications (V-2, V-3). */
 export async function writeSource(
   request: JiraRequest,
@@ -77,6 +105,8 @@ export async function writeSource(
     await updateIssueFields(request, issueId, { summary: String(content) });
   } else if (sourceType === 'description') {
     await updateIssueFields(request, issueId, { description: content });
+  } else if (sourceType === 'customfield') {
+    await updateIssueFields(request, issueId, { [sourceId]: content });
   } else {
     await updateComment(request, issueId, sourceId, content);
   }

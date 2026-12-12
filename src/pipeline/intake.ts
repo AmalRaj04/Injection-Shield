@@ -23,22 +23,46 @@ const TEXT_FIELDS: Record<string, TextSourceType> = {
   description: 'description',
 };
 
-/** Sources changed according to the changelog (FR-IN-5). */
-function changedSources(event: unknown): TextSourceType[] {
+type SourceRef = { sourceType: TextSourceType; sourceId: string };
+
+/** Sources changed according to the changelog (FR-IN-5), including chosen custom fields. */
+function changedSources(event: unknown, customFieldIds: readonly string[]): SourceRef[] {
   const items = at(event, 'changelog', 'items');
   if (!Array.isArray(items)) return [];
-  const found = new Set<TextSourceType>();
+  const found = new Map<string, SourceRef>();
   for (const item of items) {
     const name = str(at(item, 'fieldId')) ?? str(at(item, 'field')) ?? '';
     const source = TEXT_FIELDS[name.toLowerCase()];
-    if (source) found.add(source);
+    if (source) found.set(source, { sourceType: source, sourceId: source });
+    else if (customFieldIds.includes(name)) {
+      found.set(name, { sourceType: 'customfield', sourceId: name });
+    }
   }
-  return [...found];
+  return [...found.values()];
 }
+
+const customSources = (ids: readonly string[]): SourceRef[] =>
+  ids.map((id) => ({ sourceType: 'customfield', sourceId: id }));
 
 export async function handleEvent(event: unknown, deps: IntakeDeps): Promise<IntakeResult> {
   const eventType = str(at(event, 'eventType')) ?? '';
-  if (eventType === 'avi:jira:deleted:issue') return { queued: 0, reason: 'deleted' };
+  if (eventType === 'avi:jira:deleted:issue') {
+    // Cleanup runs for every deleted issue: protection may have been turned off since.
+    const deletedId = str(at(event, 'issue', 'id'));
+    if (!deletedId) return { queued: 0, reason: 'no-issue' };
+    await deps.sink.push('scan', [
+      {
+        job: {
+          v: 1,
+          kind: 'cleanup',
+          issueId: deletedId,
+          trigger: 'event',
+          enqueuedAt: deps.clock(),
+        },
+      },
+    ]);
+    return { queued: 1, reason: 'deleted' };
+  }
 
   const issueId = str(at(event, 'issue', 'id')) ?? str(at(event, 'attachment', 'issueId'));
   if (!issueId) return { queued: 0, reason: 'no-issue' };
@@ -64,14 +88,15 @@ export async function handleEvent(event: unknown, deps: IntakeDeps): Promise<Int
     return { queued: 1 };
   }
 
-  let sources: { sourceType: TextSourceType; sourceId: string }[];
+  let sources: SourceRef[];
   if (eventType === 'avi:jira:created:issue') {
     sources = [
       { sourceType: 'summary', sourceId: 'summary' },
       { sourceType: 'description', sourceId: 'description' },
+      ...customSources(deps.settings.customFieldIds),
     ];
   } else if (eventType === 'avi:jira:updated:issue') {
-    sources = changedSources(event).map((s) => ({ sourceType: s, sourceId: s }));
+    sources = changedSources(event, deps.settings.customFieldIds);
     if (sources.length === 0) return { queued: 0, reason: 'no-relevant-change' };
   } else if (eventType === 'avi:jira:commented:issue') {
     const commentId = str(at(event, 'comment', 'id'));

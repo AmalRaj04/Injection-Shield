@@ -12,7 +12,7 @@ import { at, GET, jiraJson, str, type JiraRequest } from '../jira/client';
 import { userHasPermission } from '../jira/permissions';
 import { listAuditEvents, type AuditEvent } from '../storage/audit';
 import { listScanRecords, type ScanRecord } from '../storage/records';
-import { loadSettings, saveSettings, type Settings } from '../storage/settings';
+import { CUSTOM_FIELD, loadSettings, saveSettings, type Settings } from '../storage/settings';
 import type { PipelineDeps } from './deps';
 import type { PanelErrorCode, PanelResult } from './panel';
 
@@ -44,10 +44,10 @@ export async function isAdmin(deps: AdminDeps): Promise<boolean> {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
 const VERDICTS: readonly Verdict[] = ['clean', 'cleaned', 'flagged', 'restored', 'error'];
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]{1,12}Z)?$/;
-const CURSOR = /^[\w\-+/=.:]{1,2000}$/;
+export const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]{1,12}Z)?$/;
+export const CURSOR = /^[\w\-+/=.:]{1,2000}$/;
 
 // ---------- Overview ----------
 
@@ -293,6 +293,34 @@ function view(s: Settings): SettingsView {
   const copy: Partial<Settings> = { ...s };
   delete copy.thresholds;
   return copy as SettingsView;
+}
+
+export interface TextField {
+  id: string;
+  name: string;
+}
+
+const TEXT_FIELD_TYPES = [
+  'com.atlassian.jira.plugin.system.customfieldtypes:textarea',
+  'com.atlassian.jira.plugin.system.customfieldtypes:textfield',
+];
+
+/** Text custom fields the admin can choose to scan (paragraph and short text). */
+export async function listTextFields(deps: AdminDeps): Promise<AdminResult<TextField[]>> {
+  const body = await jiraJson(deps.userRequest, route`/rest/api/3/field`, GET);
+  const fields = (Array.isArray(body) ? body : [])
+    .filter(
+      (f) =>
+        at(f, 'custom') === true && TEXT_FIELD_TYPES.includes(str(at(f, 'schema', 'custom')) ?? ''),
+    )
+    .flatMap((f) => {
+      const id = str(at(f, 'id'));
+      const name = str(at(f, 'name'));
+      return id && name && CUSTOM_FIELD.test(id) ? [{ id, name }] : [];
+    })
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .slice(0, 200);
+  return { ok: true, data: fields };
 }
 
 export async function getSettings(deps: AdminDeps): Promise<AdminResult<SettingsView>> {

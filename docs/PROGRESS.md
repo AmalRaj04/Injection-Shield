@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 10 — REVIEW
+**Current phase:** Phase 11 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -19,8 +19,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 7 | Admin dashboard + Get started + Demo kit v1.1 (Custom UI) | Dec 10–12 | UPGRADE U-2, U-11; SPEC §9.4, §10, §11.3 | DONE |
 | 8 | Rovo action + skill + MCP tools + Shield Analyst | Dec 12–13 | UPGRADE U-5, U-6, U-7 | DONE |
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
-| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | REVIEW |
-| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | NOT STARTED |
+| 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
+| 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | REVIEW |
 | 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | NOT STARTED |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
@@ -101,11 +101,12 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion
 
-- [ ] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
-- [ ] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
-- [ ] 11.3 Security checklist SPEC §15 complete
-- [ ] 11.4 P1: backfill, CSV export, retention + cleanup, custom fields, agent scanning, EML (in this order; stop when time runs out)
-- [ ] 11.5 U-9 AI second opinion (if V-22 passed) + measurement with/without
+- [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
+- [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
+- [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
+- [x] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning, copy notice (EML left out)
+- [x] 11.6 Gate + site check — gate green (718 tests, coverage 94%, forge lint, knip, bundles ≤ 273 KB, measure unchanged); dev 5.14.0 deployed (minor, Runs on Atlassian kept). Site check on amalraj21: delete cleanup ok (7 items removed), backfill ok after the audit fix (2 pages, 61 tickets), CSV export ok, ENG-1 copy notice ok. Custom-field live test skipped (the portal request never reached Jira); covered by unit tests
+- [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
 
@@ -250,12 +251,20 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Copies in protected projects are scanned at once as untrusted (`trigger: 'propagation'`) using the project's mode; copies elsewhere get `shield-copy-found` + property `injection-shield-copy`. Propagation scans never start a trace | An agent-pasted copy would otherwise show Team-written and pass the AI gate; no loops |
 | 2026-12-12 | Remote links count only when the URL names an issue key (`/browse/KEY-1`); traces run as the app, 30 s after the scan, at most once a minute per issue unless started by hand | Jira only; lets every source of a new ticket finish first |
 | 2026-12-12 | Panel actions: "Check for copies" needs EDIT_ISSUES on the origin; "Clean copy" takes only a copy id from the stored trace, protected projects only, and needs EDIT_ISSUES on the copy. A forced clean may rewrite a source an earlier scan only flagged | CLAUDE.md resolver rules; flag-only projects would otherwise never clean a copy |
+| 2026-12-12 | U-9 (Forge LLM second opinion) not built | Your call: the `llm` module is a major version for both apps, loses Runs on Atlassian (V-22), changes the Marketplace AI answers and re-triggers review; hidden content is already handled by rules |
+| 2026-12-12 | knip checks files, dependencies and binaries (not exports: many are used only by tests); removed unused `@atlaskit/primitives` and `@atlaskit/spinner`. Coverage badge `docs/badges/coverage.json` (shields endpoint), CI fails when it is > 1 point off | Dead code signal without test churn |
+| 2026-12-12 | Retention removes, after the retention days: originals (and the state's `origKey`, so Restore disappears), finding details and decoded previews, copy traces, scan records. Audit events are kept 365 days; the purge writes one `retention-purge` audit event with counts. A deleted issue queues a `cleanup` job (any project) that removes all its data except audit events | SPEC §7.10; ticket text never outlives the setting |
+| 2026-12-12 | Backfill: admin Settings card "Scan recent tickets" (protected project, 1–30 days, ≤ 500 tickets, flag only unless "Clean hidden content too"); pages of 50 on the backfill queue (concurrency key `issue-backfill`, one run at a time), normal scan/attachment jobs per ticket; run status in `backfill:<runId>` and `backfill:last`; start/stop audited. Replaces the "Coming later" card | SPEC §7.9; judges see results on existing tickets after a fresh install |
+| 2026-12-12 | CSV export (Custom UI): Detections "Export CSV" pages the current filters (≤ 1,000 rows), starts a blob download and always offers "Copy CSV" in case the app frame blocks downloads; formula-start cells prefixed with `'` | V-12 was UI Kit only; the download is unverified in the Custom UI sandbox until the site check |
+| 2026-12-12 | Custom fields: admin picks text custom fields (paragraph / short text, from `GET /field`) in Settings "More to scan"; source key `customfield:<id>`, read with `expand=names` (label "Field: <name>"), ADF or plain text, written back like the description; scanned on create, on change and by backfill. Not part of safe reads (AI tools get summary, description and comments only) | SPEC §7.4 table; field names are configuration, not personal data |
+| 2026-12-12 | "Also scan content written by agents" toggle in "More to scan" (`scanAgentContent`, flag only, never cleaned). Unprotected-project panel shows "Copied hidden content found" with the origin when the `injection-shield-copy` property is set | Phase 10 follow-up from the ENG-1 site check |
+| 2026-12-12 | Audit events not about one issue use `issueId: '-'` (`NO_ISSUE`); the test store rejects empty indexed attributes | Forge rejects an empty indexed attribute: backfill start/cancel failed on amalraj21 and the retention purge would have too |
 
 ## Open issues
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-12 | In an unprotected project the panel only says "not protected"; a found copy (e.g. ENG-1) shows only as label `shield-copy-found`. Consider a panel line "Copy of SHLD-57 found" | 11 |
+| 2026-12-12 | Live check of custom-field scanning not done on amalraj21 (portal request never reached Jira); unit tests only | Phase 12 site check |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
@@ -270,4 +279,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
 | 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |
-| 2026-12-11 | Retention setting is saved and shown in admin but not applied (purge + delete cleanup are P1 in 11.4). Privacy page says data is kept while installed; update it if 11.4 ships | 11 |
+| 2026-12-12 | Retention and delete cleanup are built (11.4) but production still runs the old version. When both apps are deployed, update `docs/marketplace/privacy.md` Retention (originals, finding details and copy traces removed after the retention days; scan records too; audit events kept a year; all data removed when an issue is deleted) and its effective date | 12 |

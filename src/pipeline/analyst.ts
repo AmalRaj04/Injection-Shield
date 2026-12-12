@@ -24,7 +24,7 @@ import {
 
 export const MAX_CHECKED_ISSUES = 50;
 const DAY_MS = 86_400_000;
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,9}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,9}$/;
 
 const FAMILY_NAMES: Record<Family, string> = {
   'tag-smuggling': 'Hidden tag characters',
@@ -178,7 +178,6 @@ export async function listRecentDetections(
   }
   return result;
 }
-
 
 export interface ExplainResult {
   ok: true;

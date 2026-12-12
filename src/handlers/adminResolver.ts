@@ -11,10 +11,12 @@ import {
   isAdmin,
   listDetections,
   listServiceDeskProjects,
+  listTextFields,
   updateSettings,
   type AdminDeps,
   type AdminResult,
 } from '../pipeline/admin';
+import { cancelBackfill, getBackfill, startBackfill } from '../pipeline/backfill';
 import { getCapabilities, setRecipeDone } from '../pipeline/capabilities';
 import { runDemoKit } from '../pipeline/demoKit';
 import { forgeDeps } from '../pipeline/runtime';
@@ -65,5 +67,19 @@ resolver.define(
   run('getCapabilities', (deps) => getCapabilities(deps)),
 );
 resolver.define('setRecipeDone', run('setRecipeDone', setRecipeDone));
+
+resolver.define(
+  'listTextFields',
+  run('listTextFields', (deps) => listTextFields(deps)),
+);
+resolver.define(
+  'getBackfill',
+  run('getBackfill', (deps) => getBackfill(deps)),
+);
+resolver.define('startBackfill', run('startBackfill', startBackfill));
+resolver.define(
+  'cancelBackfill',
+  run('cancelBackfill', (deps) => cancelBackfill(deps)),
+);
 
 export const handler = resolver.getDefinitions();

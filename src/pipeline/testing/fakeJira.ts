@@ -25,6 +25,8 @@ export interface FakeIssue {
   created?: string;
   comments: Map<string, FakeComment>;
   properties: Map<string, unknown>;
+  /** Custom field values by field id. */
+  custom?: Record<string, unknown>;
 }
 
 export interface FakeAttachment {
@@ -61,6 +63,8 @@ export class FakeJira {
   /** Issue links created through `POST /issueLink`: [inwardKey, outwardKey, type]. */
   readonly links: [string, string, string][] = [];
   readonly attachments = new Map<string, FakeAttachment>();
+  /** Custom field id → display name (for `expand=names` and `GET /field`). */
+  readonly fieldNames = new Map<string, string>();
   /** issueId → remote link URLs. */
   readonly remoteLinks = new Map<string, string[]>();
   /** JQL queries received by `POST /search/jql`. */
@@ -134,6 +138,15 @@ export class FakeJira {
               },
             ]
           : []),
+        ...[...this.fieldNames].map(([id, name]) => ({
+          id,
+          name,
+          custom: true,
+          schema: {
+            type: 'string',
+            custom: 'com.atlassian.jira.plugin.system.customfieldtypes:textarea',
+          },
+        })),
       ]);
     }
     if (parts[0] === 'app' && parts[1] === 'field' && method === 'PUT') {
@@ -168,7 +181,27 @@ export class FakeJira {
         : empty(404);
     }
     if (parts[0] === 'search' && parts[1] === 'jql' && method === 'POST') {
-      return json({ issues: this.search(String((body as { jql?: unknown }).jql ?? '')) });
+      const b = body as { jql?: unknown; maxResults?: unknown; nextPageToken?: unknown };
+      const jql = String(b.jql ?? '');
+      const project = /^project = "([A-Z0-9_]{1,20})"/.exec(jql)?.[1];
+      if (!project) return json({ issues: this.search(jql) });
+      this.jqlQueries.push(jql);
+      // Project search for backfill: issues with comment ids and attachment ids, paged.
+      const all = [...this.issues.values()].filter((i) => i.projectKey === project);
+      const start = Number(b.nextPageToken ?? 0);
+      const size = Number(b.maxResults ?? 50);
+      const page = all.slice(start, start + size).map((i) => ({
+        id: i.id,
+        key: i.key,
+        fields: {
+          comment: { comments: [...i.comments.values()].map((c) => ({ id: c.id })) },
+          attachment: [...this.attachments.values()]
+            .filter((a) => a.issueId === i.id)
+            .map((a) => ({ id: a.id })),
+        },
+      }));
+      const next = start + size < all.length ? { nextPageToken: String(start + size) } : {};
+      return json({ issues: page, ...next });
     }
     if (parts[0] === 'issueLink' && method === 'POST') {
       const b = body as {
@@ -300,17 +333,24 @@ export class FakeJira {
           project: { id: issue.projectId, key: issue.projectKey },
           issuelinks: this.issueLinksOf(issue.key),
           ...(issue.created ? { created: issue.created } : {}),
+          ...(issue.custom ?? {}),
         },
+        names: Object.fromEntries(
+          Object.keys(issue.custom ?? {}).map((id) => [id, this.fieldNames.get(id) ?? id]),
+        ),
       });
       this.onRead?.(issue);
       return res;
     }
     const b = body as {
-      fields?: { summary?: string; description?: unknown };
+      fields?: { summary?: string; description?: unknown } & Record<string, unknown>;
       update?: { labels?: { add?: string; remove?: string }[] };
     };
     if (b.fields?.summary !== undefined) issue.summary = b.fields.summary;
     if (b.fields?.description !== undefined) issue.description = b.fields.description;
+    for (const [id, value] of Object.entries(b.fields ?? {})) {
+      if (id.startsWith('customfield_')) issue.custom = { ...issue.custom, [id]: value };
+    }
     for (const op of b.update?.labels ?? []) {
       if (op.add && !issue.labels.includes(op.add)) issue.labels.push(op.add);
       if (op.remove) issue.labels = issue.labels.filter((l) => l !== op.remove);

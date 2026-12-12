@@ -1,6 +1,6 @@
 import { demoTicketE, demoTickets, linkIssues, type DemoTicket } from '../jira/demoTickets';
 import { createIssue, getProject } from '../jira/issues';
-import { writeAuditEvent } from '../storage/audit';
+import { NO_ISSUE, writeAuditEvent } from '../storage/audit';
 import { keys } from '../storage/keys';
 import { loadSettings } from '../storage/settings';
 import {
@@ -15,7 +15,7 @@ import type { QueuedJob } from './jobs';
 // Demo kit v1.1 (SPEC §9.4, UPGRADE U-11): five tickets in an existing JSM project, E linked to A.
 // The intake trigger ignores the app's own writes, so the scans are queued here.
 
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
 
 export interface DemoResult {
   projectKey: string;
@@ -100,7 +100,7 @@ export async function runDemoKit(
     await writeAuditEvent(deps.store, {
       type: 'demo-run',
       actorAccountId: deps.accountId ?? 'unknown',
-      issueId: '-',
+      issueId: NO_ISSUE,
       details: { projectKey, status: 'partial', created: created.map((t) => t.key) },
       createdAt: now,
     });
@@ -112,7 +112,7 @@ export async function runDemoKit(
   await writeAuditEvent(deps.store, {
     type: 'demo-run',
     actorAccountId: deps.accountId ?? 'unknown',
-    issueId: '-',
+    issueId: NO_ISSUE,
     details: { projectKey, status: 'ok', created: last.keys },
     createdAt: now,
   });

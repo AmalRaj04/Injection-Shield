@@ -21,6 +21,7 @@ import { loadOriginal } from '../storage/originals';
 import { toEngineSettings, type Settings } from '../storage/settings';
 import { loadState, onlySkipped, type SourceState } from '../storage/state';
 import type { PipelineDeps } from './deps';
+import { getCopyOrigin } from '../jira/links';
 import { copiesView, type CopiesView } from './copies';
 import { parseReviewKey, type ScanTextJob, type TextSourceType } from './jobs';
 import { loadSource } from './sources';
@@ -63,6 +64,8 @@ export interface IssueView {
   canEdit: boolean;
   /** Copies found by the contamination trace that the viewer can see (U-8). */
   copies: CopiesView;
+  /** This issue is a flagged copy of hidden content from that ticket (unprotected projects). */
+  copyOf?: string;
 }
 
 export type TimelineStep = 'received' | 'scanned' | 'threat' | 'neutralized' | 'flagged' | 'safe';
@@ -173,14 +176,22 @@ export async function getIssueView(
     copies: await copiesView(deps, issueId),
   };
   if (lastScanAt) view.lastScanAt = lastScanAt;
+  if (!view.protected) {
+    const origin = await getCopyOrigin(deps.request, issueId).catch(() => undefined);
+    if (origin) view.copyOf = origin;
+  }
   return { ok: true, data: view };
 }
 
 function scanOf(content: unknown, sourceType: TextSourceType, settings: Settings): ScanResult {
   const ctx = { sourceType, settings: toEngineSettings(settings) } as const;
-  return sourceType === 'summary'
-    ? scanText(typeof content === 'string' ? content : '', { ...ctx, format: 'text' })
-    : scanAdf(content as AdfDoc, { ...ctx, format: 'adf' });
+  const isDoc =
+    typeof content === 'object' &&
+    content !== null &&
+    (content as { type?: unknown }).type === 'doc';
+  return isDoc
+    ? scanAdf(content as AdfDoc, { ...ctx, format: 'adf' })
+    : scanText(typeof content === 'string' ? content : '', { ...ctx, format: 'text' });
 }
 
 /** Protection timeline (U-3) from the stored source state. Steps without a time are omitted. */

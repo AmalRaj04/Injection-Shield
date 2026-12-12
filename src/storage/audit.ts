@@ -3,7 +3,16 @@ import { keys } from './keys';
 import type { Page, Store } from './store';
 
 export type AuditType =
-  'restore' | 'confirm' | 'settings-change' | 'backfill-start' | 'backfill-cancel' | 'demo-run';
+  | 'restore'
+  | 'confirm'
+  | 'settings-change'
+  | 'backfill-start'
+  | 'backfill-cancel'
+  | 'demo-run'
+  | 'retention-purge';
+
+/** `issueId` for events not about one issue: Forge rejects an empty indexed attribute. */
+export const NO_ISSUE = '-';
 
 /** Entity `audit-event` (manifest). `details` never holds ticket text. */
 export interface AuditEvent {
