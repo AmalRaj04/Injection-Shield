@@ -2,7 +2,7 @@ import type { SourceType } from '../engine/index';
 
 // KVS key builders (SPEC §8.1). Every key is checked against the KVS key rules.
 
-const KEY_PATTERN = /^(?!\s{1,500}$)[a-zA-Z0-9:._\s#-]{1,500}$/;
+export const KEY_PATTERN = /^(?!\s{1,500}$)[a-zA-Z0-9:._\s#-]{1,500}$/;
 
 export function checkKey(key: string): string {
   if (!KEY_PATTERN.test(key)) throw new Error('invalid storage key');

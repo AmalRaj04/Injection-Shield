@@ -44,10 +44,10 @@ export async function isAdmin(deps: AdminDeps): Promise<boolean> {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
 const VERDICTS: readonly Verdict[] = ['clean', 'cleaned', 'flagged', 'restored', 'error'];
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]{1,12}Z)?$/;
-const CURSOR = /^[\w\-+/=.:]{1,2000}$/;
+export const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]{1,12}Z)?$/;
+export const CURSOR = /^[\w\-+/=.:]{1,2000}$/;
 
 // ---------- Overview ----------
 

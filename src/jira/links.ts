@@ -28,7 +28,7 @@ export async function getLinkedIssues(
   return out;
 }
 
-const BROWSE_KEY = /\/browse\/([A-Z][A-Z0-9_]{0,49}-\d{1,12})(?:$|[/?#])/;
+export const BROWSE_KEY = /\/browse\/([A-Z][A-Z0-9_]{0,49}-\d{1,12})(?:$|[/?#])/;
 
 /** Issue keys named by the issue's remote links (`…/browse/KEY-123`); other links are ignored. */
 export async function getRemoteLinkedKeys(

@@ -25,7 +25,7 @@ export interface CopiesView {
   copies: CopyView[];
 }
 
-const ISSUE_ID = /^\d{1,20}$/;
+export const ISSUE_ID = /^\d{1,20}$/;
 
 async function statusOf(deps: PanelDeps, link: CopyLink): Promise<CopyStatus> {
   if (link.handling === 'flagged-only') return 'flagged';

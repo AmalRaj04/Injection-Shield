@@ -15,7 +15,7 @@ import type { QueuedJob } from './jobs';
 // Demo kit v1.1 (SPEC §9.4, UPGRADE U-11): five tickets in an existing JSM project, E linked to A.
 // The intake trigger ignores the app's own writes, so the scans are queued here.
 
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
 
 export interface DemoResult {
   projectKey: string;

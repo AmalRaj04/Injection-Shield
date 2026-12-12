@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EDGE_PUNCT, SENTENCE_END, SPACES, WORD } from './fingerprint';
 import { defaultEngineSettings, scanAdf, scanText, type ScanContext } from './index';
 import { CONTROL } from './reveal';
 import { HEX } from './rules/h6-hidden-style';
@@ -50,6 +51,10 @@ const REGEXES: Record<string, RegExp> = {
   LETTER_OR_MARK,
   MARK,
   RTL,
+  WORD,
+  EDGE_PUNCT,
+  SPACES,
+  SENTENCE_END,
   ...Object.fromEntries(I1_PATTERNS.map((re, i) => [`I1[${i}]`, re])),
   ...Object.fromEntries(I2_PATTERNS.map((re, i) => [`I2[${i}]`, re])),
   ...Object.fromEntries(Object.entries(I3_PATTERNS).map(([k, re]) => [`I3.${k}`, re])),

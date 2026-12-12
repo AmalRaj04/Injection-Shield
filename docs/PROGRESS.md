@@ -103,7 +103,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 - [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
-- [ ] 11.3 Security checklist SPEC §15 complete
+- [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
 - [ ] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning (EML left out)
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 

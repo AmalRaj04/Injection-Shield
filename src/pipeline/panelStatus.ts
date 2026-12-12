@@ -4,6 +4,9 @@ import { hoursBetween } from '../lib/time';
 import { loadState, onlySkipped, type IssueState } from '../storage/state';
 import type { PipelineDeps } from './deps';
 
+/** `+0530` → `+05:30` at the end of a Jira timestamp. */
+export const TZ_OFFSET = /([+-]\d{2})(\d{2})$/;
+
 // Collapsed-panel lozenge (SPEC §11.2; shape confirmed by V-11).
 
 export type LozengeType = 'default' | 'inprogress' | 'moved' | 'removed' | 'success';
@@ -28,7 +31,7 @@ const lozenge = ([label, type]: [string, LozengeType]): PanelStatus => ({
 
 /** Jira sends offsets as `+0530`; `Date.parse` wants `+05:30`. */
 export function isoOffset(jiraTime: string): string {
-  return jiraTime.replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+  return jiraTime.replace(TZ_OFFSET, '$1:$2');
 }
 
 export interface StatusInput {

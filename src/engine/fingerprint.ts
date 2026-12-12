@@ -23,9 +23,10 @@ const MAX_PHRASES = 3;
 const MIN_WORDS = 8;
 const MAX_WORDS = 12;
 const MAX_TOKENS_PER_UNIT = 5_000;
-const WORD = /^[\p{L}\p{N}]{1,30}$/u;
-const EDGE_PUNCT = /^[\p{P}\p{S}]{1,10}|[\p{P}\p{S}]{1,10}$/gu;
-const SPACES = /\s{1,1000}/u;
+export const WORD = /^[\p{L}\p{N}]{1,30}$/u;
+export const EDGE_PUNCT = /^[\p{P}\p{S}]{1,10}|[\p{P}\p{S}]{1,10}$/gu;
+export const SPACES = /\s{1,1000}/u;
+export const SENTENCE_END = /[.!?;:]$/u;
 const HIGH = new Set(['high', 'critical']);
 
 const STOP_WORDS: ReadonlySet<string> = new Set(
@@ -65,7 +66,7 @@ function wordRuns(text: string): string[][] {
   const tokens = stripInvisible(text.normalize('NFKC')).split(SPACES).slice(0, MAX_TOKENS_PER_UNIT);
   for (const raw of tokens) {
     const word = raw.replace(EDGE_PUNCT, '').toLowerCase();
-    const endsSentence = /[.!?;:]$/u.test(raw);
+    const endsSentence = SENTENCE_END.test(raw);
     if (WORD.test(word)) run.push(word);
     else if (run.length > 0) {
       runs.push(run);

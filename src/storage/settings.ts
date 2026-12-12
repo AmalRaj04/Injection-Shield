@@ -65,15 +65,16 @@ export async function loadSettings(store: Store): Promise<Settings> {
 
 // ---- Validation (server-side, SPEC §10 and §9.2) ----
 
-const DOMAIN = /^(?=.{1,253}$)([a-z0-9-]{1,63}\.){1,127}[a-z]{2,63}$/;
-const CUSTOM_FIELD = /^customfield_\d{5,20}$/;
-const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
-const MARKER_FORBIDDEN = /[\n\r<>{}]/;
+export const DOMAIN = /^(?=.{1,253}$)([a-z0-9-]{1,63}\.){1,127}[a-z]{2,63}$/;
+export const CUSTOM_FIELD = /^customfield_\d{5,20}$/;
+export const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,19}$/;
+export const MARKER_FORBIDDEN = /[\n\r<>{}]/;
+export const WILDCARD_PREFIX = /^\*\./;
 const LIMITS = { domains: 100, projects: 50, customFields: 20 } as const;
 
 /** Lower-case and strip a leading `*.`; null when the result is not a valid domain. */
 export function normalizeDomain(raw: string): string | null {
-  const d = raw.trim().toLowerCase().replace(/^\*\./, '');
+  const d = raw.trim().toLowerCase().replace(WILDCARD_PREFIX, '');
   return DOMAIN.test(d) ? d : null;
 }
 

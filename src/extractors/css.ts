@@ -2,6 +2,7 @@ import type { HiddenReason } from '../engine/index';
 import { luminance, parseHex } from '../engine/rules/h6-hidden-style';
 
 const MAX_DECLARATIONS = 100;
+export const LIST_SEPARATOR = /[\s,]{1,10}/;
 
 /** Inline `style` declarations as lower-case property → value (no regex, bounded). */
 export function parseStyle(style: string): Map<string, string> {
@@ -35,7 +36,7 @@ function parseRgbFunc(v: string): { rgb: [number, number, number]; alpha: number
   const parts = v
     .slice(open + 1, close)
     .replace('/', ' ')
-    .split(/[\s,]{1,10}/)
+    .split(LIST_SEPARATOR)
     .filter((p) => p.length > 0)
     .slice(0, 4);
   const nums = parts.map((p) =>

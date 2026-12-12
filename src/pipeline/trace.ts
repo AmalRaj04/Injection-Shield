@@ -38,7 +38,7 @@ const COMMENTS_PER_CANDIDATE = 20;
 const JQL_RESULTS = 20;
 /** Automatic traces for the same issue closer together than this are skipped. */
 const MIN_INTERVAL_MS = 60_000;
-const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,49}-\d{1,12}$/;
+export const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,49}-\d{1,12}$/;
 
 export type TraceResult =
   | { status: 'done'; candidates: number; copies: number }
