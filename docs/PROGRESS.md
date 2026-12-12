@@ -110,10 +110,10 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 12 — Release
 
-- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15)
-- [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script
-- [ ] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy
-- [ ] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP, Teamwork Graph
+- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15). Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Deploys waiting for you (auto mode blocks production deploys)
+- [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script. `docs/demo-site.md` written (tour, MCP, reset via Demo kit); setup on one-atlas-invx waiting for you
+- [x] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy (no violations; only short technical examples in threat-model/detection docs)
+- [x] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP (`docs/submission/`); Teamwork Graph left out
 
 ---
 
@@ -259,6 +259,11 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Custom fields: admin picks text custom fields (paragraph / short text, from `GET /field`) in Settings "More to scan"; source key `customfield:<id>`, read with `expand=names` (label "Field: <name>"), ADF or plain text, written back like the description; scanned on create, on change and by backfill. Not part of safe reads (AI tools get summary, description and comments only) | SPEC §7.4 table; field names are configuration, not personal data |
 | 2026-12-12 | "Also scan content written by agents" toggle in "More to scan" (`scanAgentContent`, flag only, never cleaned). Unprotected-project panel shows "Copied hidden content found" with the origin when the `injection-shield-copy` property is set | Phase 10 follow-up from the ENG-1 site check |
 | 2026-12-12 | Audit events not about one issue use `issueId: '-'` (`NO_ISSUE`); the test store rejects empty indexed attributes | Forge rejects an empty indexed attribute: backfill start/cancel failed on amalraj21 and the retention purge would have too |
+| 2026-12-13 | Hosted demo site is one-atlas-invx (Rovo, project DEMO, app A production) | Only site with Rovo, so Shield Analyst and the action can be shown live |
+| 2026-12-13 | Demo reset uses the in-app Demo kit after deleting `shield-demo` tickets, not `scripts/reset-demo.ts` | A local script would need your API token; delete cleanup and the demo kit already do the job |
+| 2026-12-13 | Bonus write-ups for Marketplace, Rovo and MCP only | The trace uses Jira links and search, no Teamwork Graph API (Phase 10), so a TWG claim would be weak |
+| 2026-12-13 | MCP across products: install the app on Jira only (README, demo guide) | MCP calls on a Jira + Confluence site run in the Confluence install, which has no data |
+| 2026-12-13 | No license badge | The repo has no LICENSE file |
 
 ## Open issues
 
