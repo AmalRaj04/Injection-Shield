@@ -3,7 +3,13 @@ import { keys } from './keys';
 import type { Page, Store } from './store';
 
 export type AuditType =
-  'restore' | 'confirm' | 'settings-change' | 'backfill-start' | 'backfill-cancel' | 'demo-run';
+  | 'restore'
+  | 'confirm'
+  | 'settings-change'
+  | 'backfill-start'
+  | 'backfill-cancel'
+  | 'demo-run'
+  | 'retention-purge';
 
 /** Entity `audit-event` (manifest). `details` never holds ticket text. */
 export interface AuditEvent {

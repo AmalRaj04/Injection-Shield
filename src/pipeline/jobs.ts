@@ -48,7 +48,12 @@ export interface TraceJob extends BaseJob {
   kind: 'trace';
 }
 
-export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob | TraceJob;
+/** The issue was deleted in Jira: remove what the app stored for it (SPEC §7.10). */
+export interface CleanupJob extends BaseJob {
+  kind: 'cleanup';
+}
+
+export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob | TraceJob | CleanupJob;
 
 const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
 

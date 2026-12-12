@@ -104,7 +104,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 11.1 `docs/architecture.md`, `docs/detection.md`, `docs/threat-model.md`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
-- [ ] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning (EML left out)
+- [ ] 11.4 P1: retention + cleanup ✓, backfill, CSV export, custom fields + agent scanning (EML left out)
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
@@ -252,6 +252,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-12 | Panel actions: "Check for copies" needs EDIT_ISSUES on the origin; "Clean copy" takes only a copy id from the stored trace, protected projects only, and needs EDIT_ISSUES on the copy. A forced clean may rewrite a source an earlier scan only flagged | CLAUDE.md resolver rules; flag-only projects would otherwise never clean a copy |
 | 2026-12-12 | U-9 (Forge LLM second opinion) not built | Your call: the `llm` module is a major version for both apps, loses Runs on Atlassian (V-22), changes the Marketplace AI answers and re-triggers review; hidden content is already handled by rules |
 | 2026-12-12 | knip checks files, dependencies and binaries (not exports: many are used only by tests); removed unused `@atlaskit/primitives` and `@atlaskit/spinner`. Coverage badge `docs/badges/coverage.json` (shields endpoint), CI fails when it is > 1 point off | Dead code signal without test churn |
+| 2026-12-12 | Retention removes, after the retention days: originals (and the state's `origKey`, so Restore disappears), finding details and decoded previews, copy traces, scan records. Audit events are kept 365 days; the purge writes one `retention-purge` audit event with counts. A deleted issue queues a `cleanup` job (any project) that removes all its data except audit events | SPEC §7.10; ticket text never outlives the setting |
 
 ## Open issues
 
@@ -272,4 +273,4 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-08 | V-17/V-18 (Rovo chat)/V-23 (`true` case): Rovo is bought for the org but not added to site amalraj21. Recheck when it is; else use fallbacks (Copy question button, skill text in the agent prompt) | 8 (before 8.4/8.5) |
 | 2026-12-08 | ~~MCP action payload: account id not found~~ Resolved 2026-12-10: `action.called` logs `account-id-present` for Rovo and MCP calls | 8 |
 | 2026-12-10 | MCP calls on a site with both Jira and Confluence installs run in the Confluence install (separate storage): no settings, records or queued scans there. Safe reads fail closed; stats/detections come back empty. Decide: share state across installs or route MCP to Jira | 10 / 12 |
-| 2026-12-11 | Retention setting is saved and shown in admin but not applied (purge + delete cleanup are P1 in 11.4). Privacy page says data is kept while installed; update it if 11.4 ships | 11 |
+| 2026-12-12 | Retention and delete cleanup are built (11.4) but production still runs the old version. When both apps are deployed, update `docs/marketplace/privacy.md` Retention (originals, finding details and copy traces removed after the retention days; scan records too; audit events kept a year; all data removed when an issue is deleted) and its effective date | 12 |

@@ -6,6 +6,7 @@ import type { Job } from '../pipeline/jobs';
 import { processConfirm, processRestore } from '../pipeline/processReview';
 import { processText } from '../pipeline/processText';
 import { forgeDeps } from '../pipeline/runtime';
+import { cleanupIssue } from '../pipeline/retention';
 import { runTrace } from '../pipeline/trace';
 
 // scan-queue consumer (thin): text scans, restores, confirms and contamination traces.
@@ -47,6 +48,11 @@ export async function handler(event: AsyncEvent): Promise<InvocationError | unde
   const attempt = event.retryContext?.retryCount ?? 0;
   const t0 = Date.now();
   const deps = await forgeDeps();
+  if (job.kind === 'cleanup') {
+    const removed = await cleanupIssue(deps.store, job.issueId);
+    log.info('cleanup.done', { issueId: job.issueId, count: removed, ms: Date.now() - t0 });
+    return undefined;
+  }
   if (job.kind === 'trace') {
     try {
       const res = await runTrace(deps, job);

@@ -1,6 +1,6 @@
 # Privacy policy and data handling — Injection Shield
 
-If automatic retention ships (Phase 11, P1), update the Retention section.
+Retention is built (Phase 11); update the Retention section when it is deployed to production (Phase 12).
 
 Effective date: 2026-12-11
 

@@ -38,7 +38,23 @@ function changedSources(event: unknown): TextSourceType[] {
 
 export async function handleEvent(event: unknown, deps: IntakeDeps): Promise<IntakeResult> {
   const eventType = str(at(event, 'eventType')) ?? '';
-  if (eventType === 'avi:jira:deleted:issue') return { queued: 0, reason: 'deleted' };
+  if (eventType === 'avi:jira:deleted:issue') {
+    // Cleanup runs for every deleted issue: protection may have been turned off since.
+    const deletedId = str(at(event, 'issue', 'id'));
+    if (!deletedId) return { queued: 0, reason: 'no-issue' };
+    await deps.sink.push('scan', [
+      {
+        job: {
+          v: 1,
+          kind: 'cleanup',
+          issueId: deletedId,
+          trigger: 'event',
+          enqueuedAt: deps.clock(),
+        },
+      },
+    ]);
+    return { queued: 1, reason: 'deleted' };
+  }
 
   const issueId = str(at(event, 'issue', 'id')) ?? str(at(event, 'attachment', 'issueId'));
   if (!issueId) return { queued: 0, reason: 'no-issue' };
