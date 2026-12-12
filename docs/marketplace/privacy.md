@@ -1,8 +1,6 @@
 # Privacy policy and data handling — Injection Shield
 
-Retention is built (Phase 11); update the Retention section when it is deployed to production (Phase 12).
-
-Effective date: 2026-12-11
+Effective date: 2026-12-13
 
 ## Summary
 
@@ -17,10 +15,15 @@ In service projects that an admin has chosen to protect, the app reads:
 
 - Summary and description of requests written by customers.
 - Customer comments.
+- Text custom fields that an admin has chosen to scan.
 - Customer attachments of supported types (PDF, DOCX, HTML, text), up to 10 MB.
 - The author's account id and whether that person is an agent in the project, to decide whether content is trusted.
 
-Content written by licensed agents is not scanned. Projects that are not protected are not scanned.
+Content written by licensed agents is not scanned, unless an admin turns on "Also scan content written by agents" (agent content is then flagged only, never changed). Projects that are not protected are not scanned.
+
+When hidden content is found, the app also searches the site for copies of it: tickets linked to it (issue links and web links to other tickets) and tickets found by a Jira search for short phrases of the ticket's visible text. It reads only tickets the app can see.
+
+An admin can ask the app to scan tickets of a protected project changed in the last 1 to 30 days (up to 500 tickets).
 
 ## What the app stores (Forge storage)
 
@@ -31,7 +34,9 @@ Content written by licensed agents is not scanned. Projects that are not protect
 | Findings | Per source: rule, severity, position, the hidden characters as escaped code points, and the decoded text of a hidden instruction (up to 200 KB of findings per source) | To show the X-ray view to agents |
 | Attachment excerpts | For flagged files: up to 5 short regions around findings (about 300 characters of each hidden part) | To show the attachment X-ray without opening the file again. The file itself is never changed or copied. |
 | Scan records | Issue id and key, project key, verdict, action, severity, rule ids, finding count, author trust level, trigger, engine and ruleset versions, duration, time. No ticket text. | Admin dashboard, detection log and Shield Analyst statistics |
-| Audit events | Event type (restore, mark reviewed, settings change, demo run), the acting user's account id, issue id, time and a short details object | Accountability for actions that change protection |
+| Copy traces | Per ticket with hidden content: the keys of tickets where a copy was found, how it matched and when. No ticket text | To show where hidden content spread |
+| Scan-recent-tickets runs | Project key, number of days, counts of tickets and queued scans, start and end time | To show progress on the admin page |
+| Audit events | Event type (restore, mark reviewed, settings change, demo run, scan of recent tickets, retention purge), the acting user's account id, issue id, time and a short details object | Accountability for actions that change protection |
 | Settings | Protected projects, mode, rule switches, allowed domains, marker text, retention days | App configuration |
 | Account trust cache | Account id and whether it is an agent in a project, refreshed after 24 hours | Fewer Jira permission lookups |
 
@@ -44,6 +49,7 @@ On protected tickets the app may write:
 - The cleaned version of a field or comment (Clean mode only). Visible text is not rewritten; hidden content is removed and replaced by a short marker.
 - Labels `shield-scanned`, `shield-flagged` and `shield-error`.
 - An issue property `injection-shield` with status, verdict, finding count and scan time.
+- In projects that are not protected: the label `shield-copy-found` and an issue property `injection-shield-copy` with the key of the original ticket, when a copy of hidden content is found there. That text is not changed.
 - The read-only Shield status field.
 - One internal note on flagged tickets. Internal notes are not shown to customers. The note lists finding types, never the hidden text.
 
@@ -51,9 +57,11 @@ These stay in Jira like any other ticket data.
 
 ## Retention
 
-- In this version, data in Forge storage (originals, scan state, findings, excerpts, scan records, audit events) is kept while the app is installed.
-- The Data retention setting is saved but not yet applied. Automatic removal of originals after that many days, and cleanup when a ticket is deleted, are planned for a later version.
-- To remove stored data now, uninstall the app (see below) or contact injectionshield.support@gmail.com.
+- Originals, finding details, copy traces and scan records are removed automatically once they are older than the Data retention setting (7 to 365 days; default 90). A daily job does this.
+- Audit events are kept for one year, then removed by the same job.
+- When a ticket is deleted, everything the app stored for it is removed.
+- Settings and the account trust cache (refreshed after 24 hours) are kept while the app is installed.
+- To remove stored data sooner, uninstall the app (see below) or contact injectionshield.support@gmail.com.
 
 ## No egress
 
