@@ -146,6 +146,18 @@ describe('admin page', () => {
     });
     expect(screen.getByText('Instruction to an AI (I1)')).toBeTruthy();
     expect(await serious(container)).toEqual([]);
+
+    calls.length = 0;
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+    });
+    await settle();
+    const exports = calls.filter((c) => c.name === 'listDetections');
+    expect(exports).toHaveLength(20);
+    expect(exports[0]?.payload).toEqual({ verdict: 'flagged' });
+    expect(exports[1]?.payload).toEqual({ verdict: 'flagged', cursor: 'c1' });
+    expect(screen.getByText(/20 rows \(first 1,000/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copy CSV' })).toBeTruthy();
   });
 
   it('settings: saves a card and shows validation errors', async () => {

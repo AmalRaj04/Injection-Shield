@@ -6,6 +6,7 @@ import type { DetectionRow, ProjectRef } from '../../../src/pipeline/admin';
 import { input, linkButton, row, small, stack, table, td, th } from '../../shared/src/styles';
 import { Failure, IssueLink, Loading, useResolver } from '../../shared/src/ui';
 import { formatTime, RULE_NAMES, severityAppearance, verdictLozenge } from '../../shared/src/view';
+import { ExportCsv } from './ExportCsv';
 
 // Detections (SPEC §12.2). Records hold no ticket text; the X-ray lives in the issue panel.
 
@@ -23,6 +24,7 @@ export function Detections(props: { projects: ProjectRef[] }): React.JSX.Element
   if (verdict) payload.verdict = verdict;
   if (from) payload.from = `${from}T00:00:00.000Z`;
   if (to) payload.to = `${to}T23:59:59.999Z`;
+  const filters = { ...payload };
   const cursor = cursors.at(-1);
   if (cursor) payload.cursor = cursor;
   const [res] = useResolver<{ items: DetectionRow[]; nextCursor?: string }>(
@@ -88,6 +90,7 @@ export function Detections(props: { projects: ProjectRef[] }): React.JSX.Element
           />
         </label>
       </form>
+      <ExportCsv filters={filters} />
       {!res ? (
         <Loading label="Loading detections" />
       ) : !res.ok ? (
