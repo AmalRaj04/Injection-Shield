@@ -96,7 +96,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL (Jira only; no Confluence/CQL)
 - [x] 10.3 Verification + trace record (`trace:<issueId>`)
 - [x] 10.4 Clean copy (propagation trust) / flag-only paths
-- [ ] 10.5 Panel spread map + threat card count
+- [x] 10.5 Panel spread map + threat card count (panel 206 KB gzipped)
 - [ ] 10.6 Verified: AC-U8-1…3
 
 ## Phase 11 — Engineering signals, hardening, P1, AI second opinion

@@ -396,3 +396,61 @@ describe('restore confirmation', () => {
     expect(screen.getByText('Restore queued. Updating…')).toBeTruthy();
   });
 });
+
+describe('copies in other tickets (U-8)', () => {
+  const copies = {
+    checkedAt: '2026-12-10T08:01:00.000Z',
+    copies: [
+      {
+        issueId: '10030',
+        issueKey: 'SHLD-30',
+        via: 'link' as const,
+        match: 'hidden-fp' as const,
+        status: 'flagged' as const,
+        canClean: true,
+      },
+      {
+        issueId: '10040',
+        issueKey: 'ENG-4',
+        via: 'jql' as const,
+        match: 'visible+rule' as const,
+        status: 'flagged' as const,
+        canClean: false,
+      },
+    ],
+  };
+
+  it('shows the count, the spread map and Clean copy; axe clean', async () => {
+    serve({ ok: true, data: issueView({ copies }) });
+    responses.set('cleanCopy', { ok: true, data: { queued: true } });
+    const c = await renderApp();
+    expect(screen.getByText('Also found in 2 other tickets')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'SHLD-30' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'ENG-4' })).toBeTruthy();
+    expect(screen.getByText('linked issue · same hidden content')).toBeTruthy();
+    expect(screen.getByText('same text · same text and technique')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Clean copy' })).toHaveLength(1);
+    expect(await serious(c)).toEqual([]);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Clean copy' }));
+    });
+    expect(screen.getByText('Cleaning SHLD-30. Updating…')).toBeTruthy();
+  });
+
+  it('says when no copies were found and offers Check for copies to editors only', async () => {
+    serve({ ok: true, data: issueView({ copies: { checkedAt: copies.checkedAt, copies: [] } }) });
+    responses.set('checkCopies', { ok: true, data: { queued: true } });
+    await renderApp();
+    expect(screen.queryByText(/Also found in/)).toBeNull();
+    expect(screen.getByText(/No copies found in other tickets/)).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Check for copies' }));
+    });
+    expect(screen.getByText('Checking other tickets for copies. Updating…')).toBeTruthy();
+    cleanup();
+    serve({ ok: true, data: issueView({ canEdit: false }) });
+    await renderApp();
+    expect(screen.getByText('Other tickets have not been checked for copies yet.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Check for copies' })).toBeNull();
+  });
+});
