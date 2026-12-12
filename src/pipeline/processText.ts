@@ -15,7 +15,7 @@ import { toEngineSettings } from '../storage/settings';
 import { loadState } from '../storage/state';
 import { applyOutcome, ensureGate } from './applyOutcome';
 import type { PipelineDeps } from './deps';
-import type { ScanTextJob } from './jobs';
+import type { ScanTextJob, TraceJob } from './jobs';
 import { loadSource, writeSource } from './sources';
 import { resolveTrust } from './trust';
 
@@ -26,6 +26,17 @@ export type TextResult =
   | { status: 'gone' };
 
 const REQUEUE_DELAY_S = 5;
+/** Lets the other sources of a new ticket finish scanning before the trace reads them. */
+const TRACE_DELAY_S = 30;
+
+/** U-8: trace copies after hidden or link findings; never from a copy itself (no loops). */
+function startsTrace(job: ScanTextJob, verdict: Verdict, result: ScanResult): boolean {
+  return (
+    job.trigger !== 'propagation' &&
+    (verdict === 'cleaned' || verdict === 'flagged') &&
+    result.tiers.some((t) => t === 'H' || t === 'L')
+  );
+}
 
 /** SPEC §7.4: scan one text source, clean it when allowed, then apply the outcome. */
 export async function processText(deps: PipelineDeps, job: ScanTextJob): Promise<TextResult> {
@@ -33,17 +44,24 @@ export async function processText(deps: PipelineDeps, job: ScanTextJob): Promise
   const src = await loadSource(deps.request, job);
   if (!src) return { status: 'gone' };
   const sourceKey = `${job.sourceType}:${job.sourceId}`;
-  const trust = await resolveTrust(deps, {
-    accountId: src.authorAccountId,
-    projectKey: src.issue.projectKey,
-    labels: src.issue.labels,
-  });
+  // U-8: a copy of customer content stays untrusted even when an agent pasted it.
+  const trust =
+    job.trigger === 'propagation'
+      ? 'untrusted'
+      : await resolveTrust(deps, {
+          accountId: src.authorAccountId,
+          projectKey: src.issue.projectKey,
+          labels: src.issue.labels,
+        });
   const hash = contentHash(src.content);
   const prev = (await loadState(deps.store, src.issue.id))?.sources[sourceKey];
 
   // Idempotency (FR-IN-6): unchanged content, our own cleaned output, or restored content.
+  // A "Clean copy" request may clean content that an earlier scan only flagged.
+  const cleanFlagged = job.forceClean === true && prev?.verdict === 'flagged';
   if (
     prev &&
+    !cleanFlagged &&
     prev.verdict !== 'error' &&
     (prev.contentHash === hash || prev.cleanedHash === hash)
   ) {
@@ -122,6 +140,16 @@ export async function processText(deps: PipelineDeps, job: ScanTextJob): Promise
     ...(job.enqueuedAt ? { receivedAt: job.enqueuedAt } : {}),
     durationMs: Date.now() - started,
   });
+  if (startsTrace(job, verdict, result)) {
+    const trace: TraceJob = {
+      v: 1,
+      kind: 'trace',
+      issueId: src.issue.id,
+      trigger: job.trigger,
+      enqueuedAt: deps.clock(),
+    };
+    await deps.sink.push('scan', [{ job: trace, delayInSeconds: TRACE_DELAY_S }]);
+  }
   return {
     status: 'scanned',
     verdict,

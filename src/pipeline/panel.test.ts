@@ -53,7 +53,10 @@ async function setup(access = { browse: true, edit: true }, description = `${VPN
     store: new FakeStore(),
     request: jira.request,
     clock: () => NOW,
-    sink: { push: async (_q, jobs) => void queued.push(...jobs) },
+    // Traces after a scan are covered in trace.test.ts.
+    sink: {
+      push: async (_q, jobs) => void queued.push(...jobs.filter((j) => j.job.kind !== 'trace')),
+    },
     settings: { ...defaultSettings(), projects: ['SHLD'] },
     userRequest: user.request,
     accountId: 'agent-1',

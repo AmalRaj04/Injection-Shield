@@ -93,8 +93,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 ## Phase 10 — Contamination trace
 
 - [x] 10.1 Engine fingerprints + tests
-- [ ] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL (Jira only; no Confluence/CQL)
-- [ ] 10.3 Verification + `contamination-link` entity
+- [x] 10.2 Discovery: TWG persisted query (or fallback), Jira links, remote links, JQL (Jira only; no Confluence/CQL)
+- [x] 10.3 Verification + trace record (`trace:<issueId>`)
 - [ ] 10.4 Clean copy (propagation trust) / flag-only paths
 - [ ] 10.5 Panel spread map + threat card count
 - [ ] 10.6 Verified: AC-U8-1…3
@@ -246,6 +246,9 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 2026-12-11 | Display names are no longer stored: comment sources are labelled "Comment" and the panel looks up "Comment by <name>" as the viewing user. The internal note now says "Comment" | Marketplace form: storing only account IDs is "no personal data", so no Personal Data Reporting API is needed |
 | 2026-12-12 | Phase 10 without Teamwork Graph: copies are found through issue links, remote links and JQL text search only | Your call: TWG needs `read:graph:issue:jira`, a major version for both apps and a new Marketplace review; the persisted query lives in your account |
 | 2026-12-12 | Trace fingerprints are compared in memory and never stored or hashed (origin re-read from the stored original); `contamination-link` keeps only ids, keys and enums | Nothing new to protect; U-8 said SHA-256, which only matters if fingerprints are kept |
+| 2026-12-12 | Trace result is one KVS record `trace:<originIssueId>` (≤ 50 copy links) instead of a `contamination-link` entity | The panel reads it in one call; nothing queries by target; no manifest storage change |
+| 2026-12-12 | Copies in protected projects are scanned at once as untrusted (`trigger: 'propagation'`) using the project's mode; copies elsewhere get `shield-copy-found` + property `injection-shield-copy`. Propagation scans never start a trace | An agent-pasted copy would otherwise show Team-written and pass the AI gate; no loops |
+| 2026-12-12 | Remote links count only when the URL names an issue key (`/browse/KEY-1`); traces run as the app, 30 s after the scan, at most once a minute per issue unless started by hand | Jira only; lets every source of a new ticket finish first |
 
 ## Open issues
 

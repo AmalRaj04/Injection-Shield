@@ -7,7 +7,8 @@ export type TextSourceType = 'summary' | 'description' | 'comment';
 interface BaseJob {
   v: 1;
   issueId: string;
-  trigger: 'event' | 'backfill' | 'demo' | 'manual';
+  /** `propagation`: a copy found by the contamination trace; scanned as untrusted (U-8). */
+  trigger: 'event' | 'backfill' | 'demo' | 'manual' | 'propagation';
   enqueuedAt: string;
 }
 
@@ -42,7 +43,12 @@ export interface ConfirmJob extends BaseJob {
   actorAccountId: string;
 }
 
-export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob;
+/** Look for copies of this issue's hidden content in other issues (UPGRADE U-8). */
+export interface TraceJob extends BaseJob {
+  kind: 'trace';
+}
+
+export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob | TraceJob;
 
 const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
 
