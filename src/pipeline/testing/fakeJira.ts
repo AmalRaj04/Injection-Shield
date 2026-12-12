@@ -168,7 +168,27 @@ export class FakeJira {
         : empty(404);
     }
     if (parts[0] === 'search' && parts[1] === 'jql' && method === 'POST') {
-      return json({ issues: this.search(String((body as { jql?: unknown }).jql ?? '')) });
+      const b = body as { jql?: unknown; maxResults?: unknown; nextPageToken?: unknown };
+      const jql = String(b.jql ?? '');
+      const project = /^project = "([A-Z0-9_]{1,20})"/.exec(jql)?.[1];
+      if (!project) return json({ issues: this.search(jql) });
+      this.jqlQueries.push(jql);
+      // Project search for backfill: issues with comment ids and attachment ids, paged.
+      const all = [...this.issues.values()].filter((i) => i.projectKey === project);
+      const start = Number(b.nextPageToken ?? 0);
+      const size = Number(b.maxResults ?? 50);
+      const page = all.slice(start, start + size).map((i) => ({
+        id: i.id,
+        key: i.key,
+        fields: {
+          comment: { comments: [...i.comments.values()].map((c) => ({ id: c.id })) },
+          attachment: [...this.attachments.values()]
+            .filter((a) => a.issueId === i.id)
+            .map((a) => ({ id: a.id })),
+        },
+      }));
+      const next = start + size < all.length ? { nextPageToken: String(start + size) } : {};
+      return json({ issues: page, ...next });
     }
     if (parts[0] === 'issueLink' && method === 'POST') {
       const b = body as {

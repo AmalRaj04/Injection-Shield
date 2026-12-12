@@ -4,6 +4,7 @@ import { SECONDS } from './jira/client';
 import { BROWSE_KEY } from './jira/links';
 import { CURSOR, ISO_DATE, PROJECT_KEY as ADMIN_PROJECT_KEY } from './pipeline/admin';
 import { PROJECT_KEY as ANALYST_PROJECT_KEY } from './pipeline/analyst';
+import { NON_DIGIT } from './pipeline/backfill';
 import { ISSUE_ID } from './pipeline/copies';
 import { PROJECT_KEY as DEMO_PROJECT_KEY } from './pipeline/demoKit';
 import { TZ_OFFSET } from './pipeline/panelStatus';
@@ -31,6 +32,7 @@ const REGEXES: Record<string, RegExp> = {
   ISO_DATE,
   ADMIN_PROJECT_KEY,
   ANALYST_PROJECT_KEY,
+  NON_DIGIT,
   ISSUE_ID,
   DEMO_PROJECT_KEY,
   TZ_OFFSET,

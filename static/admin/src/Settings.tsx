@@ -8,6 +8,7 @@ import { call } from '../../shared/src/call';
 import { card, grid, heading, input, row, small, stack } from '../../shared/src/styles';
 import { Failure, Loading, useResolver } from '../../shared/src/ui';
 import { RULE_NAMES } from '../../shared/src/view';
+import { Backfill } from './Backfill';
 
 // Settings as grouped cards (U-2); each card saves only its own keys.
 
@@ -232,12 +233,7 @@ export function Settings(props: { projects: ProjectRef[] }): React.JSX.Element {
         />
       </SaveCard>
 
-      <section style={card} aria-label="Coming later">
-        <strong style={heading}>Coming in a later version</strong>
-        <span style={small}>
-          AI second opinion (Atlassian-hosted model) and contamination trace settings.
-        </span>
-      </section>
+      <Backfill projects={s.projects} />
     </div>
   );
 }

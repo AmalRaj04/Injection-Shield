@@ -53,7 +53,21 @@ export interface CleanupJob extends BaseJob {
   kind: 'cleanup';
 }
 
-export type Job = ScanTextJob | ScanAttachmentJob | RestoreJob | ConfirmJob | TraceJob | CleanupJob;
+/** One page of a backfill run (SPEC §7.9), on the backfill queue. */
+export interface BackfillPageJob extends BaseJob {
+  kind: 'backfill-page';
+  runId: string;
+  nextPageToken?: string;
+}
+
+export type Job =
+  | ScanTextJob
+  | ScanAttachmentJob
+  | RestoreJob
+  | ConfirmJob
+  | TraceJob
+  | CleanupJob
+  | BackfillPageJob;
 
 const TEXT_SOURCES: ReadonlySet<string> = new Set(['summary', 'description', 'comment']);
 
@@ -80,7 +94,7 @@ export function parseSourceKey(
   return { sourceType: sourceType as TextSourceType, sourceId };
 }
 
-export type QueueName = 'scan' | 'attachment';
+export type QueueName = 'scan' | 'attachment' | 'backfill';
 
 export interface QueuedJob {
   job: Job;
@@ -123,6 +137,7 @@ export function batches<T>(events: readonly T[], size: (e: T) => number): T[][] 
 const queues: Record<QueueName, Queue> = {
   scan: new Queue({ key: 'scan-queue' }),
   attachment: new Queue({ key: 'attachment-queue' }),
+  backfill: new Queue({ key: 'backfill-queue' }),
 };
 
 export function toPushEvent(q: QueuedJob): PushEvent {

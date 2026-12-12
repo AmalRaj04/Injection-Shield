@@ -188,6 +188,62 @@ describe('admin page', () => {
     expect(await serious(container)).toEqual([]);
   });
 
+  it('settings: scan recent tickets starts a backfill and shows its progress', async () => {
+    serveAll();
+    responses.set(
+      'getSettings',
+      ok({
+        version: 1,
+        mode: 'clean',
+        projects: ['SHLD'],
+        enabledRules: { H1: true },
+        allowedDomains: [],
+        markerText: 'm',
+        scanAgentContent: false,
+        customFieldIds: [],
+        retentionDays: 90,
+      }),
+    );
+    responses.set(
+      'getDetectionInfo',
+      ok({ engineVersion: '0.1.0', rulesetVersion: 'r', rules: [], capped: false }),
+    );
+    const running = {
+      runId: '1',
+      projectKey: 'SHLD',
+      days: 14,
+      clean: true,
+      status: 'running',
+      startedAt: NOW,
+      pages: 1,
+      issues: 50,
+      jobsQueued: 120,
+      capped: false,
+    };
+    responses.set('getBackfill', ok(null));
+    responses.set('startBackfill', ok(running));
+    const { container } = render(<App />);
+    await settle();
+    await openTab('Settings');
+    const card = screen.getByRole('region', { name: 'Scan recent tickets' });
+    fireEvent.change(screen.getByLabelText(/Updated in the last days/), {
+      target: { value: '14' },
+    });
+    fireEvent.click(screen.getByLabelText(/Clean hidden content too/));
+    responses.set('getBackfill', ok(running));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Scan recent tickets' }));
+    });
+    await settle();
+    expect(calls.find((c) => c.name === 'startBackfill')).toEqual({
+      name: 'startBackfill',
+      payload: { projectKey: 'SHLD', days: 14, clean: true },
+    });
+    expect(card.textContent).toContain('Scanning SHLD: 50 tickets, 120 parts queued so far…');
+    expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+    expect(await serious(container)).toEqual([]);
+  });
+
   it('demo kit: creates tickets and lists them with expected results', async () => {
     serveAll();
     responses.set(
