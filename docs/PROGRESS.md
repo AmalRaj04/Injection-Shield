@@ -105,6 +105,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 - [x] 11.2 CI: CodeQL, coverage badge, husky/lint-staged, knip
 - [x] 11.3 Security checklist SPEC §15 complete (`docs/security-checklist.md`)
 - [x] 11.4 P1: retention + cleanup, backfill, CSV export, custom fields + agent scanning, copy notice (EML left out)
+- [ ] 11.6 Gate + site check — gate green (718 tests, coverage 94%, forge lint, knip, bundles ≤ 273 KB, measure unchanged); dev 5.14.0 deployed (minor, Runs on Atlassian kept); site check on amalraj21 waiting for you
 - [x] 11.5 U-9 AI second opinion — not built (your call): evaluated in V-22, left out on purpose
 
 ## Phase 12 — Release
