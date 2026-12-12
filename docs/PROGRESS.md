@@ -1,6 +1,6 @@
 # Progress — Injection Shield
 
-**Current phase:** Phase 12 — IN PROGRESS
+**Current phase:** Phase 12 — REVIEW
 **Deadline:** 2026-12-22 12:00 PST
 **Plan version:** v1.1 (see `UPGRADE-v1.1.md`)
 
@@ -21,7 +21,7 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 | 9 | Attachments + final measurement + Marketplace submission | Dec 14–16 | SPEC §6, §7.5, §14.3; UPGRADE U-11 | DONE |
 | 10 | Contamination trace | Dec 16–17 | UPGRADE U-8 | DONE |
 | 11 | Engineering signals, hardening, P1 extras, AI second opinion | Dec 17–19 | UPGRADE U-9, U-10; SPEC §7.9, §7.10, §15 | DONE |
-| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | IN PROGRESS |
+| 12 | Release: prod deploy, hosted demo site, README | Dec 19 | SPEC §18; UPGRADE U-11 | REVIEW |
 | 13 | Video + Devpost submission (done by me) | Dec 20–21 | PRD §12 + U-1 messaging | NOT STARTED |
 
 ---
@@ -110,8 +110,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 ## Phase 12 — Release
 
-- [ ] 12.1 Production deploy of app A (judges) and app B (`deploy:marketplace`); app A install link tested on a fresh site (AC-15). Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Deployed 2026-12-13: app A production 2.5.0, app B production 2.4.0 (2.3.0 also deployed by a retry after a transient failure); both minor and Runs on Atlassian eligible. Waiting: one-atlas-invx update + production log check, install link test
-- [ ] 12.2 Hosted demo site seeded; MCP enabled; reset script. `docs/demo-site.md` written (tour, MCP, reset via Demo kit); setup on one-atlas-invx waiting for you
+- [x] 12.1 Production deploy: app A 2.5.0, app B 2.4.0 (2.3.0 also deployed by a retry after a transient failure); both minor, Runs on Atlassian eligible. Privacy page updated (retention, deleted-ticket cleanup, copy trace, custom fields, backfill). Install link opens the install screen; not installed on a fresh site (AC-15 only partly checked)
+- [x] 12.2 Hosted demo site one-atlas-invx: app updated, DEMO protected in Clean mode, old demo tickets deleted (14 cleanups in production logs), demo kit re-run (3 cleaned, 1 flagged, 1 clean, traces done), flagged queue made, Jira-only install checked. Shield Analyst asked (you); production logs show no `action.called` for it. Guide `docs/demo-site.md`; reset via Demo kit. Custom-field live check skipped (unit tests only)
 - [x] 12.3 README (badges, install, Get started, gate, MCP setup, limits, privacy), U-1 messaging check across all copy (no violations; only short technical examples in threat-model/detection docs)
 - [x] 12.4 Bonus write-ups drafted: Marketplace, Rovo, MCP (`docs/submission/`); Teamwork Graph left out
 
@@ -269,7 +269,8 @@ Status values: `NOT STARTED` · `IN PROGRESS` · `REVIEW` · `DONE`
 
 | Date | Issue | Phase to handle |
 | --- | --- | --- |
-| 2026-12-12 | Live check of custom-field scanning not done on amalraj21 (portal request never reached Jira); unit tests only | Phase 12 site check |
+| 2026-12-13 | Custom-field scanning never checked live (skipped in Phases 11 and 12); unit tests only | Accepted |
+| 2026-12-13 | AC-15: install link opens but was not installed on a fresh site; Shield Analyst on one-atlas-invx left no `action.called` log. Check both before or while recording the video | 13 |
 | 2026-12-11 | Marketplace review covers version 2.0.0 (deployed before display names stopped being stored); later deploys 2.1.0 and 2.2.0 show as PRIVATE. After approval, make the latest version public so the listing matches the "no personal data" answer | 12 |
 | 2026-12-11 | ~~Save the Marketplace review ticket link~~ ECOHELP-196447: https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-196447 (Codegeist bonus-prize field) | 13 |
 | 2026-12-11 | ~~Review blocked on 3 required actions~~ Privacy & Security tab and security questionnaire done 2026-12-11; Partner Verification (ECOHELP-196448) is yours to finish if still open. Record of ids and keys: `docs/marketplace/submission.md` → Submission record | 9 |
