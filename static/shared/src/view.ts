@@ -6,6 +6,9 @@ import type {
   SourceView,
   TimelineStep,
 } from '../../../src/pipeline/panel';
+import type { CopyMatch } from '../../../src/engine/fingerprint';
+import type { CopyStatus } from '../../../src/pipeline/copies';
+import type { CopyVia } from '../../../src/storage/trace';
 
 // Display logic for the issue panel (SPEC §12.1), kept free of React so it can be unit tested.
 // Untrusted text only ever leaves here as plain strings for `Text` / `CodeBlock`.
@@ -250,4 +253,30 @@ export function timelineLine(steps: SourceDetail['timeline']): string {
 export function detailsLabel(sources: readonly SourceView[]): string {
   const n = sources.reduce((sum, s) => sum + s.findings.length, 0);
   return `Details: X-ray, ${n} finding${n === 1 ? '' : 's'}, timeline`;
+}
+
+// ---- Contamination trace (U-8) ----
+
+export function copiesLine(count: number): string {
+  return count === 1 ? 'Also found in 1 other ticket' : `Also found in ${count} other tickets`;
+}
+
+const COPY_STATUS: Record<CopyStatus, [string, LozengeAppearance]> = {
+  cleaned: ['Cleaned', 'moved'],
+  flagged: ['Flagged', 'removed'],
+  checking: ['Checking', 'inprogress'],
+};
+
+export function copyLozenge(status: CopyStatus): [string, LozengeAppearance] {
+  return COPY_STATUS[status];
+}
+
+const VIA: Record<CopyVia, string> = {
+  link: 'linked issue',
+  'remote-link': 'web link',
+  jql: 'same text',
+};
+
+export function copyHow(via: CopyVia, match: CopyMatch): string {
+  return `${VIA[via]} · ${match === 'hidden-fp' ? 'same hidden content' : 'same text and technique'}`;
 }

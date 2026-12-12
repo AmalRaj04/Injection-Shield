@@ -40,7 +40,10 @@ function setup(description: AdfDoc = doc(p(t(`${VPN}${tags(ATTACK)}`)))) {
     store: new FakeStore(),
     request: jira.request,
     clock: () => NOW,
-    sink: { push: async (_q, jobs) => void queued.push(...jobs) },
+    // Traces after a scan are covered in trace.test.ts.
+    sink: {
+      push: async (_q, jobs) => void queued.push(...jobs.filter((j) => j.job.kind !== 'trace')),
+    },
     settings: { ...defaultSettings(), projects: ['SHLD'] },
     userRequest: jira.request,
   };

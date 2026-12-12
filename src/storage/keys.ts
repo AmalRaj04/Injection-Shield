@@ -25,6 +25,7 @@ export const keys = {
   originalChunk: (origKey: string, n: number): string => checkKey(`${origKey}:c${n}`),
   account: (accountId: string): string => checkKey(`acct:${accountId}`),
   note: (issueId: string): string => checkKey(`note:${issueId}`),
+  trace: (issueId: string): string => checkKey(`trace:${issueId}`),
   backfill: (runId: string): string => checkKey(`backfill:${runId}`),
   demoLast: (): string => 'demo:last',
   shieldField: (): string => 'field:shield-status',

@@ -61,6 +61,10 @@ export class FakeJira {
   /** Issue links created through `POST /issueLink`: [inwardKey, outwardKey, type]. */
   readonly links: [string, string, string][] = [];
   readonly attachments = new Map<string, FakeAttachment>();
+  /** issueId → remote link URLs. */
+  readonly remoteLinks = new Map<string, string[]>();
+  /** JQL queries received by `POST /search/jql`. */
+  readonly jqlQueries: string[] = [];
   private nextIssue = 30000;
   /** Runs after each successful GET of an issue or comment (to simulate concurrent edits). */
   onRead: ((issue: FakeIssue) => void) | undefined;
@@ -163,6 +167,9 @@ export class FakeJira {
           })
         : empty(404);
     }
+    if (parts[0] === 'search' && parts[1] === 'jql' && method === 'POST') {
+      return json({ issues: this.search(String((body as { jql?: unknown }).jql ?? '')) });
+    }
     if (parts[0] === 'issueLink' && method === 'POST') {
       const b = body as {
         type: { name: string };
@@ -228,6 +235,9 @@ export class FakeJira {
       });
     }
     if (sub === 'comment') return this.commentRoute(method, issue, parts[3], body);
+    if (sub === 'remotelink' && method === 'GET') {
+      return json((this.remoteLinks.get(issue.id) ?? []).map((url) => ({ object: { url } })));
+    }
     if (sub === 'properties') {
       const key = parts[3] ?? '';
       if (method === 'PUT') {
@@ -239,6 +249,39 @@ export class FakeJira {
         : empty(404);
     }
     return empty(404);
+  }
+
+  private ref(key: string): { id: string; key: string } | undefined {
+    const issue = [...this.issues.values()].find((i) => i.key === key);
+    return issue ? { id: issue.id, key: issue.key } : undefined;
+  }
+
+  private issueLinksOf(key: string): unknown[] {
+    return this.links.flatMap(([inward, outward]): unknown[] => {
+      if (inward === key) return [{ outwardIssue: this.ref(outward) }];
+      if (outward === key) return [{ inwardIssue: this.ref(inward) }];
+      return [];
+    });
+  }
+
+  /** Phrase search over summaries, descriptions and comments: `text ~ "\"…\""` and `issue != KEY`. */
+  private search(jql: string): { id: string; key: string }[] {
+    this.jqlQueries.push(jql);
+    const phrase = /text ~ "\\"([^"\\]{0,500})\\""/.exec(jql)?.[1]?.toLowerCase();
+    const not = /issue != ([A-Z0-9_]+-\d+)/.exec(jql)?.[1];
+    if (!phrase) return [];
+    const words = (v: unknown) =>
+      JSON.stringify(v ?? '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]{1,1000}/gu, ' ');
+    return [...this.issues.values()]
+      .filter((i) => i.key !== not)
+      .filter((i) =>
+        [i.summary, i.description, ...[...i.comments.values()].map((c) => c.body)].some((v) =>
+          words(v).includes(phrase),
+        ),
+      )
+      .map((i) => ({ id: i.id, key: i.key }));
   }
 
   private issueRoute(method: string, issue: FakeIssue, body: unknown): APIResponse {
@@ -255,6 +298,7 @@ export class FakeJira {
             : {}),
           ...(issue.status ? { status: { name: issue.status } } : {}),
           project: { id: issue.projectId, key: issue.projectKey },
+          issuelinks: this.issueLinksOf(issue.key),
           ...(issue.created ? { created: issue.created } : {}),
         },
       });

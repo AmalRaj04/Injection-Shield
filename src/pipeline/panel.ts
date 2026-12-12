@@ -21,6 +21,7 @@ import { loadOriginal } from '../storage/originals';
 import { toEngineSettings, type Settings } from '../storage/settings';
 import { loadState, onlySkipped, type SourceState } from '../storage/state';
 import type { PipelineDeps } from './deps';
+import { copiesView, type CopiesView } from './copies';
 import { parseReviewKey, type ScanTextJob, type TextSourceType } from './jobs';
 import { loadSource } from './sources';
 
@@ -60,6 +61,8 @@ export interface IssueView {
   engineVersion?: string;
   sources: SourceView[];
   canEdit: boolean;
+  /** Copies found by the contamination trace that the viewer can see (U-8). */
+  copies: CopiesView;
 }
 
 export type TimelineStep = 'received' | 'scanned' | 'threat' | 'neutralized' | 'flagged' | 'safe';
@@ -167,6 +170,7 @@ export async function getIssueView(
       })),
     ),
     canEdit: await canEditIssue(deps.userRequest, issueId),
+    copies: await copiesView(deps, issueId),
   };
   if (lastScanAt) view.lastScanAt = lastScanAt;
   return { ok: true, data: view };

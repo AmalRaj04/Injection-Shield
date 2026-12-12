@@ -24,7 +24,7 @@ export interface ScanRecord {
   ruleIds: RuleId[];
   findingCount: number;
   authorTrust: AuthorTrust;
-  trigger: 'event' | 'backfill' | 'demo' | 'manual';
+  trigger: 'event' | 'backfill' | 'demo' | 'manual' | 'propagation';
   engineVersion: string;
   rulesetVersion: string;
   durationMs: number;

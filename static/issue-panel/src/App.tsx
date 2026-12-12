@@ -6,6 +6,7 @@ import { call } from '../../shared/src/call';
 import { cardsFor, formatTime, panelMode, TAGLINE, threatSource } from '../../shared/src/view';
 import { row, skeleton, small, stack } from '../../shared/src/styles';
 import { Actions } from './Actions';
+import { Copies } from './Copies';
 import { Details } from './Details';
 import { HiddenList } from './HiddenList';
 import { StatusCard } from './StatusCard';
@@ -114,7 +115,7 @@ export function App(props: { now?: () => number }): React.JSX.Element {
   const top = threatSource(view);
   return (
     <div style={stack('space.200')}>
-      {top ? <StatusCard source={top} now={now()} /> : null}
+      {top ? <StatusCard source={top} now={now()} copies={view.copies.copies.length} /> : null}
       {notice ? (
         <SectionMessage appearance="information" title="Update">
           {notice}
@@ -122,6 +123,7 @@ export function App(props: { now?: () => number }): React.JSX.Element {
       ) : null}
       <HiddenList sources={sources} revealed={revealed} onToggle={toggle} />
       <Actions sources={sources} canEdit={view.canEdit} onNotice={onNotice} />
+      <Copies copies={view.copies} canEdit={view.canEdit} onNotice={onNotice} />
       <Details
         sources={sources}
         canEdit={view.canEdit}

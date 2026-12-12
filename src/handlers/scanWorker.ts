@@ -6,8 +6,10 @@ import type { Job } from '../pipeline/jobs';
 import { processConfirm, processRestore } from '../pipeline/processReview';
 import { processText } from '../pipeline/processText';
 import { forgeDeps } from '../pipeline/runtime';
+import { runTrace } from '../pipeline/trace';
 
-// scan-queue consumer (thin): text scans, restores and confirms; failures become retries.
+// scan-queue consumer (thin): text scans, restores, confirms and contamination traces.
+// Scan failures become retries; a failed trace is logged and can be re-run from the panel.
 
 async function run(deps: PipelineDeps, job: WorkerJob, attempt: number, t0: number) {
   if (job.kind === 'scan-text') {
@@ -45,6 +47,23 @@ export async function handler(event: AsyncEvent): Promise<InvocationError | unde
   const attempt = event.retryContext?.retryCount ?? 0;
   const t0 = Date.now();
   const deps = await forgeDeps();
+  if (job.kind === 'trace') {
+    try {
+      const res = await runTrace(deps, job);
+      // count: candidates checked; findingCount: copies found.
+      log.info('trace.done', {
+        issueId: job.issueId,
+        status: res.status,
+        reason: res.status === 'skipped' ? res.reason : undefined,
+        count: res.status === 'done' ? res.candidates : undefined,
+        findingCount: res.status === 'done' ? res.copies : undefined,
+        ms: Date.now() - t0,
+      });
+    } catch {
+      log.error('trace.failed', { issueId: job.issueId, attempt, ms: Date.now() - t0 });
+    }
+    return undefined;
+  }
   try {
     await run(deps, job, attempt, t0);
     return undefined;

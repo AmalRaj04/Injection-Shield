@@ -3,6 +3,9 @@ import type { Finding } from '../../../src/engine/types';
 import type { IssueView, SourceView } from '../../../src/pipeline/panel';
 import {
   cardsFor,
+  copiesLine,
+  copyHow,
+  copyLozenge,
   chipLabel,
   findingRows,
   formatTime,
@@ -52,6 +55,7 @@ const view = (over: Partial<IssueView> = {}): IssueView => ({
   issueVerdict: 'cleaned',
   sources: [source()],
   canEdit: true,
+  copies: { copies: [] },
   ...over,
 });
 
@@ -224,5 +228,14 @@ describe('threat card helpers', () => {
     expect(outcomeLine(source({ confirmed: true }), NOW, undefined)).toBe('Reviewed by an agent');
     expect(outcomeLine(source({ verdict: 'restored' }), NOW, undefined)).toContain('Original');
     expect(outcomeLine(source({ verdict: 'error' }), NOW, undefined)).toContain('untrusted');
+  });
+});
+
+describe('copies (U-8)', () => {
+  it('words the count and how a copy was found', () => {
+    expect(copiesLine(1)).toBe('Also found in 1 other ticket');
+    expect(copiesLine(3)).toBe('Also found in 3 other tickets');
+    expect(copyHow('remote-link', 'hidden-fp')).toBe('web link · same hidden content');
+    expect(copyLozenge('checking')).toEqual(['Checking', 'inprogress']);
   });
 });
