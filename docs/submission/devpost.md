@@ -248,9 +248,9 @@ site.
 
 1. Open the **installation link** and install on a Jira Service Management Cloud site, choosing
    **Jira** only.
-2. Go to **Settings → Apps → Get started with Injection Shield**:
-   - protect a service project;
-   - click **Run demo kit**;
+2. Go to **Settings → Apps → Injection Shield**:
+   - **Settings** tab: protect a service project;
+   - **Demo kit** tab: choose that project, click **Create demo tickets**;
    - wait about a minute.
 3. Open the five demo tickets and the **Injection Shield** panel on each:
    - two are cleaned;
