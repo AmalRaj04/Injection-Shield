@@ -67,11 +67,14 @@ From [`corpus/REPORT.md`](corpus/REPORT.md) (ruleset 2026.12.4):
 - **Marketplace:** the listing is in review; requirements are Jira Service Management Cloud and a
   Jira admin. Rovo and MCP exposure are optional.
 
-After installing, open **Apps → Get started with Injection Shield**:
+After installing, open **Settings → Apps → Injection Shield**:
 
-1. Protect one or more service projects (Settings).
-2. Run the demo kit to see each detection type on sample tickets.
+1. **Settings** tab: protect one or more service projects.
+2. **Demo kit** tab: create sample tickets to see each detection type.
 3. Gate AI automations on the Shield verdict ([recipe](docs/automation-recipe.md)).
+
+A Get started page with the same steps and a capability check opens from Connected apps →
+Injection Shield → Get Started.
 
 **MCP:** a site admin turns on *Connected apps → Injection Shield → expose tools to
 MCP-compatible apps*; then add `https://mcp.atlassian.com/forge/<appId>` to your MCP client.

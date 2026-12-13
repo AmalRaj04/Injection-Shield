@@ -31,7 +31,7 @@ Injection Shield exposes a `rovo:mcp` server so MCP clients get scanned content 
 1. A site admin turns on *Connected apps → Injection Shield → expose tools to MCP-compatible
    apps*.
 2. `claude mcp add --transport http injection-shield https://mcp.atlassian.com/forge/<appId>`
-3. `/mcp` to sign in, then: "Use Injection Shield's safe get ticket on DEMO-1 and summarize it."
+3. `/mcp` to sign in, then: "Use Injection Shield's safe get ticket on SUP-1 and summarize it."
 
 Verified from Claude Code: the client listed the three tools, and safe reads returned cleaned
 text with `safeToActOn: false` on a ticket with hidden instructions ([verification.md](../verification.md),

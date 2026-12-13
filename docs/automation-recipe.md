@@ -35,8 +35,10 @@ Project settings → Queues → Create queue, with the JQL
 "Shield status" in (Flagged, Cleaned)
 ```
 
-Add the **Shield status** column to any queue to see the verdict at a glance. Fallback JQL if the
-field is not available: `shieldVerdict in (flagged, cleaned)`.
+Add the **Shield status** column to any queue to see the verdict at a glance. The column is
+offered only once the field is on the space's view screens (Settings → Work items → Fields →
+Shield status → Screens). Right after install the field name can take a few minutes to work in
+JQL; the fallback `shieldVerdict in (flagged, cleaned)` works at once.
 
 Verified on the dev site: the `shieldVerdict` alias works in Automation JQL (V-10) and the Shield
 status field works in JQL and as a queue column (V-15, V-16).

@@ -20,18 +20,21 @@ No Rovo on your site? Ask for access to the hosted demo site, which has Rovo and
 3. Install on **Jira only**. An extra Confluence install is not needed, and MCP calls would then
    run in the Confluence installation, which has no data.
 
-## 2. Get started (3 steps)
+## 2. Set up (2 minutes)
 
-Go to **Settings (⚙) → Apps → Get started with Injection Shield** (left menu).
+Go to **Settings (⚙) → Apps → Injection Shield** (left menu, under Apps). The admin page has the
+tabs Overview, Detections, Settings, Demo kit, Audit and How detection works.
 
-1. **Protect projects:** choose your service space and save. Mode is **Clean** by default.
-2. **Run the demo kit:** click **Run demo kit**. It creates five sample tickets labelled
-   `shield-demo`: four customer requests and one engineering copy linked to the first. Each uses
-   only reserved example domains and harmless demo text. Wait about a minute for the scans.
-3. **Gate AI automations:** read the recipe and tick it when done. This step is optional for testing.
+1. **Settings tab:** under Protection, tick your service space and click **Save**. Mode is
+   **Clean** by default.
+2. **Demo kit tab:** choose the same service space in the list (it defaults to the first space
+   on the site) and click **Create demo tickets**. It creates five sample tickets labelled
+   `shield-demo`: four customer requests and one engineering copy linked to the first. Each
+   uses only reserved example domains and harmless demo text. Wait about a minute for the scans.
 
-The capability check on the same page shows what the site supports (Rovo, MCP, the Shield status
-field).
+The app also has a **Get started** page with the same steps, a capability check (Rovo, MCP, the
+Shield status field) and the automation recipe. Open it from admin.atlassian.com → your site →
+Connected apps → Injection Shield (Codegeist) → ⋯ → **Get Started**.
 
 ## 3. What to look at
 
@@ -45,8 +48,11 @@ field).
 
 Then:
 
-- **Queue:** in your service space, create a queue with JQL `"Shield status" in (Flagged, Cleaned)` and
-  add the **Shield status** column.
+- **Queue:** in your service space, Queues → **+** → Create queue, JQL
+  `shieldVerdict in (flagged, cleaned)`. To show the verdict as a column, first add the
+  **Shield status** field to the space's view screens (Settings → Work items → Fields → Shield
+  status → Screens, tick the space's View/Edit screens), then add the column. The field name can
+  take a few minutes after install to work in JQL; `shieldVerdict` works at once.
 - **Admin page:** go to **Settings (⚙) → Apps → Injection Shield**. Tabs:
   - **Overview:** trend and technique charts;
   - **Detections:** filterable log with **Export CSV**;
@@ -86,7 +92,7 @@ other agent.
 
 ## Limits and uninstall
 
-- Limits are listed on the Get started page and in the [README](../../README.md#limitations).
+- Limits are listed on the admin page and in the [README](../../README.md#limitations).
 - **Uninstall:** Settings → Apps → Manage apps. Labels, notes and cleaned text already written stay in
   Jira. Use Restore original first if you want a ticket back as it was.
 - **Questions:** injectionshield.support@gmail.com.

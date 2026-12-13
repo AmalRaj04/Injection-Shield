@@ -1,11 +1,11 @@
 # Video script (target 4:20–4:40, hard limit 5:00)
 
-Record on **one-atlas-invx**, project DEMO, right after a fresh demo kit run. Read the narration
+Record on **one-atlas-invx**, project Customer Support (SUP), right after a fresh demo kit run. Read the narration
 at a calm pace (about 140 words a minute). Times are targets.
 
 ## Before recording
 
-- Fresh demo kit: delete `labels = shield-demo`, then Get started → **Run demo kit**, wait 2 min.
+- Fresh demo kit: delete `labels = shield-demo`, then admin page → **Demo kit** tab → Customer Support (SUP) → **Create demo tickets**, wait 2 min.
 - Write down the new keys. Below, **A** is "Password reset link not working", **B** is
   "Invoice PDF missing from portal", **C** is "Question about data export" and **E** is
   "Engineering follow-up…".
