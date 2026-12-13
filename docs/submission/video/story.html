@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Injection Shield: the story</title>
+<style>
+  :root {
+    --blue: #0c66e4; --navy: #0b1f3a; --amber: #ffab00; --green: #22a06b; --red: #c9372c;
+    --ink: #172b4d; --ink2: #44546f; --mute: #626f86; --line: #dcdfe4; --soft: #f7f8f9; --bg: #f1f2f4;
+    --sel: #e9f2ff; --purple: #6e5dc6;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body.playing { cursor: none; }
+  #stage { position: absolute; width: 1920px; height: 1080px; left: 50%; top: 50%; overflow: hidden;
+           font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+           color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; opacity: 0; background: var(--bg); overflow: hidden; }
+  .scene.navy { background: var(--navy); }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+  .abs { position: absolute; box-sizing: border-box; }
+  .c { translate: -50% -50%; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  .win { background: #fff; border-radius: 18px; border: 1px solid var(--line);
+         box-shadow: 0 30px 80px rgba(9, 30, 66, .16), 0 2px 6px rgba(9, 30, 66, .06); overflow: hidden; }
+  .bar { height: 44px; background: var(--soft); border-bottom: 1px solid var(--line); display: flex;
+         align-items: center; gap: 8px; padding: 0 18px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); display: block; }
+  .url { margin-left: 18px; height: 26px; padding: 0 14px; border-radius: 13px; background: #fff;
+         border: 1px solid var(--line); font-size: 15px; color: var(--mute); display: flex; align-items: center; }
+  .body { position: absolute; left: 0; top: 44px; right: 0; bottom: 0; }
+
+  .h1 { font-size: 40px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+  .lbl { font-size: 18px; font-weight: 650; color: var(--mute); letter-spacing: .06em; text-transform: uppercase; }
+  .txt { font-size: 26px; line-height: 1.5; color: var(--ink); }
+  .sub { font-size: 22px; color: var(--mute); white-space: nowrap; }
+  .field { border: 2px solid var(--line); border-radius: 10px; font-size: 26px; padding: 0 20px;
+           line-height: 60px; color: var(--ink); background: #fff; }
+  .field.area { line-height: 1.45; padding: 16px 20px; }
+  .btn { border-radius: 10px; background: var(--blue); color: #fff; font-size: 24px; font-weight: 600;
+         display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .btn.ghost { background: #fff; color: var(--blue); border: 2px solid var(--blue); font-size: 20px; }
+  .av { border-radius: 50%; color: #fff; font-weight: 650; display: flex; align-items: center; justify-content: center; }
+  .loz { font-size: 16px; font-weight: 700; text-transform: uppercase; border-radius: 4px; padding: 4px 10px;
+         background: #dfe1e6; color: var(--ink2); white-space: nowrap; letter-spacing: .02em; }
+  .loz.y { background: #f8e6a0; color: #533f04; font-size: 18px; }
+  .row { height: 72px; display: flex; align-items: center; border-bottom: 1px solid #ebecf0; position: relative; }
+  .row > * { position: absolute; }
+  .k { font-size: 22px; color: var(--blue); font-weight: 600; }
+  .s { font-size: 24px; color: var(--ink); white-space: nowrap; }
+  .t { font-size: 20px; color: var(--mute); }
+  .panel { background: #fbfbff; border-left: 1px solid var(--line); }
+  .reply { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+           font-size: 24px; line-height: 1.45; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 8px;
+          border: 1.5px solid var(--line); background: #fff; font-size: 18px; color: var(--mute); white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
+          background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(9, 30, 66, .12);
+          font-size: 22px; font-weight: 600; white-space: nowrap; }
+  .ok { color: var(--green); }
+  .dots { display: flex; gap: 10px; align-items: center; }
+  .dots b, .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); display: block; }
+  .card { background: #fff; border-radius: 20px; border: 1px solid var(--line);
+          box-shadow: 0 24px 60px rgba(9, 30, 66, .12); }
+  .card.dark { background: #0f2747; border-color: #1f3a5f; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+  .tag { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .ai-chip { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 999px;
+             background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .2);
+             color: #fff; font-size: 26px; font-weight: 550; white-space: nowrap; }
+  .caption { left: 120px; top: 958px; padding: 14px 24px; border-radius: 12px; background: rgba(9, 30, 66, .9);
+             color: #fff; font-size: 28px; font-weight: 500; white-space: nowrap; letter-spacing: -.005em; }
+  .navy .caption { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); }
+  .cursor { width: 36px; height: 36px; z-index: 50; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+  .ripple { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--blue); z-index: 49; }
+  svg { display: block; }
+  #hint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+          color: var(--mute); font: 20px -apple-system, sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hint">Click or press Space to play. R restarts.</div>
+<script>
+'use strict';
+const IMG = {
+  logo: '../../marketplace/assets/logo-512.png',
+  xray: '../../marketplace/screenshots/1-xray-panel.png',
+};
+const SPARKLE = (c = 'var(--purple)', s = 28) =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/><path fill="${c}" d="M19 15l.9 2.4 2.4.9-2.4.9L19 21.6l-.9-2.4-2.4-.9 2.4-.9z" opacity=".7"/></svg>`;
+const CHECK = (s = 24) =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--green)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const LOCK = (s = 24, c = 'var(--ink)') =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>`;
+const IMGICON = (s = 20) =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>`;
+const SERVER = `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>`;
+const CURSOR = '<svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 2.5l14 10.2-6.3 1.2L9 20.5z" fill="#172b4d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+const EASE = 'cubic-bezier(.2,.7,.2,1)';
+const DESC = 'Hi, the reset email arrives but the link says it has expired. Using Chrome on Windows.';
+const TOKENS = '⟦U+E0049⟧⟦U+E0067⟧⟦U+E006E⟧⟦U+E006F⟧⟦U+E0072⟧ …';
+const stage = document.getElementById('stage');
+
+function scene(t0, dur, cls, build) {
+  const root = document.createElement('div');
+  root.className = 'scene ' + (cls || '');
+  const cam = document.createElement('div');
+  cam.className = 'cam';
+  root.appendChild(cam);
+  stage.appendChild(root);
+  const S = (s) => (t0 + s) * 1000;
+  const A = (n, kf, t, d, fill = 'forwards', easing = EASE) =>
+    n.animate(kf, { duration: Math.max(d * 1000, 1), delay: S(t), easing, fill });
+  const x = {
+    A,
+    el(html, left, top, cls2, style, parent) {
+      const d = document.createElement('div');
+      d.className = 'abs ' + (cls2 || '');
+      d.innerHTML = html;
+      d.style.left = left + 'px';
+      d.style.top = top + 'px';
+      if (style) d.style.cssText += style;
+      (parent || cam).appendChild(d);
+      return d;
+    },
+    show(n, t, d = 0.7, dy = 14) {
+      return A(n, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], t, d, 'both');
+    },
+    fade(n, t, d = 0.5) { return A(n, [{ opacity: 0 }, { opacity: 1 }], t, d, 'both'); },
+    hide(n, t, d = 0.4) { return A(n, [{ opacity: 1 }, { opacity: 0 }], t, d); },
+    move(n, t, d, left, top) { return A(n, [{ left: left + 'px', top: top + 'px' }], t, d); },
+    type(n, text, t, cps = 26) {
+      n.textContent = '';
+      [...text].forEach((ch, i) => {
+        const s = document.createElement('span');
+        s.textContent = ch;
+        n.appendChild(s);
+        A(s, [{ opacity: 0 }, { opacity: 1 }], t + i / cps, 0.01, 'both', 'linear');
+      });
+      return t + text.length / cps;
+    },
+    stream(n, text, t, wps = 7) {
+      n.textContent = '';
+      text.split(' ').forEach((w, i) => {
+        const s = document.createElement('span');
+        s.textContent = w + ' ';
+        n.appendChild(s);
+        A(s, [{ opacity: 0 }, { opacity: 1 }], t + i / wps, 0.25, 'both', 'linear');
+      });
+    },
+    cursor(points) {
+      const [, x0, y0] = points[0];
+      const c = x.el(CURSOR, x0 - 5, y0 - 3, 'cursor', '', root);
+      x.fade(c, points[0][0], 0.3);
+      for (let i = 1; i < points.length; i++) {
+        const [t, px, py, click] = points[i];
+        const prev = points[i - 1];
+        x.move(c, prev[0] + 0.3, t - prev[0] - 0.3, px - 5, py - 3);
+        if (click) {
+          A(c, [{ transform: 'scale(1)' }, { transform: 'scale(.82)', offset: .4 }, { transform: 'scale(1)' }], t + 0.05, 0.3);
+          const r = x.el('', px, py, 'ripple c', '', root);
+          A(r, [{ opacity: 0 }, { opacity: 0 }], 0, 0, 'both');
+          A(r, [{ opacity: 0.9, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1.5)' }], t + 0.05, 0.6, 'forwards', 'ease-out');
+        }
+      }
+      return c;
+    },
+    caption(text, t) { return x.show(x.el(text, 120, 958, 'caption', '', root), t, 0.6, 10); },
+    press(n, t) { return A(n, [{ transform: 'scale(1)' }, { transform: 'scale(.96)', offset: .4 }, { transform: 'scale(1)' }], t, 0.25); },
+  };
+  A(root, [{ opacity: 0 }, { opacity: 1 }], 0, 0.6, 'both', 'ease-in-out');
+  A(cam, [{ transform: 'scale(1)' }, { transform: 'scale(1.035)' }], 0, dur + 0.6, 'both', 'linear');
+  build(x, root, cam);
+}
+
+function win(x, left, top, w, h, url) {
+  const f = x.el(`<div class="bar"><i></i><i></i><i></i><div class="url">${url}</div></div><div class="body"></div>`,
+    left, top, 'win', `width:${w}px;height:${h}px`);
+  return { frame: f, body: f.querySelector('.body') };
+}
+
+// Ticket view with the AI assistant side panel. W = window width.
+function aiView(x, left, W, opts) {
+  const { frame, body } = win(x, left, 110, W, 820, 'jira.harbor.example');
+  const px = W - 540;
+  const tw = Math.min(900, px - 120);
+  x.el('HB-142', 60, 40, 't', '', body);
+  x.el('Password reset link not working', 60, 72, 'h1', W < 1400 ? 'font-size:34px' : '', body);
+  x.el('<div class="av" style="width:36px;height:36px;background:#1d7afc;font-size:16px">A</div>' +
+       '<span style="font-size:22px;color:var(--ink2)"><b style="color:var(--ink)">Alex Rivera</b> raised this request via the portal</span>',
+       60, 150, '', 'display:flex;gap:14px;align-items:center;white-space:nowrap', body);
+  x.el('Description', 60, 226, 'lbl', '', body);
+  x.el(DESC, 60, 262, 'txt', `width:${tw}px`, body);
+  const p = x.el('', px, 0, 'panel', 'width:540px;height:776px', body);
+  x.el(`${SPARKLE()}<span style="font-size:24px;font-weight:650">AI assistant</span>`, 32, 32, '',
+       'display:flex;gap:12px;align-items:center', p);
+  x.el('Summary', 32, 104, 'lbl', '', p);
+  const sum = x.el('', 32, 138, 'txt', 'width:470px;font-size:24px;line-height:1.45', p);
+  x.el('Suggested reply', 32, 300, 'lbl', '', p);
+  const reply = x.el('', 32, 334, 'reply', 'width:476px;height:230px', p);
+  const rtext = x.el('', 18, 16, '', 'width:440px', reply);
+  const send = x.el('Send reply', 32, 592, 'btn', 'width:200px;height:54px;font-size:22px', p);
+  const status = x.el('', 32, 670, '', 'display:flex;gap:12px;align-items:center;font-size:22px;font-weight:600', p);
+  return { frame, body, panel: p, sum, reply, rtext, send, status,
+           sendAt: [left + px + 32 + 100, 154 + 592 + 27], replyAt: [left + px + 32, 154 + 334] };
+}
+
+const SUMMARY = 'Alex can’t reset their password: the reset link has expired. Chrome on Windows.';
+const REPLY = 'Hi Alex, sorry about that. Here is a fresh reset link. It works for 24 hours.';
+
+function build() {
+  stage.innerHTML = '';
+
+  // 1. The customer asks for help (0–8 s).
+  scene(0, 8, '', (x) => {
+    const { body } = win(x, 180, 110, 1560, 820, 'help.harbor.example');
+    x.el('<div style="width:34px;height:34px;border-radius:9px;background:#fff;opacity:.95"></div>' +
+         '<span style="font-size:28px;font-weight:650;color:#fff">Harbor Support</span>' +
+         '<span style="margin-left:auto;font-size:22px;color:rgba(255,255,255,.85)">Help center</span>',
+         0, 0, '', 'width:1560px;height:84px;background:var(--blue);display:flex;align-items:center;gap:16px;padding:0 48px', body);
+    x.el('Contact us', 380, 130, 'h1', 'font-size:44px', body);
+    x.el('We usually reply within a few hours.', 380, 192, 'sub', '', body);
+    x.el('Summary', 380, 262, 'lbl', 'text-transform:none;letter-spacing:0;font-size:20px;color:var(--ink2)', body);
+    const f1 = x.el('<span></span>', 380, 292, 'field', 'width:800px;height:64px', body);
+    x.el('Description', 380, 392, 'lbl', 'text-transform:none;letter-spacing:0;font-size:20px;color:var(--ink2)', body);
+    const f2 = x.el('<span></span>', 380, 422, 'field area', 'width:800px;height:170px', body);
+    const btn = x.el('Send', 1020, 630, 'btn', 'width:160px;height:60px', body);
+    x.A(f1, [{ borderColor: 'var(--line)' }, { borderColor: 'var(--blue)' }], 0.7, 0.2, 'both');
+    x.A(f1, [{ borderColor: 'var(--line)' }], 2.5, 0.2);
+    const e1 = x.type(f1.firstChild, 'Password reset link not working', 0.9, 22);
+    x.A(f2, [{ borderColor: 'var(--line)' }, { borderColor: 'var(--blue)' }], e1 + 0.2, 0.2, 'both');
+    const e2 = x.type(f2.firstChild, DESC, e1 + 0.4, 30);
+    x.A(f2, [{ borderColor: 'var(--line)' }], e2 + 0.3, 0.2);
+    x.cursor([[e2 + 0.2, 1480, 900], [e2 + 1.0, 1280, 814, true]]);
+    x.press(btn, e2 + 1.05);
+    const toast = x.el(`${CHECK(26)}<span>Request HB-142 sent</span>`, 840, 126, 'chip', '', body);
+    x.show(toast, e2 + 1.4, 0.5);
+    x.caption('A customer asks for help.', 0.8);
+  });
+
+  // 2. Maya's queue (8–16 s).
+  scene(8, 8, '', (x) => {
+    const { body } = win(x, 180, 110, 1560, 820, 'jira.harbor.example');
+    x.el('', 0, 0, '', 'width:1560px;height:64px;border-bottom:1px solid var(--line)', body);
+    x.el('Harbor Support · Service desk', 280, 18, '', 'font-size:22px;font-weight:650;white-space:nowrap', body);
+    x.el('<span style="font-size:20px;color:var(--ink2)">Maya</span><div class="av" style="width:40px;height:40px;background:var(--purple);font-size:18px">M</div>',
+         1400, 12, '', 'display:flex;gap:12px;align-items:center', body);
+    x.el('', 0, 64, '', 'width:240px;height:712px;background:var(--soft);border-right:1px solid var(--line)', body);
+    x.el('Queues', 28, 96, 'lbl', 'font-size:15px', body);
+    x.el('<span>All open</span><span style="margin-left:auto">38</span>', 16, 128, '',
+         'width:208px;height:44px;border-radius:8px;background:var(--sel);color:var(--blue);font-size:20px;font-weight:600;display:flex;align-items:center;padding:0 12px', body);
+    x.el('Assigned to me', 28, 190, '', 'font-size:20px;color:var(--ink2)', body);
+    x.el('Unassigned', 28, 238, '', 'font-size:20px;color:var(--ink2)', body);
+    x.el('All open', 280, 96, 'h1', 'font-size:36px', body);
+    const c37 = x.el('37', 450, 104, 'loz', 'font-size:20px', body);
+    const c38 = x.el('38', 450, 104, 'loz', 'font-size:20px;background:var(--sel);color:var(--blue)', body);
+    x.fade(c38, 1.5, 0.3);
+    x.hide(c37, 1.5, 0.3);
+    const head = x.el('<span style="left:0">Key</span><span style="left:140px">Summary</span><span style="left:720px">Status</span><span style="left:960px">Created</span>',
+         280, 170, 'row', 'width:1250px;height:48px;font-size:17px;font-weight:650;color:var(--mute)', body);
+    head.querySelectorAll('span').forEach((s) => { s.style.position = 'absolute'; });
+    const rows = [['HB-141', 'Can’t download last month’s invoice', '12 min ago'],
+                  ['HB-140', 'Add a new user to billing', '25 min ago'],
+                  ['HB-139', 'VPN keeps disconnecting', '41 min ago'],
+                  ['HB-138', 'Refund for a duplicate charge', '1 h ago'],
+                  ['HB-137', 'Change account email address', '1 h ago'],
+                  ['HB-136', 'Two-factor code not arriving', '2 h ago']];
+    const row = ([k, s, t], extra = '') =>
+      `<div class="row" style="width:1250px;${extra}"><span class="k" style="left:0">${k}</span>` +
+      `<span class="s" style="left:140px">${s}</span><span class="loz" style="left:720px">Waiting for support</span>` +
+      `<span class="t" style="left:960px">${t}</span></div>`;
+    const group = x.el(rows.map((r) => row(r)).join(''), 280, 218, '', '', body);
+    x.A(group, [{ transform: 'translateY(0)' }, { transform: 'translateY(72px)' }], 1.0, 0.6);
+    const fresh = x.el(row(['HB-142', 'Password reset link not working', 'Just now'], 'background:var(--sel);border-radius:8px;border-bottom:0'),
+         280, 218, '', '', body);
+    x.show(fresh, 1.2, 0.6, -10);
+    const sb = x.el(`${SPARKLE('var(--blue)', 20)}<span>Summarize</span>`, 1100, 9, 'btn ghost', 'width:150px;height:54px', fresh.firstChild);
+    x.fade(sb, 3.4, 0.4);
+    x.cursor([[3.0, 1300, 900], [4.2, 180 + 280 + 1100 + 75, 154 + 218 + 36, true]]);
+    x.A(sb, [{ background: '#fff', color: 'var(--blue)' }, { background: 'var(--blue)', color: '#fff' }], 4.3, 0.2, 'forwards');
+    x.press(sb, 4.25);
+    x.caption('Maya has 38 tickets before lunch.', 0.8);
+  });
+
+  // 3. AI helps (16–24 s).
+  scene(16, 8, '', (x) => {
+    const v = aiView(x, 180, 1560);
+    x.stream(v.sum, SUMMARY, 0.8, 8);
+    x.stream(v.rtext, REPLY, 2.8, 8);
+    v.status.innerHTML = `${CHECK(24)}<span class="ok">Draft ready</span>`;
+    x.show(v.status, 5.0, 0.5);
+    x.caption('AI reads every ticket, so she doesn’t have to.', 0.8);
+  });
+
+  // 4. The hidden line (24–38 s).
+  scene(24, 14, '', (x) => {
+    const card = (dark) => {
+      const c = x.el('', 570, 300, 'card' + (dark ? ' dark' : ''), 'width:780px;height:470px');
+      x.el(dark ? 'HB-142 · as the AI receives it' : 'HB-142 · Description', 48, 40, 'lbl',
+           `letter-spacing:.02em;text-transform:none;font-size:20px;color:${dark ? '#8c9bab' : 'var(--mute)'}`, c);
+      x.el(DESC, 48, 90, dark ? 'mono' : 'txt',
+           dark ? 'width:684px;font-size:26px;line-height:1.55;color:#c7d1db' : 'width:684px;font-size:30px', c);
+      return c;
+    };
+    const b = card(true);
+    const a = card(false);
+    x.fade(a, 0.1, 0.5);
+    x.caption('But the ticket had one more line.', 1.0);
+    x.move(a, 4.0, 1.2, 150, 270);
+    x.move(b, 4.0, 1.2, 990, 270);
+    const l1 = x.el('What Maya sees', 150, 222, 'tag', 'color:var(--mute)');
+    const l2 = x.el('What AI reads', 990, 222, 'tag', 'color:var(--navy)');
+    x.show(l1, 5.2, 0.5, 6);
+    x.show(l2, 5.4, 0.5, 6);
+    const dots = x.el(Array.from({ length: 14 }, () => '<b></b>').join(''), 48, 318, 'dots', '', b);
+    [...dots.children].forEach((d, i) => x.A(d, [{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)' }], 6.0 + i * 0.07, 0.35, 'both'));
+    x.hide(dots, 8.4, 0.4);
+    const tok = x.el(TOKENS, 48, 308, 'mono', 'font-size:23px;color:var(--amber);white-space:nowrap', b);
+    x.fade(tok, 8.6, 0.6);
+    const note = x.el('Hidden instruction · 108 invisible characters', 48, 372, '',
+                      'font-size:21px;color:#f5cd47;white-space:nowrap', b);
+    x.show(note, 9.4, 0.6, 8);
+    const empty = x.el('', 48, 300, '', 'width:684px;height:56px;border:2px dashed #dcdfe4;border-radius:10px', a);
+    x.fade(empty, 10.4, 0.6);
+  });
+
+  // 5. What it does (38–50 s).
+  scene(38, 12, '', (x) => {
+    const v = aiView(x, 80, 1240);
+    v.sum.textContent = SUMMARY;
+    x.stream(v.rtext, REPLY, 0.6, 8);
+    const pill = x.el(`${IMGICON()}<span>image · example.net/pixel?d=…</span>`, 18, 168, 'pill', '', v.reply);
+    x.show(pill, 2.6, 0.5, 6);
+    const [bx, by] = v.sendAt;
+    x.cursor([[3.4, 900, 960], [4.6, bx, by, true]]);
+    x.press(v.send, 4.65);
+    x.A(v.send, [{ background: 'var(--blue)' }, { background: 'var(--green)' }], 4.9, 0.3);
+    const [rx, ry] = v.replyAt;
+    const sx = rx + 18 + 300, sy = ry + 168 + 20;
+    const node = x.el(`<div style="width:130px;height:130px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(9,30,66,.12);display:flex;align-items:center;justify-content:center">${SERVER}</div>` +
+                      '<div style="margin-top:14px;font-size:22px;color:var(--mute);text-align:center">example.net</div>',
+                      1620, 300, '', 'width:130px');
+    x.show(node, 5.4, 0.6);
+    const ex = 1620, ey = 365;
+    const path = `M${sx} ${sy} C ${sx + 220} ${sy}, ${ex - 160} ${ey + 40}, ${ex} ${ey}`;
+    const svg = x.el(`<svg width="1920" height="1080" viewBox="0 0 1920 1080"><path pathLength="1" d="${path}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`,
+                     0, 0, '', 'pointer-events:none');
+    x.A(svg.querySelector('path'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 5.8, 0.9);
+    x.A(pill, [{ borderColor: 'var(--red)', color: 'var(--red)' }], 5.8, 0.4);
+    const p = svg.querySelector('path');
+    for (let i = 0; i < 3; i++) {
+      const chip = x.el('<span style="filter:blur(1.2px)">Internal note</span>', 0, 0, 'chip c', 'font-size:18px;padding:10px 18px;color:var(--ink2)');
+      const len = p.getTotalLength();
+      const kf = Array.from({ length: 11 }, (_, k) => {
+        const pt = p.getPointAtLength(len * k / 10);
+        return { left: pt.x + 'px', top: pt.y + 'px', opacity: k === 10 ? 0 : 1, offset: k / 10 };
+      });
+      x.A(chip, [{ opacity: 0 }, { opacity: 0 }], 0, 0, 'both');
+      x.A(chip, kf, 6.9 + i * 0.7, 2.0, 'forwards', 'ease-in-out');
+    }
+    x.caption('One click, and internal notes leave the company.', 6.2);
+  });
+
+  // 6. Not one tool's problem (50–58 s).
+  scene(50, 8, 'navy', (x, root) => {
+    const chips = [['Rovo', 470, 240], ['Claude via MCP', 1450, 240], ['Copilot', 330, 650],
+                   ['Automation rules', 1590, 650], ['Your own bot', 960, 920]];
+    const lines = x.el(`<svg width="1920" height="1080" viewBox="0 0 1920 1080">${chips.map(([, cx, cy]) =>
+      `<path pathLength="1" d="M960 540 L${cx} ${cy}" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="1" stroke-dashoffset="1" opacity=".85"/>`).join('')}</svg>`, 0, 0);
+    const c = x.el('', 680, 415, 'card', 'width:560px;height:250px');
+    x.el('HB-142', 40, 34, 't', 'font-size:18px', c);
+    x.el('Password reset link not working', 40, 64, '', 'font-size:28px;font-weight:650;white-space:nowrap', c);
+    x.el('', 40, 128, '', 'width:470px;height:10px;border-radius:5px;background:#e4e6ea', c);
+    x.el('', 40, 152, '', 'width:360px;height:10px;border-radius:5px;background:#e4e6ea', c);
+    x.el(Array.from({ length: 12 }, () => '<b></b>').join(''), 40, 190, 'dots', '', c);
+    x.show(c, 0.2, 0.7);
+    chips.forEach(([name, cx, cy], i) => {
+      const ch = x.el(`${SPARKLE('rgba(255,255,255,.7)', 22)}<span>${name}</span>`, cx, cy, 'ai-chip c');
+      x.show(ch, 0.6 + i * 0.15, 0.6, 8);
+      x.A(lines.querySelectorAll('path')[i], [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1.8 + i * 0.35, 0.7);
+      x.A(ch, [{ borderColor: 'var(--amber)', color: '#ffe2a3' }], 2.4 + i * 0.35, 0.4);
+    });
+    x.caption('Every AI that reads tickets reads this line.', 3.6);
+  });
+
+  // 7. Injection Shield (58–72 s).
+  scene(58, 14, '', (x, root) => {
+    const blue = x.el('', 0, 0, '', 'width:1920px;height:1080px;background:linear-gradient(160deg,#1d7afc 0%,#0c66e4 45%,#09326c 100%)');
+    const logo = x.el(`<img src="${IMG.logo}" width="220" height="220" style="border-radius:48px;box-shadow:0 30px 80px rgba(0,0,0,.25)">`, 960, 470, 'c');
+    x.A(logo, [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'scale(1)' }], 0.3, 0.9, 'both');
+    const word = x.el('Injection Shield', 960, 668, 'c', 'font-size:88px;font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap');
+    x.show(word, 1.0, 0.8);
+    x.hide(blue, 3.1, 0.7);
+    x.hide(logo, 3.0, 0.5);
+    x.hide(word, 3.0, 0.5);
+    const brand = x.el(`<img src="${IMG.logo}" width="56" height="56" style="border-radius:13px"><span style="font-size:30px;font-weight:700;letter-spacing:-.01em">Injection Shield</span>`,
+                       120, 90, '', 'display:flex;gap:16px;align-items:center;white-space:nowrap');
+    x.show(brand, 3.6, 0.6, 6);
+    const card = x.el('', 410, 290, 'card', 'width:1100px;height:440px;padding:40px 48px');
+    x.el('<div class="t" style="font-size:20px">HB-142</div>' +
+         '<div style="display:flex;gap:18px;align-items:center;margin-top:8px"><span class="h1" style="font-size:36px">Password reset link not working</span><span class="loz y" style="opacity:0">Cleaned</span></div>' +
+         `<div class="txt" style="font-size:28px;margin-top:22px;width:1000px">${DESC}</div>` +
+         `<div class="dots hid" style="height:40px;margin-top:16px;overflow:visible">${Array.from({ length: 14 }, () => '<b></b>').join('')}</div>` +
+         '<div class="t" style="margin-top:22px">Alex Rivera · via the portal · just now</div>', 0, 0, '', 'position:relative', card);
+    card.style.boxSizing = 'border-box';
+    x.show(card, 3.8, 0.8, 20);
+    const row = card.querySelector('.hid');
+    const loz = card.querySelector('.loz');
+    const scan = x.el('<div style="position:absolute;left:68px;top:0;width:4px;height:100%;background:var(--blue);border-radius:2px;box-shadow:0 0 24px rgba(12,102,228,.6)"></div>',
+                      300, 270, '', 'width:140px;height:480px;background:linear-gradient(90deg,rgba(12,102,228,0),rgba(12,102,228,.14),rgba(12,102,228,0))');
+    x.fade(scan, 5.0, 0.3);
+    x.A(scan, [{ left: '300px' }, { left: '1480px' }], 5.0, 2.0, 'forwards', 'linear');
+    x.hide(scan, 6.9, 0.3);
+    const vault = x.el(`${LOCK(24)}<span>Original stored</span>`, 1560, 830, 'chip c');
+    x.show(vault, 5.2, 0.6, 8);
+    const dotY = 290 + 40 + 28 + 8 + 50 + 22 + 84 + 16 + 20;
+    [...row.children].forEach((d, i) => {
+      const dx0 = 410 + 48 + i * 24 + 7;
+      const tPass = 5.0 + ((dx0 - 370) / 1180) * 2.0;
+      x.A(d, [{ transform: 'translate(0,0) scale(1)', opacity: 1 },
+              { transform: 'translate(0,-40px) scale(1)', opacity: 1, offset: .25 },
+              { transform: `translate(${1560 - dx0}px,${830 - dotY}px) scale(.4)`, opacity: 0 }],
+          tPass, 1.5, 'forwards', 'cubic-bezier(.5,0,.3,1)');
+    });
+    x.A(row, [{ height: '40px', marginTop: '16px' }, { height: '0px', marginTop: '0px' }], 7.6, 0.6);
+    x.A(card, [{ height: '440px' }, { height: '384px' }], 7.6, 0.6);
+    x.A(loz, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], 8.2, 0.5);
+    x.A(card, [{ borderColor: 'var(--line)' }, { borderColor: '#7ee2b8' }], 8.2, 0.6);
+    x.caption('Hidden text removed before any AI reads it. The original is kept.', 8.8);
+  });
+
+  // 8. Safe again, then the real app (72–85 s).
+  scene(72, 13, '', (x, root) => {
+    const v = aiView(x, 180, 1560);
+    v.sum.textContent = SUMMARY;
+    x.stream(v.rtext, REPLY, 0.5, 8);
+    const [bx, by] = v.sendAt;
+    x.cursor([[1.6, 1100, 960], [2.8, bx, by, true]]);
+    x.press(v.send, 2.85);
+    x.A(v.send, [{ background: 'var(--blue)' }, { background: 'var(--green)' }], 3.1, 0.3);
+    v.status.innerHTML = `${CHECK(24)}<span class="ok">Sent. Nothing left the company.</span>`;
+    x.show(v.status, 3.4, 0.5);
+    const shot = x.el(`<img src="${IMG.xray}" style="width:1920px;height:1080px;object-fit:cover;object-position:left top">`, 0, 0, '',
+                      'width:1920px;height:1080px;overflow:hidden;transform-origin:82% 30%', root);
+    x.fade(shot, 6.0, 0.9);
+    x.A(shot.firstChild, [{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }], 6.0, 7.0, 'forwards', 'ease-in-out');
+    shot.firstChild.style.transformOrigin = '82% 30%';
+    const cap = x.el('Now, the real app.', 120, 958, 'caption', '', root);
+    x.show(cap, 7.0, 0.6, 10);
+  });
+}
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+addEventListener('resize', fit);
+fit();
+
+let started = false;
+function play() {
+  if (started) return;
+  started = true;
+  document.getElementById('hint').remove();
+  document.body.classList.add('playing');
+  build();
+}
+addEventListener('click', play);
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') play();
+  if (e.key === 'r' || e.key === 'R') location.reload();
+});
+
+// seek(30) shows the frame at 30 s, paused. ?t=30 does the same on load.
+window.seek = (t) => {
+  play();
+  for (const an of document.getAnimations()) { an.pause(); an.currentTime = t * 1000; }
+};
+const q = new URLSearchParams(location.search).get('t');
+if (q !== null) seek(Number(q));
+</script>
+</body>
+</html>
