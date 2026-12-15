@@ -126,7 +126,7 @@ Category: Apps for Business Teams. Bonus prizes: Marketplace, Rovo, MCP. No "bef
 - [x] 13.3 Video script (`docs/submission/video-script.md`)
 - [x] 13.4 Pre-recording checks: one-atlas-invx reset 2026-12-13 (old install removed, DEMO trashed), reinstalled from the installation link (production, Jira only), new space Customer Support (SUP), protected in Clean mode, demo kit SUP-1…5 (3 cleaned, 1 flagged, 1 clean, traces done), queue with Shield status column, Shield Analyst answered from cleaned text and logged `action.called` (check-ticket). MCP exposure and the fresh-site install test are yours
 - [x] 13.5 Submission checklist (`docs/submission/checklist.md`)
-- [ ] 13.6 Video recorded and public on YouTube; Devpost submitted (yours)
+- [x] 13.6 Video recorded and public on YouTube (https://www.youtube.com/watch?v=k4-fgVqKSZM); Devpost submitted (yours)
 
 ---
 
@@ -281,6 +281,7 @@ Category: Apps for Business Teams. Bonus prizes: Marketplace, Rovo, MCP. No "bef
 | 2026-12-13 | Codegeist rules read in full (Devpost): installation link must work in a judge's environment, detailed testing instructions required, one grand + one bonus prize per entry, judging Jan 5 – Feb 3 2027 | Shapes `docs/submission/` and the keep-running list in `checklist.md` |
 | 2026-12-13 | Docs send judges to the admin page (Settings and Demo kit tabs), not "Get started" | On a fresh install the Get started page is not in the Apps left menu; it opens from Connected apps → ⋯ → Get Started |
 | 2026-12-13 | Queue column needs the Shield status field on the space's view screens; docs say so and give the `shieldVerdict` fallback | Fresh site: field missing from the column list and "does not exist" in JQL for the first minutes |
+| 2026-12-15 | After submission: removed the stale `PROGRESS-v1.1.md` copy and the video production files (Remotion intro source, end card); `video-script.md` now holds the final chapters and voiceover | Submitted; keep the repo to the app, its tests and the docs judges read |
 
 ## Open issues
 

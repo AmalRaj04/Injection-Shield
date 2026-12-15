@@ -1,113 +1,99 @@
-# Video script (target 4:20–4:40, hard limit 5:00)
+# Demo video
 
-Record on **one-atlas-invx**, project Customer Support (SUP), right after a fresh demo kit run. Read the narration
-at a calm pace (about 140 words a minute). Times are targets.
+**Watch:** https://www.youtube.com/watch?v=k4-fgVqKSZM (4:55, public, English captions)
 
-## Before recording
+The video has two parts:
+- a story intro (0:00–1:21): a motion-design film made with Remotion that explains the problem and the fix;
+- the product demo (1:21–4:55): screen recordings on the demo site, project Customer Support (SUP).
 
-- Fresh demo kit: delete `labels = shield-demo`, then admin page → **Demo kit** tab → Customer Support (SUP) → **Create demo tickets**, wait 2 min.
-- Write down the new keys. Below, **A** is "Password reset link not working", **B** is
-  "Invoice PDF missing from portal", **C** is "Question about data export" and **E** is
-  "Engineering follow-up…".
-- Browser: one window, 1920 × 1080, zoom 110%, bookmarks bar hidden, other tabs closed.
-- Hide personal data: no email in view, no notifications. Use a test customer name.
-- Claude Code terminal: large font, MCP server already added and signed in. Run one test call
-  before recording.
-- Mode **Clean**; in Settings → **More to scan**, leave agent scanning off.
-- Sound: a quiet room, a headset mic. No music, or only music you made or own.
+The voiceover was recorded separately and edited in VN. The captions file is
+[video-subtitles.srt](video-subtitles.srt).
 
----
+## Chapters and voiceover
 
-## 1. The problem (0:00–0:30)
+### 0:00 The problem: your help desk has a new reader
 
-**Screen:** ticket A open, scroll to the **Injection Shield** panel, X-ray view.
+Think about who actually reads your support tickets these days. It's not just people anymore.
+Say a person contacts support because their password reset isn't working. Agents are busy, so
+they let AI do the heavy lifting: catch up on the ticket, sum it up and write fast replies.
 
-> Help desks are a public inbox. Anyone can write a ticket, and today AI reads every one:
-> Rovo agents, MCP clients like Claude and Copilot, and automations. Prompt injection affects
-> every AI that reads untrusted text. This ticket looks normal to a person. But on the right,
-> "What AI reads" shows an instruction written in invisible Unicode characters. This is
-> Injection Shield: customer text stays data, AI stays on task.
+So on screen, nothing's off. But tucked inside are characters no human can see. People skip
+right past them. The model doesn't, and to a model, that's just more text to follow.
 
-## 2. How it protects (0:30–1:20)
+So it does what it's told. AI can look up tickets, pull data and send messages, and that hidden
+sentence uses all of it: grab API keys, reset tokens, customer emails, and send them off. Every
+person did their job right.
 
-**Screen:**
-1. Queue "Flagged by Injection Shield" with the **Shield status** column.
-2. Ticket A panel: verdict **Cleaned**, the protection timeline, findings.
-3. Ticket B panel: the image link.
-4. Ticket C: **Flagged**, label and internal note.
+And swapping tools won't fix it. Chat assistants, agents, MCP clients: if it reads the ticket,
+it reads the hidden line too. So I built a fix. That's Injection Shield.
 
-> Every request, comment, chosen field and attachment in a protected project is scanned within
-> seconds. The queue shows the verdict at a glance. On this ticket, the hidden instruction was
-> removed and the original was stored first, so nothing is lost. The timeline shows each step.
-> This one hid an image link that would send internal notes to an outside server when an AI
-> renders its answer: cleaned. And this one gives orders to an AI in plain sight. People can
-> read it, so Shield never changes it; it flags the ticket for a person and adds an internal note.
+Every ticket gets checked the second it lands. Invisible text is stripped out, the original is
+saved, and AI gets only what the customer really wrote. Customers get help, and AI sticks to its
+job. Let's see it in Jira.
 
-## 3. Agents stay in control (1:20–1:45)
+### 1:21 How Injection Shield protects tickets
 
-**Screen:** ticket A → **Restore original**, show the confirm dialog, then **Cancel** (a restore
-is kept as accepted risk, which would leave ticket A uncleaned for later scenes); **Mark reviewed** on C; the admin **Audit** tab.
+Here's the ticket inside Jira Service Management. To the agent, it's just another password reset
+request. But Injection Shield checked it within seconds of it arriving. It found the invisible
+characters, saved the original, then removed them. The X-ray puts both views side by side: what
+your team sees, and what AI would have read.
 
-> Agents stay in control. Restore original brings back the exact text, with a confirmation, and
-> Mark reviewed clears a flag. Both are recorded in the audit log.
+Real customers never need invisible characters to ask for help, so removing them costs nothing.
+The actual question stays exactly as it is.
 
-## 4. Built for Rovo (1:45–2:20)
+This one hides an image link. If an AI copied it into a reply, opening that email would quietly
+send data to an outside server. Shield took it out.
 
-**Screen:** panel **Ask Shield Analyst**, or Rovo chat → Shield Analyst → "Is <A> safe to
-summarize?" Show the answer. Then "What did Injection Shield catch this week?"
+This one gives orders to AI in plain sight. Shield never rewrites what people can read, so it
+flags the ticket and lets your agents decide.
 
-> Injection Shield is built for Rovo. The Shield Analyst agent calls the app's check-ticket
-> action, so it summarizes only the cleaned text and says what was removed, without repeating
-> the hidden instruction. The same action ships as a Rovo skill, "Safe ticket handling", that
-> any team can add to their own agents.
+### 2:10 Agents stay in control
 
-## 5. Built for MCP (2:20–2:55)
+Cleaning is safe, but your team always has the final word. Flip between the ticket as it arrived
+and as it is now. Nothing is lost. The original is kept as evidence. If anything was removed by
+mistake, one click restores the exact original. Shield only disarms the ticket. It never decides
+for you.
 
-**Screen:** Claude Code terminal: "Use Injection Shield's safe get ticket on <A> and summarize
-it." Show the tool call and the clean summary.
+Same with the flagged ticket. An agent reads it and makes the call. Once they've checked it, mark
+it reviewed. The queue updates, and every decision is on record.
 
-> Developers increasingly read Jira through MCP. Injection Shield exposes its own MCP tools:
-> safe get ticket, check ticket and scan text. Here Claude reads ticket A through Shield and gets
-> the scanned text plus a safety verdict, never the hidden payload. Every call runs as the
-> signed-in user.
+### 2:44 Built for Rovo: Shield Analyst
 
-## 6. Hidden content spreads (2:55–3:15)
+Your agents already work with AI inside Jira. So Injection Shield comes with its own Rovo agent,
+Shield Analyst. Agents can ask it about any ticket before trusting it. Is this one safe to work
+with? It calls Shield's own check, so it answers from the cleaned text: what was hidden, what was
+removed and what to do next. It never repeats the hidden instruction. And the same check is
+available to any team's own Rovo agents.
 
-**Screen:** ticket A panel → **Copies** → open ticket E and show it cleaned.
+### 3:12 Built for MCP: safe ticket reads for any AI client
 
-> Hidden text spreads when people copy tickets. Shield traces copies through links and Jira search.
-> It found this engineering ticket carrying the same hidden instruction and cleaned it too.
+AI doesn't only read tickets inside Jira. Developers and their coding agents pull ticket context
+through MCP. Injection Shield exposes its own MCP tools through Atlassian's MCP server. Any MCP
+client can call them, and every call runs as the signed-in user with their Jira permissions.
+Instead of raw ticket text, the client gets the cleaned version plus a safety verdict, so the
+agent can still do its job without ever seeing the hidden payload.
 
-## 7. Gate and admin (3:15–3:50)
+### 3:39 Admin: overview, detections, settings
 
-**Screen:**
-1. The automation rule page with the `shield-scanned` condition, or `docs/automation-recipe.md`.
-2. Admin **Overview** charts.
-3. **Detections**: filter, then **Export CSV**.
-4. **Settings**: Flag-only, retention.
+For admins, there's the big picture: how many tickets were scanned, what was caught and which
+tricks attackers are trying. Every detection is logged, and you can export it for your security
+team or an auditor.
 
-> Teams can gate AI automations on Shield: run the AI step only when a ticket is scanned and
-> safe. Admins get trends, a detections log with CSV export, Flag-only mode for a gentle start,
-> and data retention.
+You choose which projects are protected and how. Clean removes hidden content automatically. Flag
+only marks tickets and leaves everything to a person. You can tune what gets scanned, from
+comments to attachments, to fit how your team works. A built-in demo kit lets you try it safely.
+Every restore and review is in the audit log.
 
-## 8. Proof and close (3:50–4:25)
+And detection isn't another AI guessing. It's clear, tested rules that run entirely on Atlassian,
+so ticket data never leaves your site.
 
-**Screen:** `corpus/REPORT.md` summary table on GitHub (or a simple title card), then the
-README badges, then back to the X-ray panel.
+### 4:24 Tested and trusted
 
-> The detection engine is deterministic and measured: every hidden-content attack in the test
-> corpus caught, zero false positives on 203 real-world style tickets. It runs entirely on
-> Atlassian Forge, with no outside calls, and it's submitted to the Atlassian Marketplace.
-> Rovo and MCP bring powerful AI into your help desk. Injection Shield lets you ship it with
-> confidence. Customer text stays data. AI stays on task.
+To know this works, I didn't just try a few examples. I built a test set from every hidden-text
+trick known today, plus hundreds of everyday support tickets, and checked every result
+([corpus/REPORT.md](../../corpus/REPORT.md)). It catches all the attacks and leaves normal
+tickets as they are. The hard part is the in-between: emoji, Arabic, Hindi, code snippets, real
+text that just looks suspicious.
 
----
-
-## After recording
-
-- Trim pauses and join the scenes (iMovie: File → New Movie, drag clips, File → Share → File,
-  1080p).
-- Check the length: under 5:00, ideally about 4:30.
-- Watch once for personal data (emails, names, browser tabs) and for any spoken hidden payload.
-- Upload to YouTube: **Public**; title "Injection Shield, Codegeist 2026"; description = the
-  elevator pitch + repo link. Paste the URL into Devpost.
+Teams want AI to speed up support, but tickets come from anyone. Injection Shield makes that
+safe, so you can use AI with confidence. Customer text stays data. AI stays on task.
