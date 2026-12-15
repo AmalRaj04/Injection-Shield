@@ -1,0 +1,405 @@
+1
+00:00:00,590 --> 00:00:04,530
+Think about who actually reads your
+support tickets these days.
+
+2
+00:00:04,630 --> 00:00:06,110
+It's not just people anymore.
+
+3
+00:00:06,290 --> 00:00:10,030
+Say a person contacts support because
+their password reset isn't working.
+
+4
+00:00:11,250 --> 00:00:14,376
+Agents are busy, so they let AI do the
+heavy lifting:
+
+5
+00:00:14,426 --> 00:00:18,190
+catch up on the ticket, sum it up and
+write fast replies.
+
+6
+00:00:19,550 --> 00:00:21,730
+So on screen, nothing's off.
+
+7
+00:00:22,030 --> 00:00:24,890
+But tucked inside are characters no human
+can see.
+
+8
+00:00:25,210 --> 00:00:27,460
+People skip right past them. The model
+doesn't.
+
+9
+00:00:27,510 --> 00:00:30,310
+And to a model, that's just more text to
+follow.
+
+10
+00:00:31,410 --> 00:00:33,490
+So it does what it's told.
+
+11
+00:00:34,190 --> 00:00:37,910
+AI can look up tickets, pull data and send
+messages.
+
+12
+00:00:38,130 --> 00:00:40,930
+And that hidden sentence uses all of it.
+
+13
+00:00:41,030 --> 00:00:44,870
+Grab API keys, reset tokens, customer
+emails, and send them off.
+
+14
+00:00:45,370 --> 00:00:46,930
+Every person did their job right.
+
+15
+00:00:47,510 --> 00:00:52,350
+And swapping tools won't fix it. Chat
+assistants, agents, MCP clients: if it
+reads
+
+16
+00:00:52,400 --> 00:00:55,010
+the ticket, it reads the hidden line too.
+
+17
+00:00:55,830 --> 00:00:57,470
+So I built a fix.
+
+18
+00:01:00,390 --> 00:01:02,370
+That's Injection Shield.
+
+19
+00:01:03,910 --> 00:01:06,790
+Every ticket gets checked the second it
+lands.
+
+20
+00:01:07,170 --> 00:01:09,110
+Invisible text is stripped out,
+
+21
+00:01:09,170 --> 00:01:12,870
+the original is saved, and AI gets only
+what the customer really wrote.
+
+22
+00:01:13,550 --> 00:01:15,950
+Customers get help, and AI sticks to its
+job.
+
+23
+00:01:16,430 --> 00:01:17,530
+Let's see it in Jira.
+
+24
+00:01:21,050 --> 00:01:24,050
+Here's the ticket inside Jira Service
+Management.
+
+25
+00:01:24,290 --> 00:01:26,740
+To the agent, it's just another password
+reset request.
+
+26
+00:01:26,790 --> 00:01:30,770
+But Injection Shield checked it within
+seconds of it arriving.
+
+27
+00:01:31,150 --> 00:01:35,370
+It found the invisible characters, saved
+the original, then removed them.
+
+28
+00:01:35,710 --> 00:01:38,670
+The X-ray puts both views side by side:
+
+29
+00:01:38,910 --> 00:01:42,230
+what your team sees, and what AI would
+have read.
+
+30
+00:01:42,690 --> 00:01:45,890
+Real customers never need invisible
+characters to ask for help,
+
+31
+00:01:46,030 --> 00:01:50,600
+so removing them costs nothing. The actual
+question stays exactly as it is.
+
+32
+00:01:50,650 --> 00:01:53,580
+This one hides an image link. If an AI
+copied it into a reply,
+
+33
+00:01:53,630 --> 00:01:57,170
+opening that email would quietly send data
+to an outside server.
+
+34
+00:01:57,490 --> 00:01:58,490
+Shield took it out.
+
+35
+00:01:58,970 --> 00:02:01,770
+This one gives orders to AI in plain
+sight.
+
+36
+00:02:02,130 --> 00:02:04,230
+Shield never rewrites what people can
+read,
+
+37
+00:02:04,430 --> 00:02:07,190
+so it flags the ticket and lets your
+agents decide.
+
+38
+00:02:10,040 --> 00:02:11,040
+Cleaning is safe,
+
+39
+00:02:11,280 --> 00:02:13,360
+but your team always has the final word.
+
+40
+00:02:13,960 --> 00:02:18,040
+Flip between the ticket as it arrived and
+as it is now.
+
+41
+00:02:18,280 --> 00:02:20,800
+Nothing is lost. The original is kept as
+evidence.
+
+42
+00:02:21,440 --> 00:02:23,020
+If anything was removed by mistake,
+
+43
+00:02:23,220 --> 00:02:26,940
+one click restores the exact original.
+Shield only disarms the ticket.
+
+44
+00:02:27,020 --> 00:02:28,700
+It never decides for you.
+
+45
+00:02:29,200 --> 00:02:30,360
+Same with the flagged ticket.
+
+46
+00:02:30,820 --> 00:02:33,120
+An agent reads it and makes the call.
+
+47
+00:02:33,480 --> 00:02:35,740
+Once they've checked it, mark it reviewed.
+
+48
+00:02:36,240 --> 00:02:37,240
+The queue updates,
+
+49
+00:02:37,640 --> 00:02:39,680
+and every decision is on record.
+
+50
+00:02:44,130 --> 00:02:47,230
+Your agents already work with AI inside
+Jira.
+
+51
+00:02:48,050 --> 00:02:51,530
+So Injection Shield comes with its own
+Rovo agent, Shield Analyst.
+
+52
+00:02:52,510 --> 00:02:55,830
+Agents can ask it about any ticket before
+trusting it.
+
+53
+00:02:55,890 --> 00:03:00,210
+Is this one safe to work with? It calls
+Shield's own check,
+
+54
+00:03:00,270 --> 00:03:04,030
+so it answers from the cleaned text: what
+was hidden, what was removed
+
+55
+00:03:04,310 --> 00:03:07,630
+and what to do next. It never repeats the
+hidden instruction.
+
+56
+00:03:07,710 --> 00:03:11,330
+And the same check is available to any
+team's own Rovo agents.
+
+57
+00:03:12,570 --> 00:03:15,830
+AI doesn't only read tickets inside Jira.
+
+58
+00:03:16,230 --> 00:03:19,310
+Developers and their coding agents pull
+ticket context through MCP.
+
+59
+00:03:19,570 --> 00:03:23,650
+Injection Shield exposes its own MCP tools
+through Atlassian's MCP server.
+
+60
+00:03:24,010 --> 00:03:28,500
+Any MCP client can call them, and every
+call runs as the signed-in user
+
+61
+00:03:28,550 --> 00:03:31,540
+with their Jira permissions. Instead of
+raw ticket text,
+
+62
+00:03:31,590 --> 00:03:33,980
+the client gets the cleaned version plus a
+safety verdict,
+
+63
+00:03:34,030 --> 00:03:37,650
+so the agent can still do its job without
+ever seeing the hidden payload.
+
+64
+00:03:39,600 --> 00:03:41,900
+For admins, there's the big picture:
+
+65
+00:03:42,240 --> 00:03:44,130
+how many tickets were scanned, what was
+caught
+
+66
+00:03:44,180 --> 00:03:46,240
+and which tricks attackers are trying.
+
+67
+00:03:46,620 --> 00:03:50,150
+Every detection is logged, and you can
+export it for your security team
+
+68
+00:03:50,200 --> 00:03:51,500
+or an auditor.
+
+69
+00:03:53,920 --> 00:03:57,080
+You choose which projects are protected
+and how.
+
+70
+00:03:57,620 --> 00:04:01,150
+Clean removes hidden content
+automatically. Flag only marks tickets
+
+71
+00:04:01,200 --> 00:04:03,720
+and leaves everything to a person.
+
+72
+00:04:04,340 --> 00:04:07,530
+You can tune what gets scanned, from
+comments to attachments,
+
+73
+00:04:07,580 --> 00:04:09,180
+to fit how your team works.
+
+74
+00:04:09,760 --> 00:04:12,320
+A built-in demo kit lets you try it
+safely.
+
+75
+00:04:13,220 --> 00:04:15,680
+Every restore and review is in the audit
+log.
+
+76
+00:04:16,740 --> 00:04:19,150
+And detection isn't another AI guessing.
+
+77
+00:04:19,200 --> 00:04:21,450
+It's clear, tested rules that run entirely
+on Atlassian,
+
+78
+00:04:21,500 --> 00:04:23,580
+so ticket data never leaves your site.
+
+79
+00:04:24,080 --> 00:04:27,180
+To know this works, I didn't just try a
+few examples.
+
+80
+00:04:27,300 --> 00:04:29,810
+I built a test set from every hidden text
+trick known today,
+
+81
+00:04:29,860 --> 00:04:32,840
+plus hundreds of everyday support tickets,
+and checked every result.
+
+82
+00:04:32,900 --> 00:04:36,430
+It catches all the attacks and leaves
+normal tickets as they are.
+
+83
+00:04:36,480 --> 00:04:39,970
+The hard part is the in-between: emoji,
+Arabic, Hindi, code snippets,
+
+84
+00:04:40,020 --> 00:04:43,080
+real text that just looks suspicious.
+
+85
+00:04:44,980 --> 00:04:48,260
+Teams want AI to speed up support, but
+tickets come from anyone.
+
+86
+00:04:48,360 --> 00:04:52,000
+Injection Shield makes that safe, so you
+can use AI with confidence.
+
+87
+00:04:52,660 --> 00:04:55,240
+Customer text stays data. AI stays on
+task.
